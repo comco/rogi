@@ -1,0 +1,948 @@
+<div id="rogi-tusks">
+<style>
+#rogi-tusks{--ink:#f1f3ea;--soft:#aab8b6;--lime:#d4f698;--hair:#34413f;--sea:#111c1d;color-scheme:dark;font:14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#101a1b;max-width:980px;margin:auto;border-radius:20px;overflow:hidden;container-type:inline-size;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#rogi-tusks *{box-sizing:border-box}
+#rogi-tusks button,#rogi-tusks select{cursor:pointer;appearance:none;-webkit-appearance:none;font:inherit;color:inherit;margin:0;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;min-height:44px;touch-action:manipulation}
+#rogi-tusks :focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+#rogi-tusks button:disabled{opacity:.36;cursor:default}
+#rogi-tusks svg{display:block;flex-shrink:0}
+#rogi-tusks .rg-head{display:flex;align-items:center;justify-content:space-between;padding:9px 14px 0;gap:6px}
+#rogi-tusks .rg-logo{display:flex;align-items:center;gap:7px;letter-spacing:-1px;font:italic 31px/1 Georgia,serif}
+#rogi-tusks .rg-head svg{color:var(--lime)}
+#rogi-tusks .rg-menu{position:relative;display:flex;align-items:center}
+#rogi-tusks .rg-menu svg{position:absolute;right:11px;pointer-events:none}
+#rogi-tusks select{background:#1e2b2c;padding:0 31px 0 15px;min-height:44px;border-radius:24px;font-size:15px;max-width:48cqw}
+#rogi-tusks .rg-world{position:relative;background:radial-gradient(ellipse closest-side,#2f4442 0%,#1d2e2f 65%,transparent 135%);overflow:hidden}
+#rogi-tusks .rg-world:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#c8e5d525 .8px,transparent 1px) center / 18px 18px;mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent);pointer-events:none}
+#rogi-tusks canvas{display:block;touch-action:none;width:100%;position:relative;cursor:crosshair}
+#rogi-tusks .rg-world canvas{height:clamp(210px,63cqw,345px);cursor:grab}
+#rogi-tusks .rg-world canvas:active{cursor:grabbing}
+#rogi-tusks .rg-orbit{position:absolute;bottom:6px;left:15px;font-size:11px;letter-spacing:.35px;color:var(--soft);display:flex;align-items:center;gap:5px;pointer-events:none}
+#rogi-tusks .rg-time{display:flex;align-items:center;gap:11px;padding:5px 15px 10px}
+#rogi-tusks .rg-grow{background:var(--lime);color:#18261c;border-radius:23px;padding:0 13px;font-weight:600;gap:6px;font-size:13px;min-width:94px}
+#rogi-tusks .rg-time output{font-variant-numeric:tabular-nums;font-size:13px;min-width:37px;text-align:right}
+#rogi-tusks .rg-track input{min-width:0;flex:1;margin:0;height:44px;touch-action:none;cursor:pointer;accent-color:var(--lime);appearance:none;background:transparent}
+#rogi-tusks .rg-track input::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--lime) var(--progress),#41504b var(--progress));height:5px;border-radius:20px}
+#rogi-tusks .rg-track input::-webkit-slider-thumb{appearance:none;background:var(--lime);height:17px;width:17px;border-radius:50%;margin-top:-6px}
+#rogi-tusks .rg-track input::-moz-range-track{background:#41504b;height:5px;border-radius:20px}
+#rogi-tusks .rg-track input::-moz-range-progress{background:var(--lime);height:5px}
+#rogi-tusks .rg-palette{background:#182425;border-top:1px solid var(--hair);padding:0 12px 12px}
+#rogi-tusks .rg-section{display:flex;align-items:center;gap:4px;justify-content:space-between}
+#rogi-tusks .rg-section strong{font-weight:550;font-size:15px;letter-spacing:-.3px;padding-left:4px}
+#rogi-tusks .rg-actions{display:flex;gap:8px}
+#rogi-tusks .rg-actions button{font-size:12px;gap:5px;padding:0 4px;color:#d4e0d9}
+#rogi-tusks .rg-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}
+#rogi-tusks .rg-grid canvas{max-width:237px;margin:auto;aspect-ratio:1}
+#rogi-tusks .rg-pens{display:grid;gap:13px;align-content:center}
+#rogi-tusks .rg-group{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#rogi-tusks .rg-group div{grid-column:span 3;color:var(--soft);font-size:12px;margin:0 0 2px}
+#rogi-tusks .rg-group button{font-size:11px;flex-direction:column;border-radius:12px;background:#243334;gap:6px;border:1px solid transparent;min-height:52px;padding:4px 0}
+#rogi-tusks .rg-group button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#354737}
+#rogi-tusks .rg-group i{height:16px;display:grid;align-items:center}
+#rogi-tusks .rg-group b{width:24px;background:#e6eadf;border-radius:12px;display:block}
+#rogi-tusks .rg-group em{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;font:600 14px/1 sans-serif;color:#142222}
+#rogi-tusks .rg-hidden{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+@container(max-width:355px){
+ #rogi-tusks .rg-grid{grid-template-columns:minmax(0,1fr) 146px;gap:4px}
+ #rogi-tusks .rg-palette{padding:0 6px 10px}
+ #rogi-tusks .rg-group button{font-size:10px}
+ #rogi-tusks .rg-pens{gap:9px}
+}
+@container(min-width:620px){
+ #rogi-tusks .rg-main{display:grid;grid-template-columns:1.32fr 1fr}
+ #rogi-tusks .rg-palette{margin:12px;border:1px solid var(--hair);border-radius:16px;padding:0 14px 14px}
+ #rogi-tusks .rg-grid{grid-template-columns:100%;gap:8px}
+ #rogi-tusks .rg-grid canvas{max-width:192px}
+ #rogi-tusks .rg-world canvas{height:375px}
+ #rogi-tusks .rg-pens{gap:8px}
+ #rogi-tusks .rg-group{gap:5px}
+ #rogi-tusks .rg-section strong{font-size:14px}
+ #rogi-tusks .rg-head{padding:14px 18px 0}
+}
+#rogi-tusks [hidden]{display:none!important}
+#rogi-tusks .rg-modes{display:flex;align-items:center;gap:2px}
+#rogi-tusks .rg-modes button{min-width:52px;color:var(--soft);border-bottom:2px solid transparent;padding:0 6px;font-weight:550;font-size:13px;gap:4px}
+#rogi-tusks .rg-modes button[aria-pressed=true]{color:var(--lime);border-color:var(--lime)}
+#rogi-tusks .rg-section{margin-bottom:6px;border-bottom:1px solid var(--hair)}
+#rogi-tusks .rg-vector{width:100%;display:grid;gap:4px}
+#rogi-tusks .rg-vector canvas{max-width:none;aspect-ratio:auto;height:clamp(112px,32cqw,136px);background:#101b1c;border-radius:12px}
+#rogi-tusks .rg-vector div{display:flex;justify-content:space-between;font-size:12px;font-variant-numeric:tabular-nums;color:#c5d1cd}
+#rogi-tusks .rg-vector span:last-child{color:#d4f698}
+#rogi-tusks .rg-vector div:last-child span:first-child{color:#ff998b}
+#rogi-tusks .rg-vector div:last-child span:last-child{color:#8fcaff}
+#rogi-tusks .rg-hint{text-align:center;color:#c4cfcc;font-size:12px;margin:9px auto 0;line-height:1.45}
+#rogi-tusks .rg-wheel{cursor:crosshair}
+#rogi-tusks .rg-actions{gap:4px}
+@container(min-width:620px){
+ #rogi-tusks .rg-grid .rg-wheel{max-width:184px}
+ #rogi-tusks .rg-vector canvas{height:108px}
+ #rogi-tusks .rg-world canvas{height:407px}
+}
+@container(max-width:355px){
+ #rogi-tusks .rg-section button{font-size:12px;padding:0 3px}
+ #rogi-tusks .rg-modes svg{display:none}
+ #rogi-tusks .rg-vector div{font-size:11px}
+}
+#rogi-tusks .rg-time{gap:6px;padding:4px 10px 12px}
+#rogi-tusks .rg-grow{min-width:78px;padding:0 10px}
+#rogi-tusks .rg-restart{width:44px;border-radius:22px;background:#233435;color:var(--ink)}
+#rogi-tusks .rg-time output{min-width:43px}
+#rogi-tusks .rg-track{flex:1;min-width:0;position:relative;display:grid;align-items:center;margin:0 3px}
+#rogi-tusks .rg-track input{width:100%;margin:0}
+#rogi-tusks .rg-mark{position:absolute;top:31px;left:var(--at);color:var(--soft);font-size:10px;transform:translateX(-50%);pointer-events:none}
+#rogi-tusks .rg-mark:before{content:'';position:absolute;top:-4px;left:50%;height:4px;width:1px;background:var(--soft)}
+#rogi-tusks .rg-check{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 12px;font-size:12px;flex-wrap:wrap}
+#rogi-tusks .rg-check label{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;touch-action:manipulation}
+#rogi-tusks .rg-check input{appearance:auto;accent-color:var(--lime);width:17px;height:17px;margin:0}
+#rogi-tusks .rg-status{display:flex;align-items:center;gap:5px;color:#c3e8b3}
+#rogi-tusks .rg-status[data-hit=true]{color:#ff9684;font-weight:600}
+#rogi-tusks .rg-time{padding-bottom:6px}
+#rogi-tusks .rg-status:before{content:'';width:6px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin:0 3px}
+#rogi-tusks .rg-status[data-hit=true]:before{content:'!';display:grid;place-items:center;transform:none;width:14px;height:14px;border:1px solid currentColor;border-radius:50%;font:bold 11px/1 sans-serif;margin:0}
+#rogi-tusks .rg-check label span{color:#d7e2db}
+@container(max-width:335px){#rogi-tusks .rg-check{font-size:11px;padding:0 7px}}
+#rogi-tusks .rg-menu{gap:2px;min-width:0}
+#rogi-tusks .rg-menu button{min-width:44px;font-size:26px}
+#rogi-tusks .rg-menu svg{right:54px}
+#rogi-tusks select{max-width:calc(100cqw - 205px);font-size:14px}
+#rogi-tusks .rg-readings{display:flex;justify-content:space-between;font-size:12px;gap:6px;flex-wrap:wrap;margin:0 12px;color:#c3d2cc;font-variant-numeric:tabular-nums;padding:7px 0;border-bottom:1px solid var(--hair)}
+#rogi-tusks .rg-readings b{font-size:14px;font-weight:550;color:var(--lime)}
+#rogi-tusks .rg-world canvas{height:clamp(218px,67cqw,345px)}
+#rogi-tusks .rg-latin{color:#d8cab4;letter-spacing:.2px;text-align:center;padding:5px 4px 1px;font:italic 15px Georgia,serif}
+#rogi-tusks .rg-latin:empty{display:none}
+#rogi-tusks .rg-profile{margin:0 12px;padding-top:5px;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+#rogi-tusks .rg-profile div{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+#rogi-tusks .rg-profile canvas{height:42px;cursor:default;touch-action:pan-y}
+#rogi-tusks .rg-trend{color:var(--lime)}
+#rogi-tusks .rg-trend[data-down=true]{color:#ff998b}
+#rogi-tusks .rg-neck:not([hidden]){display:flex;align-items:center;font-size:12px;gap:8px;color:var(--ink);margin:0 12px}
+#rogi-tusks .rg-neck input{flex:1;min-width:0;margin:0;height:44px;accent-color:#ff998b;touch-action:none}
+#rogi-tusks .rg-neck span{min-width:32px;text-align:right;font-variant-numeric:tabular-nums}
+@container(min-width:620px){#rogi-tusks .rg-world canvas{height:353px}}
+@container(max-width:355px){
+ #rogi-tusks .rg-logo{font-size:23px}
+ #rogi-tusks .rg-logo svg{width:24px}
+ #rogi-tusks select{padding:0 20px 0 9px;max-width:calc(100cqw - 184px);font-size:12px}
+ #rogi-tusks .rg-menu svg{right:46px}
+ #rogi-tusks .rg-head{padding:7px 5px 0;gap:2px}
+ #rogi-tusks .rg-logo svg{display:none}
+ #rogi-tusks select{max-width:calc(100cqw - 151px)}
+ #rogi-tusks .rg-readings{margin:0 7px;font-size:11px}
+ #rogi-tusks .rg-readings b{font-size:12px}
+}
+</style>
+<div class="rg-head">
+  <div class="rg-logo"><svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="2.4" d="M32 10C25 0 5 4 4 18c-1 16 22 20 25 6 3-13-15-17-17-7-2 8 10 11 10 3 0-3-4-4-5-1"/><path d="M31 13C23 5 9 8 8 18c-1 10 12 16 18 7M7 10l3 3m4-8 1 4M23 4l-1 4m-18 9 4 1M6 25l4-1m3 7 1-3"/></svg>Rogi</div>
+  <div class="rg-menu">
+    <button class="rg-before" type="button" aria-label="Previous specimen">‹</button>
+    <select aria-label="Starting shape">
+      <optgroup label="African elephant"><option value="bull">Tusk · bull</option><option value="cow">Tusk · cow</option></optgroup>
+      <optgroup label="Narrowing shell"><option value="plecto">Plectostoma</option></optgroup>
+      <optgroup label="Antelopes"><option value="kudu">Greater kudu</option><option value="sable">Sable antelope</option><option value="oryx">Scimitar oryx</option><option value="buck">Blackbuck</option></optgroup>
+      <optgroup label="Shells"><option value="nautilus">Nautilus</option><option value="auger">Auger shell</option><option value="sundial">Sundial</option></optgroup>
+      <optgroup label="Horns · tip first"><option value="ram">Ram horn</option><option value="tight">Tight curl</option><option value="spiral">Corkscrew</option><option value="taper">Cone</option></optgroup>
+      <optgroup label="Geometry studies"><option value="plain">Cylinder</option><option value="bloom">Flower</option><option value="ring">Torus</option></optgroup><option value="paint" disabled>Custom</option>
+    </select>
+    <button class="rg-after" type="button" aria-label="Next specimen">›</button>
+    <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="m3 6 5 5 5-5"/></svg>
+  </div>
+</div>
+<div class="rg-main">
+  <div>
+    <div class="rg-latin"></div>
+    <div class="rg-world">
+      <canvas class="rg-view" tabindex="0" role="img" aria-label="Growing shell. Drag or use arrow keys to rotate."></canvas>
+      <span class="rg-orbit"><svg width="19" height="15" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M7 12C-3 10 0 4 10 4s13 6 2 8m3-3-3 3 3 2"/></svg>Drag to turn</span>
+    </div>
+    <div class="rg-time">
+      <button class="rg-restart" type="button" aria-label="Replay growth from the beginning"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></svg></button>
+      <button class="rg-grow" type="button"><svg width="13" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M2 1L13 7 2 13Z"/></svg><span>Grow</span></button>
+      <div class="rg-track"><input type="range" min="0" max="3000" value="1000" aria-label="Growth time"><span class="rg-mark">100%</span></div>
+      <output>100%</output>
+    </div>
+    <div class="rg-readings"><span>Length <b class="rg-length"></b> u</span><span>Surface area <b class="rg-area"></b> u²</span></div>
+    <div class="rg-profile">
+      <div><span>Mean radius · start → rim</span><span><span class="rg-trend" role="status"></span> · <span class="rg-rad"></span></span></div>
+      <canvas role="img" aria-label="Mean radius along the growth axis"></canvas>
+    </div>
+    <label class="rg-neck" hidden>Neck constriction<input type="range" min="0" max="80" value="46"><span>46%</span></label>
+    <div class="rg-check">
+      <span class="rg-status" role="status">Checking…</span>
+      <label><input type="checkbox" class="rg-guard"><span>Pause on crossing</span></label>
+    </div>
+  </div>
+  <div class="rg-palette">
+    <div class="rg-section">
+      <div class="rg-modes" role="group" aria-label="Rim tools">
+        <button type="button" class="rg-arrows" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M3 13 13 3M5 3h8v8"/></svg>Arrows</button>
+        <button type="button" class="rg-paint" aria-pressed="false">Paint</button>
+      </div>
+      <div class="rg-actions">
+        <button type="button" class="rg-undo" disabled><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 16 16"><path d="M6 2 2 6l4 4M2 6h7a4 4 0 0 1 0 8H6"/></svg>Undo</button>
+        <button type="button" class="rg-remove" aria-label="Remove selected arrow">Remove</button>
+        <button type="button" class="rg-fill" hidden><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg>Fill rim</button>
+      </div>
+    </div>
+    <div class="rg-grid">
+      <canvas class="rg-wheel" tabindex="0" role="slider" aria-label="Paint angle. Use arrows to move and space to paint." aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas>
+      <div class="rg-vector">
+        <div><span>↑ Forward</span><span class="rg-forward"></span></div>
+        <canvas tabindex="0" role="group" aria-label="Growth vector. Drag up for more forward growth, left to shrink or right to expand. Arrow keys also work."></canvas>
+        <div><span>− Shrink</span><span class="rg-radial"></span><span>Expand +</span></div>
+      </div>
+      <div class="rg-pens" hidden>
+        <div class="rg-group" role="group" aria-label="Paint forward growth"><div>Thickness · forward</div>
+          <button type="button" aria-label="Thin, less forward growth"><i><b style="height:3px"></b></i>Thin</button>
+          <button type="button" aria-label="Medium forward growth"><i><b style="height:7px"></b></i>Mid</button>
+          <button type="button" aria-label="Thick, more forward growth"><i><b style="height:12px"></b></i>Thick</button>
+        </div>
+        <div class="rg-group" role="group" aria-label="Paint expansion"><div>Color · radius</div>
+          <button type="button" aria-label="Red, shrink"><em style="background:#ff796b">−</em>Shrink</button>
+          <button type="button" aria-label="Green, keep radius"><em style="background:#75de9b">=</em>Keep</button>
+          <button type="button" aria-label="Blue, expand"><em style="background:#74b7ff">+</em>Expand</button>
+        </div>
+      </div>
+    </div>
+    <div class="rg-hint">Tap the rim to place an arrow. Drag its tip to edit.</div>
+  </div>
+</div>
+<span role="status" class="rg-hidden"></span>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('rogi-tusks'), $=q=>root.querySelector(q);
+const wheel=$('.rg-wheel'),view=$('.rg-view'),time=$('.rg-track input'),preset=$('select'),play=$('.rg-grow'),undo=$('.rg-undo'),pens=[...root.querySelectorAll('.rg-group button')];
+const {sin,cos,sqrt,PI,abs,max,min,hypot}=Math,T=2*PI,N=96,clamp=(v,l,h)=>max(l,min(h,v));
+const array=fn=>Array.from({length:N},(_,i)=>fn(i*T/N)),X=array(cos),Y=array(sin);
+const swatches=[[255,121,107],[117,222,155],[116,183,255]];
+const mix=(a,b,f)=>a.map((v,k)=>v+(b[k]-v)*f);
+const dye=v=>mix(swatches[1],swatches[v<0?0:2],abs(v));
+const css=a=>'rgb('+a.map(Math.round).join(',')+')';
+const speed=[.5,1,1.5],history=[];
+let width,hue,brush=2,yaw=-.32,pitch=.42,progress=1,playing=false,stamp=0,dirty=true,frame=0,cursor=null;
+const guard=$('.rg-guard'),status=$('.rg-status');
+guard.onchange=()=>{update();save()};
+const pad=$('.rg-vector canvas'),remove=$('.rg-remove');
+let pins=[],active=0,arrows=true,forward,radial;
+let family='ram',range=3;
+// The tusk exponents follow Evans et al. Fig. 4a. Scale, paths, shell
+// constriction and camera settings are visual studies in shared model units.
+const studies={
+ bull:{label:'Loxodonta africana · USNM 49759',age:1.35,mean:1,bend:.102,color:.303,tilt:.04,widen:.20,pitch:-.22,yaw:.14,roll:-3.70,ink:[255,231,184],tuskRadius:.91},
+ cow:{label:'Loxodonta africana · USNM 165501',age:1.35,mean:1,bend:.081,color:.287,tilt:.05,widen:.20,pitch:-.24,yaw:.13,roll:-3.40,ink:[255,235,195],tuskRadius:.60},
+ plecto:{label:'Plectostoma concinnum',age:5.7,mean:1,bend:.5,color:.8,tilt:.19,rate:.38,radius:1.12,pitch:-.55,yaw:-.6,roll:.95,ink:[244,198,134]},
+ kudu:{label:'Tragelaphus strepsiceros',age:2.86,mean:.95,bend:.48,color:.34,tilt:.72,widen:.064,pitch:-.31,yaw:.15,roll:-.89,ink:[177,143,109],rings:13},
+ sable:{label:'Hippotragus niger',age:1.04,mean:.8,bend:.207,color:.62,tilt:.035,widen:.17,pitch:-.36,yaw:-.18,roll:.48,ink:[134,104,80],rings:20},
+ oryx:{label:'Oryx dammah',age:1.14,mean:1.07,bend:.081,color:.30,tilt:.026,widen:.24,pitch:-.27,yaw:.23,roll:-.44,ink:[188,150,108],rings:23},
+ buck:{label:'Antilope cervicapra',age:3.37,mean:1,bend:.535,color:.22,tilt:1.01,widen:.041,pitch:-.2,yaw:.12,roll:-.97,ink:[151,116,79],rings:9},
+ nautilus:{label:'Nautilus pompilius',age:2.65,mean:1,bend:.5,color:.8,tilt:0,rate:1.44,radius:1.19,pitch:-.4,yaw:.26,roll:.28,ink:[255,232,193]},
+ auger:{label:'Terebridae',age:9.6,mean:1,bend:.5,color:.8,tilt:.228,rate:.171,radius:1.34,pitch:-1.30,yaw:-.14,roll:.91,ink:[249,211,154]},
+ sundial:{label:'Architectonica nobilis',age:4.7,mean:1,bend:.5,color:.8,tilt:.039,rate:.60,radius:.619,pitch:-.34,yaw:.17,roll:.52,ink:[244,205,151]}
+};
+const isHorn=()=>['ram','spiral','taper','tight'].includes(family)||!!(studies[family]&&!studies[family].rate);
+let pinch=.46;
+function snapshot(){return {width:width.slice(),hue:hue.slice(),preset:preset.value,family,pinch,range,yaw,pitch,progress,pins:pins.map(p=>({...p})),active,arrows}}
+function record(){history.push(snapshot());if(history.length>32)history.shift();undo.disabled=false}
+function save(){
+ const s=snapshot();
+ s.width=s.width.map(v=>+v.toFixed(5));s.hue=s.hue.map(v=>+v.toFixed(5));
+ window.openai?.setWidgetState?.({modelContent:{shape:s.preset,family,pinch:family==='plecto'?pinch:null,progress:s.progress,arrows:s.pins.length},privateContent:{...s,brush,guard:guard.checked}})?.catch(()=>{});
+}
+function restore(s){
+ if(!s||![s.width,s.hue].every(a=>Array.isArray(a)&&a.length===N&&a.every(Number.isFinite)))return false;
+ width=s.width.map(v=>clamp(v,.38,1.62));hue=s.hue.map(v=>clamp(v,-1,1));
+ pins=(Array.isArray(s.pins)?s.pins:[]).filter(p=>p&&Number.isInteger(p.i)&&p.i>=0&&p.i<N&&Number.isFinite(p.w)&&Number.isFinite(p.c)).slice(0,32).map(p=>({...p}));
+ active=pins.some(p=>p.i===s.active)?s.active:(pins[0]?.i??0);
+ setMode(s.arrows!==false);
+ if([...preset.options].some(o=>o.value===s.preset))preset.value=s.preset;
+ if([s.yaw,s.pitch,s.progress].every(Number.isFinite)){yaw=s.yaw;pitch=s.pitch;progress=max(0,s.progress)}
+ family=s.family||s.preset;range=max(3,s.range||3,Math.ceil(progress));
+ pinch=Number.isFinite(s.pinch)?clamp(s.pinch,0,.8):.46;
+ if(typeof s.guard==='boolean')guard.checked=s.guard;
+ if(pens[s.brush])choose(s.brush);
+ stop();update(true);return true;
+}
+function start(name){
+ pinch=.46;
+ preset.value=family=name;range=3;progress=1;yaw=-.32;pitch=.42;
+ width=array(()=>1);hue=array(()=>0);
+ if(name==='ram'){width=array(a=>1+.5*cos(a-.14));hue=array(()=>.82);pitch=-.45}
+ if(name==='tight'){width=array(a=>.94+.5*cos(a));hue=array(()=>.8);pitch=-.55;progress=1.38}
+ if(name==='spiral'){width=array(a=>.87+.49*cos(a+.19));hue=array(a=>.42+.14*cos(3*a));pitch=-.57;yaw=-.1;progress=2.75}
+ if(name==='plain'){width=array(()=>.5);pitch=.36}
+ if(name==='taper'){width=array(()=>.5);hue=array(()=>1);pitch=-.39}
+ if(name==='ring'){width=array(a=>1+.5*cos(a));yaw=.38;pitch=.48}
+ if(name==='bloom'){width=array(a=>.45+.065*cos(5*a));hue=array(a=>.15+.81*cos(5*a));pitch=.92}
+ const spec=studies[name];
+ if(spec){
+  progress=spec.age;range=max(3,3*Math.ceil((progress+.12)/3));
+  width=array(a=>spec.mean+spec.bend*cos(a));hue=array(()=>spec.color);
+  pitch=spec.pitch;yaw=spec.yaw
+ }
+ pins=[];active=0;
+ if(arrows)place(0);
+ stop();update(true);
+}
+function choose(i){brush=i;pens.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===brush)));update(true)}
+function edit(){preset.value='paint';update(true)}
+function setMode(on){
+ arrows=on;
+ $('.rg-arrows').setAttribute('aria-pressed',String(on));
+ $('.rg-paint').setAttribute('aria-pressed',String(!on));
+ $('.rg-pens').hidden=$('.rg-fill').hidden=on;
+ $('.rg-vector').hidden=remove.hidden=!on;
+ $('.rg-hint').textContent=on?'Tap the rim to place an arrow. Drag its tip to edit.':'Paint under the arrows. Remove an arrow to reveal the paint.';
+ update(true)
+}
+$('.rg-arrows').onclick=()=>{setMode(true);save()};
+$('.rg-paint').onclick=()=>{setMode(false);save()};
+function distance(i,j){return min(abs(i-j),N-abs(i-j))}
+function selected(){return pins.find(p=>p.i===active)}
+// Each arrow adds a smoothly fading correction to the original brush strokes.
+// The nearest other pin truncates the patch on its side so every pin stays exact.
+function fields(){
+ forward=width.slice();radial=hue.slice();
+ for(const p of pins){
+  for(let sign of [-1,1]){
+   let span=15;
+   for(const q of pins)if(q!==p)span=min(span,((q.i-p.i)*sign+N)%N);
+   for(let j=sign<0?1:0;j<span;j++){
+    const i=(p.i+sign*j+N)%N,t=j/span,f=1-t*t*(3-2*t);
+    forward[i]+=f*p.w;radial[i]+=f*p.c;
+   }
+  }
+ }
+ for(let i=0;i<N;i++){forward[i]=clamp(forward[i],.38,1.62);radial[i]=clamp(radial[i],-1,1)}
+}
+function place(i){
+ active=i;pins.push({i,w:0,c:0});
+}
+function changeArrow(w,c){
+ const p=selected();if(!p)return;
+ p.w=clamp(w,.38,1.62)-width[p.i];
+ p.c=(abs(c)<.045?0:clamp(c,-1,1))-hue[p.i];edit()
+}
+remove.onclick=()=>{
+ if(!selected())return;
+ record();pins=pins.filter(p=>p.i!==active);active=pins.at(-1)?.i??0;edit();save()
+};
+function arrow(g,x0,y0,dx,dy,color,size=1,selected=false){
+ const len=hypot(dx,dy),ux=dx/(len||1),uy=dy/(len||1),head=min(len*.52,6*size);
+ const ex=x0+dx,ey=y0+dy;
+ g.save();g.lineJoin=g.lineCap='round';
+ g.beginPath();g.moveTo(x0,y0);g.lineTo(ex,ey);
+ for(const s of [-1,1]){
+  g.moveTo(ex,ey);g.lineTo(ex-head*ux-s*.63*head*uy,ey-head*uy+s*.63*head*ux)
+ }
+ g.strokeStyle='#0c191ddd';g.lineWidth=4.4*size;g.stroke();
+ g.strokeStyle=color;g.lineWidth=2.1*size;g.stroke();
+ g.beginPath();g.arc(x0,y0,(selected?4:2.5)*size,0,T);g.fillStyle=color;g.fill();
+ g.strokeStyle='#0c191d';g.lineWidth=1.3*size;g.stroke();g.restore()
+}
+function drawPad(){
+ if(!arrows||!forward)return;
+ const W=pad.clientWidth,H=pad.clientHeight,d=min(3,devicePixelRatio||1);
+ if(!W||!H)return;
+ const g=pad.getContext('2d');pad.width=Math.round(W*d);pad.height=Math.round(H*d);g.scale(d,d);
+ const x=W/2,y=H-12;
+ g.strokeStyle='#425655';g.lineWidth=1;
+ g.beginPath();g.moveTo(x,7);g.lineTo(x,y);g.moveTo(10,y);g.lineTo(W-10,y);g.stroke();
+ for(let j=0;j<=4;j++)for(let i=-3;i<=3;i++){
+  g.fillStyle='#61817a';g.fillRect(x+(x-17)*i/3-1,y-(H-28)*j/4-1,2,2);
+ }
+ const picked=selected();remove.disabled=!picked;
+ $('.rg-forward').textContent=picked?forward[active].toFixed(2)+'×':'—';
+ $('.rg-radial').textContent=picked?(radial[active]>0?'+':'')+radial[active].toFixed(2):'—';
+ if(!picked){
+  g.fillStyle='#d4f698';g.textAlign='center';g.font='13px system-ui';g.fillText('Tap the rim',x,H/2);return
+ }
+ const dx=(x-17)*radial[active],dy=-(H-28)*forward[active]/1.62;
+ const col=css(dye(radial[active]));
+ g.strokeStyle='#96ac9b';g.setLineDash([3,4]);g.beginPath();g.moveTo(x,y+dy);g.lineTo(x+dx,y+dy);g.lineTo(x+dx,y);g.stroke();g.setLineDash([]);
+ g.fillStyle=col;g.globalAlpha=.22;g.beginPath();g.arc(x+dx,y+dy,15,0,T);g.fill();g.globalAlpha=1;
+ g.strokeStyle=col;g.beginPath();g.arc(x+dx,y+dy,12,0,T);g.stroke();
+ arrow(g,x,y,dx,dy,'#efffd5',1.45,true);
+}
+function drawWheel(){
+ const side=wheel.clientWidth;if(!side||!forward)return;
+ const d=min(3,devicePixelRatio||1),ctx=wheel.getContext('2d');
+ wheel.width=wheel.height=Math.round(side*d);
+ ctx.scale(side*d/200,side*d/200);ctx.translate(100,100);
+ const rad=arrows?64:72;
+ for(let i=0;i<60;i++){
+  const a=T*i/60;ctx.beginPath();ctx.moveTo(92*cos(a),92*sin(a));const r=i%5?95:99;
+  ctx.lineTo(r*cos(a),r*sin(a));ctx.lineWidth=i%5?1:1.6;ctx.strokeStyle=i%5?'#425350':'#798a7e';ctx.stroke();
+ }
+ for(let i=0;i<N;i++){
+  const j=(i+1)%N;
+  for(let f=0;f<1;f+=.25){
+   const a=(i+f)*T/N,w=forward[i]*(1-f)+forward[j]*f,c=radial[i]*(1-f)+radial[j]*f;
+   ctx.beginPath();ctx.arc(0,0,rad,a,a+T/N*.25+.018);ctx.lineWidth=w*18;ctx.strokeStyle=css(dye(c));ctx.stroke();
+  }
+ }
+ if(cursor!==null){
+  ctx.beginPath();ctx.arc(rad*cos(cursor),rad*sin(cursor),11,0,T);ctx.lineWidth=5;ctx.strokeStyle='#122323';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle='#fff9dc';ctx.stroke();
+ }
+ if(arrows){
+  for(let i=0;i<N;i+=8){
+   if(pins.some(p=>distance(i,p.i)<5))continue;
+   arrow(ctx,rad*X[i],rad*Y[i],11*radial[i],-13*forward[i],'#fcfff2',.88);
+  }
+  for(const p of pins){
+   const i=p.i,sel=i===active,x=rad*X[i],y=rad*Y[i];
+   ctx.beginPath();ctx.arc(x,y,sel?11:7,0,T);ctx.fillStyle='#193033';ctx.fill();
+   ctx.strokeStyle=sel?'#dcff9e':'#f6edd6';ctx.lineWidth=sel?3:2;ctx.stroke();
+   arrow(ctx,x,y,15*radial[i],-18*forward[i],sel?'#dbff9a':'#ffe6a2',1.35,true)
+  }
+  ctx.textAlign='center';ctx.fillStyle='#d4f698';ctx.font='600 17px system-ui';
+  ctx.fillText(pins.length?Math.round(active*360/N)+'°':'Tap rim',0,1);
+  ctx.fillStyle='#b8c6c1';ctx.font='12px system-ui';ctx.fillText(pins.length+' arrow'+(pins.length===1?'':'s'),0,18);
+  drawPad();return
+ }
+ ctx.fillStyle=brush<3?'#d4f698':css(swatches[brush-3]);ctx.strokeStyle=ctx.fillStyle;
+ ctx.lineCap='round';ctx.beginPath();
+ if(brush<3){ctx.moveTo(-13,-12);ctx.lineTo(13,-12);ctx.lineWidth=[3,7,12][brush];ctx.stroke()}
+ else{ctx.arc(0,-12,9,0,T);ctx.fill()}
+ ctx.textAlign='center';ctx.font='500 16px system-ui';ctx.fillText(['Thin','Mid','Thick','Shrink','Keep','Expand'][brush],0,17);
+}
+function dab(a){
+ const dest=brush<3?width:hue, target=brush<3?speed[brush]:brush-4;
+ for(let i=0;i<N;i++){
+  const d=abs(Math.atan2(sin(a-T*i/N),cos(a-T*i/N)));
+  if(d>.59)continue;
+  const f=clamp((.59-d)/.45,0,1);
+  dest[i]+= (target-dest[i])*f*f*(3-2*f);
+ }
+}
+function gesture(node,begin,move,end){
+ let id=null;
+ const point=e=>{const r=node.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ node.addEventListener('pointerdown',e=>{
+  if(id!==null||e.button!==0)return;
+  if(begin(...point(e))===false)return;
+  id=e.pointerId;node.setPointerCapture(id);e.preventDefault();
+ });
+ node.addEventListener('pointermove',e=>{if(id===e.pointerId)move(...point(e))});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])node.addEventListener(type,e=>{if(e.pointerId===id){id=null;end()}});
+}
+let last=null;
+function paintAt(x,y){
+ x-=.5;y-=.5;
+ if(hypot(x,y)<.135){last=null;return false}
+ const a=Math.atan2(y,x);
+ if(last===null)dab(a);
+ else{
+  const delta=Math.atan2(sin(a-last),cos(a-last)), steps=max(1,Math.ceil(abs(delta)*N/T));
+  for(let j=1;j<=steps;j++)dab(last+delta*j/steps);
+ }
+ last=cursor=a;edit();
+}
+let dragPin=null;
+function pinAt(i){
+ const near=pins.find(p=>distance(i,p.i)<5);
+ if(near){active=near.i;update(true);return false}
+ record();place(i);
+ if(forward){selected().w=forward[i]-width[i];selected().c=radial[i]-hue[i]}
+ edit();return true
+}
+gesture(wheel,(x,y)=>{
+ if(arrows){
+  if(hypot(x-.5,y-.5)<.15)return false;
+  const hit=pins.find(p=>hypot(200*x-100-64*X[p.i]-15*radial[p.i],200*y-100-64*Y[p.i]+18*forward[p.i])<12);
+  const i=hit?.i??((Math.round(Math.atan2(y-.5,x-.5)*N/T)+N)%N);
+  const added=pinAt(i);
+  dragPin={x,y,added,w:forward[active],c:radial[active]};return
+ }
+ if(hypot(x-.5,y-.5)<.135)return false;
+ record();last=null;paintAt(x,y)
+},(x,y)=>{
+ if(!dragPin)return paintAt(x,y);
+ const p=dragPin,dx=x-p.x,dy=y-p.y;
+ if(!p.moved&&hypot(dx,dy)<.022)return;
+ if(!p.added&&!p.moved)record();
+ p.moved=true;changeArrow(p.w-3*dy,p.c+4*dx)
+},()=>{dragPin=last=cursor=null;update(true);save()});
+function padMove(x,y){
+ const W=pad.clientWidth,H=pad.clientHeight;
+ changeArrow((H-12-y*H)*1.62/(H-28),(x-.5)*W/(W/2-17))
+}
+gesture(pad,(x,y)=>{if(!selected())return false;record();padMove(x,y)},padMove,save);
+pad.onkeydown=e=>{
+ if(!e.key.startsWith('Arrow')||!selected())return;
+ e.preventDefault();if(!e.repeat)record();
+ changeArrow(forward[active]+.1*((e.key==='ArrowUp')-(e.key==='ArrowDown')),radial[active]+.1*((e.key==='ArrowRight')-(e.key==='ArrowLeft')));save()
+};
+let ox,oy;
+gesture(view,(x,y)=>{ox=x;oy=y},(x,y)=>{yaw+=(x-ox)*5;pitch=clamp(pitch+(y-oy)*4,-PI/2,PI/2);ox=x;oy=y;update()},save);
+let keyAngle=0;
+wheel.onkeydown=e=>{
+ if(e.key.startsWith('Arrow'))keyAngle=(keyAngle+(['ArrowRight','ArrowDown'].includes(e.key)?5:355))%360;
+ else if(e.key===' '||e.key==='Enter'){
+  if(arrows)pinAt(Math.round(keyAngle*N/360)%N);
+  else{record();dab(keyAngle*PI/180);edit()}
+  save()
+ }
+ else return;
+ e.preventDefault();cursor=keyAngle*PI/180;wheel.setAttribute('aria-valuenow',keyAngle);drawWheel();
+};
+wheel.onblur=()=>{cursor=null;drawWheel()};
+view.onkeydown=e=>{
+ if(!e.key.startsWith('Arrow'))return;e.preventDefault();
+ yaw+=(Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft'))*.2;
+ pitch=clamp(pitch+(Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp'))*.2,-PI/2,PI/2);update();save();
+};
+pens.forEach((b,i)=>b.onclick=()=>{choose(i);save()});
+$('.rg-fill').onclick=()=>{record();if(brush<3)width.fill(speed[brush]);else hue.fill(brush-4);edit();save()};
+undo.onclick=()=>{if(history.length){restore(history.pop());undo.disabled=!history.length;save()}};
+preset.onchange=()=>{const name=preset.value;preset.value=previous;record();start(name);save()};
+function stepSpecimen(step){
+ const options=[...preset.options].filter(o=>!o.disabled);
+ const index=options.findIndex(o=>o.value===family);
+ record();start(options[(index+step+options.length)%options.length].value);save()
+}
+$('.rg-before').onclick=()=>stepSpecimen(-1);
+$('.rg-after').onclick=()=>stepSpecimen(1);
+let previous='ram';
+function stop(){playing=false;play.querySelector('span').textContent='Grow';play.querySelector('path').setAttribute('d','M2 1L13 7 2 13Z')}
+function toggleGrowth(){
+ if(playing){stop();save();return}
+ playing=true;stamp=performance.now();play.querySelector('span').textContent='Pause';
+ play.querySelector('path').setAttribute('d','M2 1h4v12H2zM9 1h4v12H9z');update();
+}
+$('.rg-restart').onclick=()=>{stop();progress=0;range=3;toggleGrowth()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stop();save()}});
+let touchStart=null,touchTap=-Infinity;
+play.onpointerdown=e=>{if(e.pointerType==='touch')touchStart=[e.clientX,e.clientY]};
+play.onpointercancel=()=>{touchStart=null};
+play.onpointerup=e=>{
+ if(e.pointerType==='touch'&&touchStart&&hypot(e.clientX-touchStart[0],e.clientY-touchStart[1])<12){
+  touchTap=performance.now();toggleGrowth();
+ }
+ touchStart=null;
+};
+play.onclick=e=>{if(!e.detail||performance.now()-touchTap>500)toggleGrowth()};
+time.oninput=()=>{progress=+time.value/1000;stop();update()};time.onchange=save;
+const neckInput=$('.rg-neck input');
+let changingNeck=false;
+neckInput.oninput=()=>{
+ if(!changingNeck)record();
+ changingNeck=true;pinch=neckInput.valueAsNumber/100;update(true);
+};
+neckInput.onchange=()=>{changingNeck=false;save()};
+// The birth coordinate runs from zero at the oldest tip to age at the base.
+// The rooted frame advances backwards through the deposited layers. Each new
+// basal band moves the older structure as a rigid unit. Color belongs to birth.
+let M=1,count=2*N,baked=-1;
+const capacity=320,data=()=>new Float32Array(N*(capacity+1));
+const pattern=data();
+const fromRim=new Float64Array(capacity+1),meanRadius=new Float64Array(capacity+1);
+let axisLength=0,surfaceArea=0;
+function areaOf(i,j,k){
+ const a=x[j]-x[i],b=y[j]-y[i],c=z[j]-z[i],d=x[k]-x[i],e=y[k]-y[i],f=z[k]-z[i];
+ return .5*sqrt((b*f-c*e)**2+(c*d-a*f)**2+(a*e-b*d)**2)
+}
+function measure(){
+ surfaceArea=0;
+ for(let i=0;i<M*N;i++){
+  const j=(i+1)%N?i+1:i+1-N;
+  surfaceArea+=areaOf(i,j,i+N)+areaOf(j,i+N,j+N);
+ }
+}
+const x=data(),y=data(),z=data(),px=data(),py=data(),pz=data(),cr=data(),cg=data(),cb=data(),tex=data();
+let image,depth,scale,originX,originY;
+const ctx=view.getContext('2d',{alpha:true});
+function generate(){
+ const spec=studies[family],shell=!!spec?.rate;
+ const tusk=!!spec?.tuskRadius,neck=family==='plecto';
+ const horn=isHorn(),helix=family==='spiral';
+ axisLength=0;
+ // Slow simulated time only at extreme scales. Keep the ratio of successive turns.
+ const beyond=shell?spec.rate*(progress-spec.age)-6:0;
+ const age=beyond>0?spec.age+(6+Math.log1p(beyond))/spec.rate:
+           tusk?progress+.005:horn?progress+.036:max(.0001,progress);
+ // Sample stable birth dates, with a partial layer at the growing base.
+ const density=min(108,capacity/age);
+ M=clamp(Math.ceil(age*density),1,capacity);count=(M+1)*N;
+ let m=0,a=0,b=0;
+ for(let i=0;i<N;i++){m+=forward[i]/N;a+=2*forward[i]*X[i]/N;b+=2*forward[i]*Y[i]/N}
+ const h=hypot(a,b),ux=h>1e-7?a/h:1,uy=h>1e-7?b/h:0;
+ const L=4*PI*m;
+ const outer=X.map((v,i)=>v*ux+Y[i]*uy),across=X.map((v,i)=>Y[i]*ux-v*uy);
+ const offset=outer.map((v,i)=>.24*Math.tanh(4*(forward[i]-m-h*v)));
+ const turn=4*PI*h;
+ const colors=radial.map(c=>mix(spec?.ink||[246,219,168],dye(c),spec ? .01 : horn ? .085 : .24));
+ // An increasing bend radius lets new coils open out around the first curl.
+ // The corkscrew study tilts the axis of rotation out of the rim plane.
+ const tilt=spec?.tilt??(family==='tight'?.12:helix?.43:family==='ram'?.105:0),S=sin(tilt),C=cos(tilt);
+ function phase(u){
+  if(neck&&u>5.2)return turn*(5.2+Math.log1p(4*(u-5.2))/4);
+  if(shell)return turn*u;
+  const widening=spec?.widen??((helix||family==='tight')?.17:.68);
+  if(horn)return turn*Math.log1p(widening*u)/widening;
+  return turn*(u<=1?u:1+Math.log1p(1.25*(u-1))/1.25);
+ }
+ const rootPhase=phase(age);
+ // A shell's successive turns get larger. Keep the two brush fields editable.
+ function sizeAt(u){return Math.exp(spec.rate*(u-spec.age))}
+ let cx=0,cy=0,cz=0,prior=age,angle=0;
+ for(let j=0;j<=M;j++){
+  const birth=j===0?age:(M-j)/density;
+  const next=rootPhase-phase(birth);
+  const mid=(angle+next)*.5,half=(next-angle)*.5;
+  const sc=shell?sizeAt(birth):1;
+  const len=L*(prior-birth)*(shell?sizeAt((prior+birth)*.5):1),arc=abs(half)<1e-8?len:len*sin(half)/half;
+  axisLength+=len;
+  fromRim[j]=axisLength;meanRadius[j]=0;
+  cx-=C*sin(mid)*arc;
+  cy+=S*C*(len-cos(mid)*arc);
+  cz+=S*S*len+C*C*cos(mid)*arc;
+  prior=birth;angle=next;
+  const ca=cos(angle),sa=sin(angle);
+  const growth=birth<=1?birth:1+1.6*Math.log1p((birth-1)/1.6);
+  const cap=1-Math.exp(-birth*12);
+  const seed=.19*cap;
+  const frequency=spec?.rings||22,ring=birth*T*frequency;
+  const detail=clamp((density/frequency-2)/1.8,0,1);
+  const ridged=spec&&!shell&&!tusk;
+  const neckFactor=neck?1-pinch*Math.exp(-(((birth-5.13)/.16)**2)):1;
+  const grain=1+detail*((ridged?.037:.016)*sin(ring)+.005*sin(ring*.48))*(ridged?min(1,birth*2):1);
+  for(let i=0;i<N;i++){
+   const p=j*N+i,paint=radial[i];
+   // In a horn the first cap is tiny. Paint acts on successive basal layers.
+   // Red constricts that cap, green keeps its radius, blue flares it out.
+   let radius=horn?seed/(1+max(0,-paint)*growth*2)+max(0,paint)*growth
+                  :max(.025,1+paint*growth);
+   if(family==='taper')radius=(1-max(0,paint))*seed/(1+max(0,-paint)*growth*2)+max(0,paint)*birth;
+   if(tusk){
+    // At default paint r = R * (s / sRef)^p. The short cap keeps
+    // neutral and negative edits finite right at the tip.
+    const s=L*birth,sRef=4*PI*spec.mean*(spec.age+.005);
+    radius=spec.tuskRadius*(s/sRef)**spec.color*
+           max(1,s)**(paint-spec.color);
+   }
+   if(shell){
+    const dilation=spec.rate*birth;
+    radius=spec.radius*sc*neckFactor*Math.exp(clamp((paint-spec.color)*dilation/spec.color,-10,1.6));
+   }
+   meanRadius[j]+=radius/N;
+   const vein=.009*sin(i*17+birth*5)+.011*sin(i*7*T/N+birth*4);
+   const rad=radius*(shell?1+.006*cos(12*i*T/N):tusk||family==='ring'||family==='plain'||family==='taper'?1:grain+vein*sin(PI*min(birth,1)));
+   const u=rad*outer[i],v=rad*across[i],w=offset[i]*min(1,radius);
+   const U=cx+u*ca+v*S*sa-w*C*sa;
+   const V=cy-u*S*sa+v*(C*C+S*S*ca)+w*S*C*(1-ca);
+   x[p]=U*ux-V*uy;y[p]=U*uy+V*ux;z[p]=cz+u*C*sa+v*S*C*(1-ca)+w*(S*S+C*C*ca);
+   const burnish=horn?.66+.36*(1-Math.exp(-birth*3)):1;
+   tex[p]=tusk?(.86+.14*Math.exp(-birth*2)+.012*cos(i*13*T/N+birth*3)+.014*sin(i*5*T/N-birth))
+               :burnish*(.96+(shell?0:detail*(ridged?.11:.054)*cos(ring))+.022*sin(ring*.27+i*.21));
+   if(shell){
+    const theta=i*T/N;
+    if(neck){
+     pattern[p]=.16+.1*cos(19*T*birth+sin(theta));
+    }else if(family==='nautilus'){
+     const stripe=sin(13*T*birth+5*(1-cos(theta))+1.2*sin(31*birth)+.3*cos(6*theta));
+     pattern[p]=clamp((stripe-.15-.55*(1-cos(theta)))*2,0,1);
+    }else if(family==='sundial'){
+     pattern[p]=clamp((cos(theta*9)+.62*cos(20*T*birth+theta*3)-.45)*1.5,0,1);
+    }else{
+     pattern[p]=clamp(.24+.43*cos(theta*6)+.28*sin(9*T*birth+3*theta)+.25*sin(2*theta),0,1);
+    }
+   }
+  }
+ }
+ return colors;
+}
+// Test the same triangles that are drawn, in object space. Bounds on bands,
+// arcs and quads let distant parts of the shell skip the triangle tests.
+const arcSize=8,arcs=N/arcSize;
+const boxes=n=>new Float32Array(6*n);
+const bands=boxes(capacity),chunks=boxes(capacity*arcs),cells=boxes(capacity*N);
+const hot=new Uint8Array(capacity*N);
+const cuts=[];
+function overlaps(box,i,j){
+ return box[i]<=box[j+3]&&box[j]<=box[i+3]&&box[i+1]<=box[j+4]&&box[j+1]<=box[i+4]&&box[i+2]<=box[j+5]&&box[j+2]<=box[i+5];
+}
+function combine(dst,i,src,start,size){
+ let ax=Infinity,ay=Infinity,az=Infinity,bx=-Infinity,by=-Infinity,bz=-Infinity;
+ for(let j=start;j<start+6*size;j+=6){
+  ax=min(ax,src[j]);ay=min(ay,src[j+1]);az=min(az,src[j+2]);
+  bx=max(bx,src[j+3]);by=max(by,src[j+4]);bz=max(bz,src[j+5]);
+ }
+ dst[i]=ax;dst[i+1]=ay;dst[i+2]=az;dst[i+3]=bx;dst[i+4]=by;dst[i+5]=bz;
+}
+function bounds(){
+ for(let p=0;p<M*N;p++){
+  const q=(p+1)%N?p+1:p+1-N,i=6*p;
+  cells[i]=min(x[p],x[q],x[p+N],x[q+N]);cells[i+1]=min(y[p],y[q],y[p+N],y[q+N]);
+  cells[i+2]=min(z[p],z[q],z[p+N],z[q+N]);cells[i+3]=max(x[p],x[q],x[p+N],x[q+N]);
+  cells[i+4]=max(y[p],y[q],y[p+N],y[q+N]);cells[i+5]=max(z[p],z[q],z[p+N],z[q+N]);
+ }
+ for(let a=0;a<M*arcs;a++)combine(chunks,6*a,cells,6*a*arcSize,arcSize);
+ for(let j=0;j<M;j++)combine(bands,6*j,chunks,6*j*arcs,arcs);
+}
+// Intersect an edge with a triangle. Require a strict passage through its plane
+// so ordinary shared vertices, a single touch and an end-to-end seam are legal.
+let cutA,cutB,cutT;
+function crosses(i,j,a,b,c){
+ if(i===a||i===b||i===c||j===a||j===b||j===c)return false;
+ const ux=x[b]-x[a],uy=y[b]-y[a],uz=z[b]-z[a];
+ const vx=x[c]-x[a],vy=y[c]-y[a],vz=z[c]-z[a];
+ const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+ const sx=x[i]-x[a],sy=y[i]-y[a],sz=z[i]-z[a];
+ const dx=x[j]-x[i],dy=y[j]-y[i],dz=z[j]-z[i];
+ const num=nx*sx+ny*sy+nz*sz,den=nx*dx+ny*dy+nz*dz;
+ const t=-num/den;
+ if(!(t>1e-6&&t<1-1e-6))return false;
+ const n2=nx*nx+ny*ny+nz*nz;
+ if(n2<1e-24||min(num*num,(num+den)**2)<n2*1e-14)return false;
+ const ax=sx+t*dx,ay=sy+t*dy,az=sz+t*dz;
+ const u=(ay*vz-az*vy)*nx+(az*vx-ax*vz)*ny+(ax*vy-ay*vx)*nz;
+ if(u< -1e-7*n2||u>1.0000001*n2)return false;
+ const v=(uy*az-uz*ay)*nx+(uz*ax-ux*az)*ny+(ux*ay-uy*ax)*nz;
+ if(v< -1e-7*n2||u+v>1.0000001*n2)return false;
+ cutA=i;cutB=j;cutT=t;return true;
+}
+function triangles(a,b,c,d,e,f){
+ return crosses(a,b,d,e,f)||crosses(b,c,d,e,f)||crosses(c,a,d,e,f)||
+        crosses(d,e,a,b,c)||crosses(e,f,a,b,c)||crosses(f,d,a,b,c);
+}
+function quads(i,j){
+ const a=(i+1)%N?i+1:i+1-N,b=(j+1)%N?j+1:j+1-N;
+ return triangles(i,a,i+N,j,b,j+N)||triangles(i,a,i+N,b,j+N,b+N)||
+        triangles(a,i+N,a+N,j,b,j+N)||triangles(a,i+N,a+N,b,j+N,b+N);
+}
+// In the fixed-density phase each complete older layer moves rigidly.
+// On a clean growing run only the new and formerly partial layers need testing.
+let checkedRows=0,checkedTime=-1;
+function checkSurface(newRule=false){
+ const reuse=!newRule&&!cuts.length&&checkedTime>=0&&progress>=checkedTime&&progress<capacity/108-.037;
+ const newest=reuse?min(M-1,M-checkedRows+1):M-1;
+ checkedRows=M;checkedTime=progress;
+ cuts.length=0;hot.fill(0);bounds();
+ for(let a=newest;a>=0;a--)for(let b=a;b<M;b++){
+  if(!overlaps(bands,a*6,b*6))continue;
+  for(let u=a*arcs;u<(a+1)*arcs;u++){
+   const q=u*6,r=b*6;
+   if(chunks[q]>bands[r+3]||chunks[q+1]>bands[r+4]||chunks[q+2]>bands[r+5]||
+      chunks[q+3]<bands[r]||chunks[q+4]<bands[r+1]||chunks[q+5]<bands[r+2])continue;
+   for(let v=max(u,b*arcs);v<(b+1)*arcs;v++){
+    if(!overlaps(chunks,u*6,v*6))continue;
+    for(let i=u*arcSize;i<(u+1)*arcSize;i++)for(let j=max(i+1,v*arcSize);j<(v+1)*arcSize;j++){
+     if(!overlaps(cells,i*6,j*6))continue;
+     // Ignore the immediate mesh neighborhood, including the angular seam.
+     if(b-a<=1){const gap=Math.abs(i%N-j%N);if(gap<=1||gap===N-1)continue}
+     if(!quads(i,j))continue;
+     hot[i]=hot[j]=1;
+     cuts.push([cutA,cutB,cutT]);
+    }
+   }
+  }
+ }
+ return cuts.length;
+}
+
+let colors;
+function profile(){
+ const canvas=$('.rg-profile canvas'),w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h)return;
+ const d=min(2,devicePixelRatio||1);
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+ const g=canvas.getContext('2d');g.scale(d,d);
+ const trend=$('.rg-trend'),r=meanRadius[0],peak=max(...meanRadius.subarray(0,M+1),1e-8);
+ const dx=j=>3+(w-6)*(1-fromRim[j]/axisLength),dy=j=>h-3-(h-8)*meanRadius[j]/peak;
+ const sign=j=>Math.sign(Math.abs(meanRadius[j]-meanRadius[j+1])<peak*1e-9?0:meanRadius[j]-meanRadius[j+1]);
+ const direction=sign(0),label=['Narrowing','Steady','Widening'][direction+1];
+ trend.dataset.down=String(direction<0);
+ if(trend.textContent!==label)trend.textContent=label;
+ g.beginPath();g.moveTo(3,h-2);
+ for(let j=M;j>=0;j--)g.lineTo(dx(j),dy(j));
+ g.lineTo(w-3,h-2);g.fillStyle='rgba(197,222,193,.12)';g.fill();
+ g.lineCap='round';g.lineWidth=2;
+ let narrowing=false;
+ for(let j=M-1;j>=0;j--){
+  const down=sign(j)<0;narrowing||=down;
+  g.strokeStyle=down?css(swatches[0]):css(swatches[1]);
+  g.beginPath();g.moveTo(dx(j+1),dy(j+1));g.lineTo(dx(j),dy(j));g.stroke();
+ }
+ g.fillStyle=g.strokeStyle;g.beginPath();g.arc(dx(0),dy(0),3,0,T);g.fill();
+ canvas.setAttribute('aria-label','Mean radius by distance from start. Rim '+r.toFixed(3)+' units. '+(narrowing?'Includes a narrowing section.':'') );
+ $('.rg-rad').textContent=r.toFixed(2)+' u';
+}
+function render(){
+ const w=view.clientWidth,ht=view.clientHeight;if(!w||!ht)return;
+ const d=min(2.4,devicePixelRatio||1,sqrt(510000/(w*ht)));
+ const W=Math.round(w*d),H=Math.round(ht*d);
+ if(view.width!==W||view.height!==H||!image){
+  view.width=W;view.height=H;
+  image=ctx.createImageData(W,H);depth=new Float32Array(W*H);
+ }
+ if(dirty){fields();drawWheel()}
+ if(dirty||baked!==progress){
+  colors=generate();measure();checkSurface(dirty);dirty=false;baked=progress;
+  profile();
+  $('.rg-length').textContent=axisLength.toFixed(2);
+  $('.rg-area').textContent=surfaceArea.toFixed(2);
+  $('.rg-latin').textContent=studies[family]?.label||'';
+  $('.rg-neck').hidden=family!=='plecto';
+  if(family==='plecto'){
+   const value=Math.round(pinch*100);
+   if(neckInput.valueAsNumber!==value)neckInput.value=value;
+   $('.rg-neck span').textContent=value+'%';
+   neckInput.setAttribute('aria-valuetext',value+' percent');
+  }
+ }
+ const hit=cuts.length>0;
+ if(hit&&guard.checked&&playing){stop();save()}
+ play.disabled=hit&&guard.checked;
+ const note=hit?(guard.checked?'Crossing · paused':'Self-intersection'):'No crossing';
+ if(status.textContent!==note){status.textContent=note;status.dataset.hit=String(hit)}
+ view.setAttribute('aria-label',(studies[family]?.label||family)+'. '+note+'. Drag or use arrow keys to rotate.');
+ const bytes=image.data;bytes.fill(0);depth.fill(-Infinity);
+ const cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch);
+ const spec=studies[family],roll=spec?.roll||0,rc=cos(roll),rs=sin(roll);
+ let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+ for(let p=0;p<count;p++){
+  const f=cy*y[p]-sy*x[p];
+  const qx=cy*x[p]+sy*y[p],qy=sp*f-cp*z[p];
+  const xx=px[p]=qx*rc-qy*rs,yy=py[p]=qy*rc+qx*rs;pz[p]=cp*f+sp*z[p];
+  if(xx<left)left=xx;if(xx>right)right=xx;if(yy<top)top=yy;if(yy>bottom)bottom=yy;
+ }
+ scale=min(.87*W/max(right-left,3.65),.81*H/max(bottom-top,3.65));
+ originX=W*.5-(right+left)*scale*.5;originY=H*.49-(bottom+top)*scale*.5;
+ const rows=M;
+ const lastRow=rows*N;
+ for(let p=0;p<lastRow+N;p++){
+  const i=p%N;
+  const l=i?p-1:p+N-1,r=i===N-1?p-N+1:p+1;
+  const up=p+N<count?p+N:p,down=p>=N?p-N:p;
+  const dx=px[r]-px[l],dy=py[r]-py[l],dz=pz[r]-pz[l];
+  const ex=px[up]-px[down],ey=py[up]-py[down],ez=pz[up]-pz[down];
+  let nx=dy*ez-dz*ey,ny=dz*ex-dx*ez,nz=dx*ey-dy*ex;
+  const inv=1/(sqrt(nx*nx+ny*ny+nz*nz)||1);
+  nx*=inv;ny*=inv;nz*=inv;
+  const side=nz>=0?1:-1;
+  const light=max(0,side*(-.54*nx-.73*ny+.41*nz));
+  const highlight=Math.pow(max(0,side*(-.32*nx-.43*ny+.844*nz)),19)*53;
+  const edge=(1-abs(nz))**3;
+  const lum=(.36+.7*light+.14*edge)*tex[p]*(nz<0?.55:1);
+  const gleam=highlight+edge*19, base=colors[i], band=p<N;
+  const c=band?dye(radial[i]):base;
+  cr[p]=c[0]*lum+gleam;cg[p]=c[1]*lum+gleam;cb[p]=c[2]*lum+gleam+edge*9;
+  if(spec?.rate&&!band){
+   const ink=pattern[p]*lum;
+   cr[p]-=105*ink;cg[p]-=153*ink;cb[p]-=138*ink;
+  }
+ }
+ for(let p=0;p<lastRow+N;p++){px[p]=originX+scale*px[p];py[p]=originY+scale*py[p]}
+ function triangle(i,j,k){
+  const ax=px[i],ay=py[i],bx=px[j],by=py[j],cx=px[k],cy=py[k];
+  const ux=bx-ax,uy=by-ay,vx=cx-ax,vy=cy-ay;
+  const det=ux*vy-uy*vx;
+  if(abs(det)<1e-6)return;
+  const x0=max(0,Math.ceil(min(ax,bx,cx))),x1=min(W-1,Math.floor(max(ax,bx,cx)));
+  const y0=max(0,Math.ceil(min(ay,by,cy))),y1=min(H-1,Math.floor(max(ay,by,cy)));
+  const du=vy/det,dv=-uy/det,az=pz[i],bz=pz[j],cz=pz[k];
+  for(let py0=y0;py0<=y1;py0++){
+   let u=((x0-ax)*vy-(py0-ay)*vx)/det,v=((py0-ay)*ux-(x0-ax)*uy)/det,ptr=py0*W+x0;
+   for(let xx=x0;xx<=x1;xx++,u+=du,v+=dv,ptr++){
+    const t=1-u-v;
+    if(u<-.00001||v<-.00001||t<-.00001)continue;
+    const zz=az*t+bz*u+cz*v;
+    if(zz<depth[ptr])continue;
+    depth[ptr]=zz;
+    const p=4*ptr;
+    bytes[p]=cr[i]*t+cr[j]*u+cr[k]*v;
+    bytes[p+1]=cg[i]*t+cg[j]*u+cg[k]*v;
+    bytes[p+2]=cb[i]*t+cb[j]*u+cb[k]*v;
+    bytes[p+3]=255;
+   }
+  }
+ }
+ if(hit)for(let i=0;i<lastRow;i++)if(hot[i]){
+  const j=(i+1)%N?i+1:i+1-N;
+  for(const p of [i,j,i+N,j+N]){cr[p]=255;cg[p]=82;cb[p]=54}
+ }
+ for(let i=0;i<lastRow;i++){
+  const j=(i+1)%N?i+1:i+1-N;
+  triangle(i,j,i+N);triangle(j,i+N,j+N);
+ }
+ ctx.putImageData(image,0,0);
+ // Show only the unoccluded part of the active rim.
+ ctx.lineWidth=max(1,d*1.5);ctx.lineCap='round';
+ for(let i=0;i<N;i++){
+  const p=i,q=(i+1)%N;
+  const index=Math.round(py[p])*W+Math.round(px[p]);
+  if(pz[p]+.05<depth[index])continue;
+  ctx.strokeStyle=css(dye(radial[i]));ctx.beginPath();ctx.moveTo(px[p],py[p]);ctx.lineTo(px[q],py[q]);ctx.stroke();
+ }
+ const visibility=isHorn()?clamp((progress-.06)/.13,0,1):1;
+ if(arrows&&visibility>0){
+  // The mesh displacement gives the projected direction of actual travel.
+  // Sample a few layers to smooth away the ridges of the surface.
+  const spacing=[];
+  function show(i,kind){
+   const p=i,ax=px[p],ay=py[p],idx=Math.round(ay)*W+Math.round(ax);
+   if(!kind&&(pz[p]+.05<depth[idx]||spacing.some(([a,b])=>hypot(a-ax,b-ay)<13*d)))return;
+   const a=i,b=min(M,3)*N+i;
+   const vx=x[b]-x[a],vy=y[b]-y[a],vz=z[b]-z[a];
+   const factor=d*(kind?18:12)*(forward[i]+.36)/max(.0001,hypot(vx,vy,vz));
+   const hx=(cy*vx+sy*vy)*factor,hy=(sp*(cy*vy-sy*vx)-cp*vz)*factor;
+   const dx=hx*rc-hy*rs,dy=hy*rc+hx*rs;
+   const reach=min(1,(W-ax-5*d)/max(.001,dx),(ax-5*d)/max(.001,-dx),(H-ay-5*d)/max(.001,dy),(ay-5*d)/max(.001,-dy));
+   ctx.globalAlpha=visibility*(kind?1:.8);
+   arrow(ctx,ax,ay,dx*reach,dy*reach,kind===2?'#dcff9e':kind?'#ffe6a2':'#f1f8e6',d*(kind?1.18:.82),kind===2);
+   ctx.globalAlpha=1;spacing.push([ax,ay])
+  }
+  for(let i=0;i<N;i+=8)if(!pins.some(p=>distance(i,p.i)<4))show(i,0);
+  for(const p of pins)if(p.i!==active)show(p.i,1);
+  if(selected())show(active,2)
+ }
+ // Anchor markers in 3D so they follow the same crossing while orbiting.
+ // Outline the earliest crossing even if it is behind the near wall.
+ if(hit){
+  ctx.save();
+  const point=([a,b,t])=>[px[a]+(px[b]-px[a])*t,py[a]+(py[b]-py[a])*t];
+  const [hx,hy]=point(cuts[0]);
+  ctx.beginPath();
+  for(const cut of cuts){
+   const [u,v]=point(cut);
+   ctx.moveTo(u+1.6*d,v);ctx.arc(u,v,1.6*d,0,T)
+  }
+  ctx.fillStyle='#ff4837';ctx.fill();
+  ctx.translate(hx,hy);ctx.scale(d,d);ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(0,0,10,0,T);
+  ctx.strokeStyle='#321816';ctx.lineWidth=4;ctx.stroke();
+  ctx.strokeStyle='#ffb194';ctx.lineWidth=2;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-3,-3);ctx.lineTo(3,3);ctx.moveTo(3,-3);ctx.lineTo(-3,3);
+  ctx.strokeStyle='#491d18';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#fff4dc';ctx.lineWidth=1.8;ctx.stroke();
+  ctx.restore()
+ }
+}
+function tick(now){
+ frame=0;
+ if(playing){
+  // In challenge mode a slow frame must not skip whole bands of growth.
+  const step=max(0,now-stamp)/6500;
+  progress+=guard.checked?min(1/108,step):step;stamp=now;
+  if(progress>=range)range=3*(Math.floor(progress/3)+1);
+ }
+ const value=Math.round(progress*100);
+ time.max=Math.round(range*1000);time.value=Math.round(progress*1000);
+ time.style.setProperty('--progress',(100*progress/range)+'%');
+ $('.rg-mark').style.setProperty('--at','calc('+100/range+'% + '+(8.5-17/range)+'px)');
+ $('.rg-mark').hidden=range>9;
+ time.setAttribute('aria-valuetext',value+' percent');$('output').textContent=value+'%';
+ render();
+ if(playing)update();
+}
+function update(change=false){
+ previous=preset.value;
+ dirty=dirty||change;
+ if(!frame)frame=requestAnimationFrame(tick);
+}
+if(!restore(window.openai?.widgetState?.privateContent)){setMode(false);start('bull')}
+choose(brush);
+window.addEventListener('openai:set_globals',e=>{const s=e.detail?.globals?.widgetState?.privateContent;if(s&&!playing&&cursor===null)restore(s)});
+const ro=new ResizeObserver(()=>{drawWheel();if(axisLength)profile();update()});ro.observe(view);ro.observe(wheel);ro.observe(pad);
+})();
+</script>
+</div>

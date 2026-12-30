@@ -1,0 +1,3789 @@
+<div id="rogi-compendium">
+<style>
+#rogi-compendium{--ink:#f4f4e9;--sage:#b1c6be;--lime:#d5f79a;--hair:#344544;--surface:#182727;--button:#253736;--warm:#ffba8b;color:var(--ink);background:#101b1c;border-radius:20px;overflow:hidden;font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;container-type:inline-size;user-select:none;-webkit-user-select:none;color-scheme:dark}
+#rogi-compendium *{box-sizing:border-box}
+#rogi-compendium [hidden]{display:none!important}
+#rogi-compendium button,#rogi-compendium select{font:inherit;color:inherit;min-height:44px;background:var(--button);border-radius:11px;border:1px solid transparent;touch-action:manipulation;cursor:pointer;margin:0;padding:0 9px;font-size:13px}
+#rogi-compendium select{max-width:100%;min-width:0}
+#rogi-compendium button[aria-pressed=true]{color:var(--lime);border-color:var(--lime);background:#334831}
+#rogi-compendium button:disabled{opacity:.42}
+#rogi-compendium :focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+#rogi-compendium .row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#rogi-compendium header{padding:10px 12px 0}
+#rogi-compendium header i{font:italic 30px Georgia,serif;letter-spacing:-1px;margin-left:4px}
+#rogi-compendium header button{font-size:23px;background:transparent;width:44px}
+#rogi-compendium .scene{position:relative;background:radial-gradient(ellipse,#344e48 0%,#1d3030 45%,transparent 72%)}
+#rogi-compendium .scene:before{content:'';position:absolute;inset:0;background:radial-gradient(circle,#d1eddf26 .85px,transparent 1px) center / 18px 18px;mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent);pointer-events:none}
+#rogi-compendium canvas{position:relative;width:100%;display:block;touch-action:none;cursor:crosshair}
+#rogi-compendium .view{height:clamp(210px,65cqw,345px);cursor:grab}
+#rogi-compendium .view:active{cursor:grabbing}
+#rogi-compendium .overlay{position:absolute;bottom:6px;left:13px;right:13px;color:var(--sage);font-size:12px;pointer-events:none}
+#rogi-compendium .status{color:var(--lime)}
+#rogi-compendium .status[data-hit=true]{color:#ff9785}
+#rogi-compendium .read{padding:6px 12px;color:var(--sage);font-size:12px;flex-wrap:wrap}
+#rogi-compendium b{font-weight:550;color:var(--ink)}
+#rogi-compendium .read b{color:var(--lime);font-size:13px}
+#rogi-compendium .transport{padding:0 10px 6px}
+#rogi-compendium .transport button{min-width:68px;font-weight:600;background:var(--lime);color:#152520;border-radius:23px}
+#rogi-compendium .transport .replay{min-width:44px;padding:0;display:grid;place-items:center;background:var(--button);color:var(--ink)}
+#rogi-compendium .transport output{min-width:39px;text-align:right;font-size:13px}
+#rogi-compendium input[type=range]{width:100%;accent-color:var(--lime);height:44px;min-width:0;margin:0;cursor:pointer;touch-action:none;display:block}
+#rogi-compendium .editor{background:var(--surface);padding:0 12px 10px;min-width:0}
+#rogi-compendium .tabs{border-bottom:1px solid var(--hair);gap:2px;margin-bottom:6px}
+#rogi-compendium .tabs button{padding:0 8px;color:var(--sage);background:transparent;border-radius:0;border:0;border-bottom:2px solid transparent}
+#rogi-compendium .tabs button[aria-pressed=true]{color:var(--lime);border-color:var(--lime)}
+#rogi-compendium .tabs .undo{margin-left:auto;font-size:12px}
+#rogi-compendium .flex{display:flex;align-items:center;gap:5px}
+#rogi-compendium .flex button{flex:1;padding:0 5px}
+#rogi-compendium .chips{margin:5px 0 7px;display:grid;gap:5px;grid-template-columns:repeat(4,1fr)}
+#rogi-compendium .chips button{font-size:12px;padding:0}
+#rogi-compendium .chips button:before{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dot);content:'';margin-right:5px}
+#rogi-compendium .map,#rogi-compendium .wheel{height:clamp(143px,43cqw,220px);border-radius:14px;background:#102121}
+#rogi-compendium .small,#rogi-compendium .number{font-size:12px;color:var(--sage)}
+#rogi-compendium .small{text-align:center;margin:5px 0 7px}
+#rogi-compendium .number{display:grid;grid-template-columns:65px 1fr 47px;align-items:center;gap:7px;line-height:1.16}
+#rogi-compendium .number output{text-align:right;color:var(--lime)}
+#rogi-compendium .count{font-size:13px;padding:3px 0}
+#rogi-compendium .count button{min-width:44px;font-size:20px}
+#rogi-compendium .count b{min-width:58px;text-align:center}
+#rogi-compendium .count span{color:var(--lime)}
+#rogi-compendium .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0}
+#rogi-compendium .tools button{padding:0 2px;font-size:12px}
+#rogi-compendium .tools em{display:inline-block;margin-right:5px;width:10px;height:10px;border-radius:50%;background:var(--dot);vertical-align:middle}
+#rogi-compendium .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#rogi-compendium .check{display:flex;align-items:center;font-size:12px;color:var(--sage);min-height:44px;gap:6px}
+#rogi-compendium .check input{width:17px;height:17px;accent-color:var(--lime);margin:0}
+#rogi-compendium .motion .pair{margin:8px 0}
+#rogi-compendium .motion select{min-width:0;width:100%}
+@container(min-width:625px){
+ #rogi-compendium .lab{display:grid;grid-template-columns:1.3fr 1fr}
+ #rogi-compendium .editor{border-radius:16px;margin:12px 12px 12px 0;padding:0 13px 10px}
+ #rogi-compendium .view{height:395px}
+ #rogi-compendium .map,#rogi-compendium .wheel{height:183px}
+ #rogi-compendium .tabs button{padding:0 5px}
+}
+@container(max-width:350px){
+ #rogi-compendium header{padding:7px 4px 0}
+ #rogi-compendium header i{font-size:25px}
+ #rogi-compendium .editor{padding:0 8px 8px}
+ #rogi-compendium header select{max-width:42cqw;font-size:12px;padding:0 3px}
+ #rogi-compendium .read{padding:5px 8px;font-size:11px}
+ #rogi-compendium .read b{font-size:12px}
+ #rogi-compendium .tabs button{padding:0 6px}
+}
+#rogi-compendium .taxon{text-align:center;color:#e5cda9;font:italic 15px Georgia,serif;padding:5px 5px 1px}
+#rogi-compendium .reference{font-size:12px;color:var(--sage);text-align:center;padding:0 6px 9px}
+#rogi-compendium .reference:empty{display:none}
+#rogi-compendium .tabs button{padding:0 5px;font-size:12px}
+#rogi-compendium .tabs .undo{margin-left:auto}
+#rogi-compendium .split{display:flex;gap:12px;flex-wrap:wrap}
+#rogi-compendium .tree select{width:100%;margin-bottom:5px}
+#rogi-compendium .tree .number{grid-template-columns:78px 1fr 44px}
+#rogi-compendium .number{grid-template-columns:66px 1fr 53px}
+#rogi-compendium .line{height:1px;background:var(--hair);margin:7px 0}
+#rogi-compendium .reference b{color:#e5cda9}
+#rogi-compendium header i small{font:12px system-ui;letter-spacing:0;color:var(--sage);margin-left:7px}
+@container(max-width:465px){#rogi-compendium header i small{display:none}}
+@container(max-width:355px){#rogi-compendium .tabs button{padding:0 3px}}
+#rogi-compendium .view{height:clamp(300px,95cqw,440px)}
+#rogi-compendium .camera{margin:0 10px 4px;gap:4px}
+#rogi-compendium .camera select{flex:1}
+#rogi-compendium .camera button{padding:0 4px;min-width:44px}
+#rogi-compendium .camera .zoom{font-size:20px}
+#rogi-compendium .camera output{min-width:40px;text-align:center;color:var(--sage);font-size:12px}
+#rogi-compendium .camera label{font-size:12px;color:var(--sage);margin-right:3px}
+@container(max-width:372px){#rogi-compendium .camera label{display:none}}
+#rogi-compendium .mount{padding:2px 12px 0}
+#rogi-compendium .mount .number{grid-template-columns:63px 1fr 43px}
+#rogi-compendium .mount .small{margin:0 0 7px}
+#rogi-compendium .stage{min-width:0}
+#rogi-compendium .keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;touch-action:none}
+#rogi-compendium .listen{margin:5px 0 1px;gap:8px;font-size:12px}
+#rogi-compendium .listen select{flex:1}
+#rogi-compendium .intervals{font-size:11px;color:var(--sage);text-align:center;line-height:1.6}
+#rogi-compendium .player .number{grid-template-columns:78px 1fr 54px}
+#rogi-compendium .player .number output{white-space:nowrap}
+#rogi-compendium .instrument .airpath{display:grid;grid-template-columns:72px 1fr}
+#rogi-compendium .ports{display:flex;flex-wrap:wrap;gap:5px}
+#rogi-compendium .ports button{min-width:44px}
+#rogi-compendium .outlets summary{cursor:pointer;line-height:44px;font-size:13px;color:var(--sage)}
+#rogi-compendium .openCount{float:right;color:var(--lime)}
+#rogi-compendium .wind{display:grid;grid-template-columns:104px 1fr 40px;align-items:center;gap:8px;margin:6px 0}
+#rogi-compendium .wind output{font-size:12px;color:var(--lime);text-align:right}
+#rogi-compendium .jets{margin:4px 12px 0}
+#rogi-compendium .jets .number{grid-template-columns:78px 1fr 66px}
+#rogi-compendium .jets select{flex:1}
+#rogi-compendium .jets .check{min-height:44px}
+#rogi-compendium .jets .readout{font-size:12px;min-height:28px;color:var(--sage)}
+#rogi-compendium .measured{color:var(--lime)}
+#rogi-compendium .spectrum{height:82px;cursor:default;background:var(--surface);border-radius:11px;touch-action:pan-y}
+#rogi-compendium .windmodel{gap:10px}
+#rogi-compendium .nursery{margin-top:8px;color:var(--sage);font-size:12px}
+#rogi-compendium .nursery .row{flex-wrap:wrap}
+#rogi-compendium .nursery select{flex:1;min-width:106px}
+#rogi-compendium .nursery button{flex:1;white-space:nowrap}
+#rogi-compendium .nursery .breed{background:var(--lime);color:var(--surface)}
+#rogi-compendium .nursery .breed:disabled{background:var(--button);color:var(--sage)}
+#rogi-compendium .targetNotes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+#rogi-compendium .targetNotes span{padding:5px 0;text-align:center;background:var(--surface);border-radius:8px}
+#rogi-compendium .targetNotes strong{display:block;color:var(--ink);font-weight:500;font-size:14px}
+#rogi-compendium .targetNotes .tuned{color:var(--lime)}
+#rogi-compendium .breedingState{margin:6px 0;min-height:17px;color:var(--warm)}
+#rogi-compendium .nursery .listenLine{margin-top:5px}
+#rogi-compendium .fieldnotes{margin:0 12px 8px;font-size:13px;color:var(--sage)}
+#rogi-compendium .fieldnotes summary{line-height:44px;color:var(--warm);cursor:pointer}
+#rogi-compendium .fieldnotes p{margin:0 0 9px}
+#rogi-compendium .fieldnotes b{color:var(--ink)}
+#rogi-compendium .keys button:last-child strong{font:16px Georgia,serif}
+@container(max-width:365px){#rogi-compendium .keys button strong{font-size:18px}#rogi-compendium .keys button small{font-size:10px}#rogi-compendium .keys button:last-child strong{font-size:14px}}
+#rogi-compendium .keys button{display:grid;justify-items:center;align-content:center;min-height:74px;padding:4px;gap:3px;touch-action:none;-webkit-touch-callout:none}
+#rogi-compendium .keys strong{font:23px Georgia,serif}
+#rogi-compendium .keys small{font-size:11px;color:var(--sage)}
+#rogi-compendium .keys button[aria-pressed=true]{background:var(--lime);color:#152520}
+#rogi-compendium .keys button[aria-pressed=true] small{color:#263736}
+#rogi-compendium .player{margin:0 12px 4px}
+#rogi-compendium .player .check{min-height:40px}
+#rogi-compendium .voice{font-size:12px;color:var(--warm)}
+#rogi-compendium .bore{height:125px;background:#102121;border-radius:12px;cursor:default;touch-action:pan-y}
+#rogi-compendium .instrument .row{color:var(--sage);font-size:12px;margin:6px 0}
+#rogi-compendium .instrument .number{grid-template-columns:78px 1fr 66px}
+#rogi-compendium .instrument .small{margin:9px 0}
+#rogi-compendium .instrument .mode{color:var(--lime)}
+#rogi-compendium .tabs button{padding:0 4px}
+@container(min-width:625px){#rogi-compendium .player{margin-right:15px}#rogi-compendium .view{height:355px}}
+@container(max-width:624px){#rogi-compendium .view{height:clamp(245px,72cqw,345px)}}
+@container(max-width:355px){#rogi-compendium .tabs button{padding:0 2px;font-size:11px}}
+#rogi-compendium .velvet .number{grid-template-columns:78px 1fr 54px}
+#rogi-compendium .velvet .row{color:var(--sage);font-size:12px}
+#rogi-compendium .velvet .pair{margin:4px 0}
+#rogi-compendium .coat{height:184px;background:#102121;border-radius:14px}
+#rogi-compendium .coatInfo{color:var(--lime);font-size:12px}
+#rogi-compendium .coatLegend{padding:6px 0}
+#rogi-compendium .tabs{flex-wrap:wrap}
+#rogi-compendium .tabs [data-tab=velvet][aria-pressed=true]{color:#ffcca4;border-color:#ffcca4}
+#rogi-compendium .editor .edits{display:flex;align-items:center;gap:4px;margin-left:auto}
+#rogi-compendium .edits button{min-width:44px;background:transparent;color:var(--sage);padding:0 4px;font-size:12px}
+@container(max-width:624px){
+ #rogi-compendium.attending .mount,#rogi-compendium.attending .reference{display:none}
+ #rogi-compendium.attending .player:has(.sustain:not(:checked)):not(:has([aria-pressed=true])){display:none}
+ #rogi-compendium.attending .view{height:clamp(223px,66cqw,285px)}
+ #rogi-compendium .coat{height:158px}
+}
+</style>
+<header class="row"><i>Rogi<small>Nature compendium</small></i><div class="row">
+<button class="prev" aria-label="Previous study">‹</button>
+<select class="study" aria-label="Growth study">
+<optgroup label="Speculative Zoology"><option value="shadhavar">Shadhavar</option></optgroup>
+<optgroup label="Alpine folklore"><option value="krampus">Krampus</option></optgroup>
+<optgroup label="Unicorns of land and sea"><option value="narwhal">Narwhal</option><option value="unicorn">Unicorn</option></optgroup>
+<optgroup label="Wildlife fittings"><option value="bull">Elephant · bull</option><option value="cow">Elephant · cow</option><option value="giraffe">Giraffe</option><option value="rhino">White rhino</option></optgroup>
+<optgroup label="Sea life"><option value="nautilus">Nautilus</option><option value="auger">Auger shell</option><option value="sundial">Sundial</option></optgroup>
+<optgroup label="Head studies"><option value="ram">Ram horn</option><option value="goat">Billy goat</option><option value="kudu">Greater kudu</option><option value="red">Red stag</option><option value="longhorn">Longhorn cow</option><option value="ox">Bull</option></optgroup>
+<optgroup label="Deer antlers"><option value="velvet">Velvet stag</option><option value="mule">Mule deer</option><option value="white">White-tailed deer</option></optgroup>
+<optgroup label="Antelope horns"><option value="sable">Sable antelope</option><option value="oryx">Scimitar oryx</option><option value="buck">Blackbuck</option></optgroup>
+<optgroup label="Other invertebrates"><option value="plecto">Plectostoma</option><option value="cup">Coral cup</option></optgroup>
+<optgroup label="Branching studies"><option value="wild">Recursive fan</option><option value="saddle">Gaussian fork</option><option value="hybrid">Forked horn</option><option value="antler">Antler fork</option><option value="crown">Three tines</option></optgroup>
+<optgroup label="Growth studies"><option value="horn">Curling horn</option><option value="shell">Coiled shell</option><option value="neck">Shell neck</option><option value="coral">Fluted cup</option><option value="tusk">Power tusk</option><option value="spiral">Corkscrew</option><option value="tight">Tight curl</option></optgroup>
+<optgroup label="Geometry"><option value="torus">Torus</option><option value="cone">Cone</option><option value="plain">Cylinder</option><option value="bloom">Flower</option></optgroup>
+</select>
+<button class="next" aria-label="Next study">›</button></div></header>
+<div class="lab">
+<div class="stage">
+ <div class="taxon"></div>
+ <div class="jets">
+  <div class="row windmodel">
+   <select class="driver" aria-label="Wind model">
+    <option value="jet">Jet feedback</option><option value="passive">Feedback off</option><option value="noise">Filtered wind</option>
+   </select>
+   <label class="check"><input type="checkbox" class="sweep">Gust</label>
+  </div>
+  <div class="wind"><button class="gust" aria-pressed="false">Play wind</button><input class="bearing" type="range" min="-180" max="180" value="-45" step="1" aria-label="Wind direction"><output>−45°</output></div>
+  <div class="jetGeometry">
+   <label class="number"><span class="speedLabel">Jet speed</span><input class="jetspeed" type="range" min="0" max="28" value="12" step=".5"><output>12 m/s</output></label>
+   <label class="number">Edge gap<input class="gap" type="range" min="2.5" max="5.5" value="4" step=".1"><output>4 mm</output></label>
+  </div>
+  <div class="row readout"><span class="jetState">Output spectrum</span><span class="measured" role="status">Ready</span></div>
+  <canvas class="spectrum" role="img" aria-label="Measured output spectrum"></canvas>
+  <div class="nursery" hidden>
+   <div class="row">
+    <select class="quality" aria-label="Target chord">
+     <option value="cluster">Whole tones</option><option value="major">Major</option>
+     <option value="minor">Minor</option><option value="sus">Suspended 4th</option>
+    </select>
+    <select class="tonic" aria-label="Root frequency in Hz">
+     <option>740</option><option>784</option><option>831</option><option>880</option><option>932</option><option selected>988</option><option>1047</option>
+    </select>
+    <button class="breed" type="button">Evolve</button>
+   </div>
+   <div class="targetNotes" aria-label="Target pitches and measured peaks"></div>
+   <div class="row listenLine"><button class="specimen">Field specimen</button><button class="original">Ancestor</button><button class="adopt" disabled>Grow best</button></div>
+   <div class="breedingState" role="status"></div>
+  </div>
+ </div>
+ <div class="player">
+  <div class="row"><span class="voice" role="status">Hold a note · Slide to switch</span><label class="check"><input type="checkbox" class="sustain">Sustain</label></div>
+  <div class="keys" role="group" aria-label="Resonances 1 to 4. Press 5 for their chord."></div>
+  <div class="row listen"><label for="rogi-listen">Listen</label><select class="partial" id="rogi-listen"><option value="0">Full timbre</option><option value="1">Pure pitch</option></select></div>
+  <div class="intervals"></div>
+  <label class="number">Hose length<input class="hose" type="range" min="0" max="200" step="1" value="0"><output>Off</output></label>
+ </div>
+ <div class="scene">
+  <canvas class="view" tabindex="0" role="img" aria-label="Growing surface. Drag or use arrow keys to rotate."></canvas>
+  <div class="row overlay"><span>Drag to turn</span><span class="status" role="status"></span></div>
+ </div>
+ <div class="row camera">
+  <label for="rogi-head">Model</label>
+  <select id="rogi-head" class="head" aria-label="Mannequin">
+   <option value="shadhavar">Shadhavar</option>
+   <option value="">None</option><option value="elephant">Elephant</option><option value="giraffe">Giraffe</option><option value="rhino">Rhino</option><option value="nautilus">Nautilus</option><option value="snail">Sea snail</option>
+   <option value="horse">Horse</option><option value="unicorn">Unicorn</option><option value="krampus">Krampus</option><option value="narwhal">Narwhal</option><option value="dog">Dog</option><option value="hose">Garden hose</option>
+   <option value="cow">Cow</option><option value="bull">Bull</option><option value="sheep">Sheep</option><option value="goat">Goat</option><option value="deer">Deer</option><option value="antelope">Antelope</option>
+  </select>
+  <button class="zoom out" aria-label="Zoom out">−</button><output class="magnification" aria-label="Zoom">100%</output>
+  <button class="zoom in" aria-label="Zoom in">+</button><button class="fit" aria-label="Fit and reset camera">Fit</button>
+ </div>
+ <div class="mount">
+  <label class="number">View size<input type="range" min="45" max="170" value="100" class="proportion"><output>100%</output></label>
+  <div class="small">Mirrored pair · measurements and crossings per horn</div>
+ </div>
+ <div class="row read"><span><span class="measure">Axis</span> <b class="length"></b> u</span><span>Area <b class="area"></b> u²</span><span class="rims"></span></div>
+ <div class="row transport">
+  <button class="replay" aria-label="Replay growth"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></svg></button>
+  <button class="grow">Grow</button><input type="range" min="0" max="160" value="100" aria-label="Growth time" class="time"><output>100%</output>
+ </div>
+ <div class="reference"></div>
+ <details class="fieldnotes">
+  <summary>Speculative Zoology · Field notes</summary>
+  <p><b>Shadhavar</b> · One horn, 42 hollow branches. Move the wind from left to right and watch the openings that catch it.</p>
+  <p><b>The singing lineage</b> · Can a single crown sustain three pitches in steady wind? The field specimen grew three strong peaks near 980, 1,098 and 1,250 Hz. Its descendants inherit different terminal lengths. Selection rewards pitches that persist together.</p>
+  <p><b>Wind survey</b> · Compare the bell of a hollow ram horn with the many outlets of a drilled stag antler. Zero degrees faces the bell or the centre of the rack.</p>
+  <p><b>Proposed studies</b></p>
+  <p><b>Yale</b> · How far can two swivelling horns turn before they touch?</p>
+  <p><b>Jackalope</b> · Can a jackrabbit grow a full rack and still turn both ears?</p>
+  <p><b>Qilin</b> · Can a soft covering keep pace with a growing horn?</p>
+  <p><b>Ceryneian hind</b> · How wide can golden antlers spread on a fixed weight budget?</p>
+ </details>
+</div>
+<div class="editor">
+ <div class="row tabs"><button data-tab="velvet">Velvet</button><button data-tab="instrument">Sound</button><button data-tab="tree">Forks</button><button data-tab="blobs">Blobs</button><button data-tab="rim">Rim</button><button data-tab="motion">Motion</button></div>
+ <div class="instrument">
+  <label class="row airpath">Blow into<select class="inlet" aria-label="Air inlet"></select></label>
+  <label class="number sideport">Inlet site<input class="position" type="range" min="0" max="95" step="1"><output></output></label>
+  <details class="outlets" open><summary>Open outlets <span class="openCount"></span></summary><div class="ports" role="group" aria-label="Toggle open outlets"></div></details>
+  <div class="row"><span class="boretype">Hollow horn</span><b class="pathlength"></b></div>
+  <canvas class="bore" role="img" aria-label="Air column with standing pressure wave"></canvas>
+  <div class="row"><span class="throat"></span><span class="bell"></span></div>
+  <div class="row"><span class="mode"></span><span class="offset"></span></div>
+  <div class="line"></div>
+  <label class="number">Breath<input class="breath" type="range" min="10" max="100"><output></output></label>
+  <label class="number">Scale<input class="cm" type="range" min="2" max="10" step=".1"><output></output></label>
+  <label class="number">Wall<input class="wall" type="range" min=".5" max="8" step=".1"><output></output></label>
+  <label class="number">Drill Ø<input class="drill" type="range" min="4" max="16" step=".5"><output></output></label>
+  <div class="small legend">Gold · bore profile &nbsp; / &nbsp; Green · pressure (slowed)</div>
+ </div>
+ <div class="tree" hidden>
+  <div data-knob="depth"></div><div data-knob="angle"></div><div data-knob="reach"></div><div data-knob="curl"></div>
+  <div class="line"></div>
+  <select class="branch" aria-label="Antler branch"></select>
+  <div class="pair"><button class="fork">Fork again</button><button class="end">End here</button></div>
+  <div class="branch-controls"></div>
+  <div class="split"><label class="check"><input type="checkbox" class="paired">Pair</label><label class="check"><input type="checkbox" class="planes">Planes</label><label class="check"><input type="checkbox" class="skel">Skeleton</label></div>
+ </div>
+ <div class="chips" role="group" aria-label="Edit one blob"></div>
+ <div class="velvet" hidden>
+  <div class="row"><label class="check"><input type="checkbox" class="coatOn">Thickening</label><span class="coatInfo"></span></div>
+  <div class="pair"><button class="whole">Whole rim</button><button class="local">Local brush</button></div>
+  <label class="number">Density<input class="density" type="range" min="0" max="200" step="1"><output></output></label>
+  <label class="number">Half-life<input class="halfLife" type="range" min="2" max="120" step="1"><output></output></label>
+  <canvas class="coat" role="group" tabindex="0" aria-label="Paint density and half-life around the rim. Use left and right arrows to select and Space to paint."></canvas>
+  <div class="row coatLegend"><span style="color:#83cfff">Short life</span><span>Width · density</span><span style="color:#ffc096">Long life</span></div>
+  <div class="small coatHint"></div>
+  <label class="number">Extra age<input class="rest" type="range" min="0" max="150" step="1"><output></output></label>
+  <div class="pair"><button class="fillCoat">Fill rim</button><button class="clearCoat">Clear rim</button></div>
+ </div>
+ <div class="blobs">
+  <canvas class="map" tabindex="0" role="group" aria-label="Combined growth field. Drag a center or use the arrow keys to move the selected blob."></canvas>
+  <div class="row count"><div class="flex"><button class="minus" aria-label="Remove selected blob">−</button><b class="n"></b><button class="plus" aria-label="Add blob">+</button></div><span class="peak"></span></div>
+  <div data-knob="spread"></div><div data-knob="cutoff"></div><div data-knob="size"></div>
+  <div class="small">Drag a center or select a blob to paint its rim.</div>
+ </div>
+ <div class="rim" hidden>
+  <canvas class="wheel" tabindex="0" role="group" aria-label="Individual blob rim. Left and right move the brush, space paints."></canvas>
+  <div class="tools" role="group" aria-label="Local growth paint">
+   <button>Thin</button><button>Even</button><button>Thick</button>
+   <button><em style="--dot:#ff8c7c"></em>Shrink</button><button><em style="--dot:#78dfae"></em>Keep</button><button><em style="--dot:#81bcff"></em>Expand</button>
+  </div>
+  <div class="pair"><button class="fill">Fill rim</button><select class="shape" aria-label="Individual base outline"><option value="circle">Circle</option><option value="oval">Oval</option><option value="clover">Clover</option><option value="flutes">Fluted</option><option value="custom" disabled>Sculpted</option></select></div>
+  <div class="flex" style="margin-top:5px"><button class="paint">Paint</button><button class="arrows">Arrows</button><button class="sculpt">Sculpt</button><button class="copy">Copy to all</button></div>
+  <div class="small hint"></div>
+  <div data-knob="inherit"></div>
+ </div>
+ <div class="motion" hidden>
+  <div class="pair"><button class="atbase">Add at base</button><button class="attip">Add at tip</button></div>
+  <select class="law" aria-label="Width and advance over time">
+   <option value="saddle">Two Gaussian sources</option>
+   <option value="linear">Linear width</option><option value="horn">Horn · growing cap</option><option value="power">Tusk · power law</option><option value="scale">Shell · coupled scale</option><option value="neck">Shell · neck and flare</option><option value="cup">Cup · exposure</option><option value="petals">Radial lobes</option>
+  </select>
+  <div data-knob="taper"></div><div data-knob="bend"></div><div data-knob="tilt"></div><div data-knob="spin"></div><div data-knob="length"></div><div data-knob="expose"></div><div data-knob="pinch"></div>
+ </div>
+ <div class="row"><label class="check"><input type="checkbox" class="guard">Pause on crossing</label><div class="edits"><button class="undo" disabled>Undo</button><button class="reset">Reset</button></div></div>
+</div>
+</div>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('rogi-compendium'),$=q=>root.querySelector(q),all=q=>[...root.querySelectorAll(q)];
+const {sin,cos,exp,sqrt,PI,abs,min,max,hypot,floor,ceil,atan2,log}=Math,T=2*PI,N=48,clamp=(n,a,b)=>min(b,max(a,n));
+const table=f=>Array.from({length:N},(_,i)=>f(i*T/N)),X=table(cos),Y=table(sin);
+const dots=['#ffc090','#90d8ff','#d7adff','#ff9aac'];
+const shapes={circle:()=>1,oval:a=>1/hypot(cos(a)/1.26,sin(a)/.71),clover:a=>1+.24*sin(3*a),flutes:a=>1+.106*cos(8*a)};
+const studies={
+ saddle:{label:'Two sources · one saddle',count:2,spread:2.8,length:10.242,pitch:.42,yaw:.20,size:1,law:'saddle'},
+ hybrid:{count:2,spread:3.6,taper:-.36,bend:.22,spin:.13,length:10,size:1.02,pitch:.42,yaw:.12},
+ horn:{base:true,taper:.9,bend:.65,length:12,size:1.22,pitch:.37},
+ antler:{count:2,spread:4,taper:-.54,bend:.085,length:10,size:1.15,pitch:.32},
+ crown:{count:3,spread:3.35,taper:-.35,bend:-.09,spin:.12,length:9,size:1.21,pitch:.54},
+ shell:{law:'scale',bend:2.2,taper:.68,size:1.02,length:22,pitch:.12,yaw:.10},
+ neck:{law:'neck',bend:1.64,taper:.65,size:1.08,length:18,pitch:.2},
+ coral:{shape:'flutes',expose:.8,size:1.5,taper:.60,length:3.9,pitch:.8},
+ tusk:{base:true,law:'power',taper:.30,bend:.21,length:13,size:.98,pitch:.24},
+ torus:{bend:1,length:15.71,size:1.1,pitch:.25},
+ cone:{base:true,taper:.97,size:1.22,length:7,pitch:.43},
+ plain:{size:1.19,length:7,pitch:.43}
+};
+const archive={
+ krampus:{label:'Krampus · Alpine mask',age:1,mean:.86,bend:.045,color:.92,tilt:.16,rings:16,pitch:.16,yaw:.26,ink:[240,206,151]},
+ narwhal:{label:'Monodon monoceros · spiral tusk',age:1.55,mean:1,bend:0,color:.58,tilt:0,pitch:.08,yaw:.33,ink:[255,232,193],tuskRadius:.50},
+ unicorn:{label:'Equus unicornis · Speculative Zoology',age:1,mean:.72,bend:0,color:.78,tilt:0,pitch:.16,yaw:.45,ink:[255,216,132]},
+ giraffe:{label:'Giraffe · tufted ossicones',age:1,mean:.32,bend:.012,color:.125,tilt:0,pitch:.16,yaw:.33,ink:[221,159,81]},
+ rhino:{label:'White rhino · front and rear horns',age:1,mean:.42,bend:.049,color:.91,tilt:0,pitch:.14,yaw:.9,ink:[192,168,139]},
+ longhorn:{label:'Longhorn · wide sweep',age:1,mean:.59,bend:.102,color:.60,tilt:.09,pitch:.1,yaw:.14,ink:[255,231,182]},
+ ox:{label:'Bull · upturned tips',age:1,mean:.36,bend:.193,color:.86,tilt:.05,pitch:.12,yaw:.18,ink:[246,211,154]},
+ goat:{label:'Goat · ridged backsweep',age:1,mean:.82,bend:.135,color:.66,tilt:.12,rings:11,pitch:.15,yaw:.33,ink:[192,163,120]},
+ cup:{label:'Single corallite · exposure experiment',age:1,mean:.66,bend:0,color:.78,tilt:0,pitch:-.72,yaw:.13,roll:3.14,ink:[255,148,114]},
+ bull:{label:'Loxodonta africana · USNM 49759',age:1.35,mean:1,bend:.102,color:.303,tilt:.04,widen:.20,pitch:-.22,yaw:.14,roll:-3.70,ink:[255,231,184],tuskRadius:.91},
+ cow:{label:'Loxodonta africana · USNM 165501',age:1.35,mean:1,bend:.081,color:.287,tilt:.05,widen:.20,pitch:-.24,yaw:.13,roll:-3.40,ink:[255,235,195],tuskRadius:.60},
+ plecto:{label:'Plectostoma concinnum',age:5.7,mean:1,bend:.5,color:.8,tilt:.19,rate:.38,radius:1.12,pitch:-.55,yaw:-.6,roll:.95,ink:[244,198,134]},
+ kudu:{label:'Tragelaphus strepsiceros',age:2.86,mean:.95,bend:.48,color:.34,tilt:.72,widen:.064,pitch:-.31,yaw:.15,roll:-.89,ink:[177,143,109],rings:13},
+ sable:{label:'Hippotragus niger',age:1.04,mean:.8,bend:.207,color:.62,tilt:.035,widen:.17,pitch:-.36,yaw:-.18,roll:.48,ink:[134,104,80],rings:20},
+ oryx:{label:'Oryx dammah',age:1.14,mean:1.07,bend:.081,color:.30,tilt:.026,widen:.24,pitch:-.27,yaw:.23,roll:-.44,ink:[188,150,108],rings:23},
+ buck:{label:'Antilope cervicapra',age:3.37,mean:1,bend:.535,color:.22,tilt:1.01,widen:.041,pitch:-.2,yaw:.12,roll:-.97,ink:[151,116,79],rings:9},
+ nautilus:{label:'Nautilus pompilius',age:2.65,mean:1,bend:.5,color:.8,tilt:0,rate:1.44,radius:1.19,pitch:-.4,yaw:.26,roll:.28,ink:[255,232,193]},
+ auger:{label:'Terebridae',age:9.6,mean:1,bend:.5,color:.8,tilt:.228,rate:.171,radius:1.34,pitch:-1.30,yaw:-.14,roll:.91,ink:[249,211,154]},
+ sundial:{label:'Architectonica nobilis',age:4.7,mean:1,bend:.5,color:.8,tilt:.039,rate:.60,radius:.619,pitch:-.34,yaw:.17,roll:.52,ink:[244,205,151]}
+};
+Object.assign(archive,{
+ ram:{label:'Ram · widening curl',age:1,mean:1,bend:.5,color:.82,tilt:.105,widen:.68,pitch:-.45,yaw:-.32,ink:[233,195,139]},
+ tight:{label:'Crossing test · tight curl',age:1.38,mean:.94,bend:.5,color:.8,tilt:.12,widen:.17,pitch:-.55,yaw:-.32,ink:[237,195,154]},
+ spiral:{label:'Helix · corkscrew',age:2.75,mean:.87,bend:.49,color:.42,tilt:.43,widen:.17,pitch:-.57,yaw:-.1,ink:[240,209,161]},
+ bloom:{label:'Fivefold growth',age:1,mean:.45,bend:0,color:.15,tilt:0,pitch:.92,yaw:-.32,ink:[248,156,132]}
+});
+const references={
+ kudu:[34.57,136.68],sable:[10.82,35.50],oryx:[15.81,35.42],buck:[42.80,136.12],
+ nautilus:[8.53,33],auger:[59.26,297.12],sundial:[19.70,40.61],plecto:[29.28,107.71],
+ bull:[17.03,74.81],cow:[17.03,49.89],cup:[3.036,27.785]
+};
+const racks={
+ shadhavar:{depth:6,pitch:.16,yaw:.13,label:'Shadhavar · Wind through the crown',points:42},
+ red:{depth:5,pitch:.06,yaw:-.035,label:'Cervus elaphus · red stag',points:12,ref:55.8},
+ mule:{depth:3,pitch:.12,yaw:.06,label:'Odocoileus hemionus · paired forks',points:10,ref:46.5},
+ white:{depth:4,pitch:-.39,yaw:.08,label:'Odocoileus virginianus · single beam',points:10,ref:44.2},
+ wild:{depth:4,pitch:.16,yaw:.07,label:'Recursive fan · branching study',points:32,ref:73.2}
+};
+const extras={hybrid:'Two sources · curling fork',horn:'Widening horn',antler:'Two-source fork',crown:'Three-source fork',shell:'Logarithmic coil',neck:'Coupled scale · neck and flare',coral:'Sheltered flutes',tusk:'Power law · exponent 0.30',torus:'One complete turn',cone:'Linear taper',plain:'Constant section'};
+for(const [key,p] of Object.entries(archive)){
+ const span=p.age+(p.tuskRadius?.005:p.rate||key==='cup'||key==='bloom'?0:.036);
+ studies[key]={refKey:key,span,base:key!=='cup'&&key!=='bloom',law:p.rate?(key==='plecto'?'neck':'scale'):p.tuskRadius?'power':key==='cup'?'cup':key==='bloom'?'petals':'horn',
+  length:span*(key==='cup'?4.6:4*PI)*p.mean,bend:2*span*p.bend,tilt:p.tilt*180/PI,taper:p.rate?span*p.rate/4.5:p.color,
+  pinch:key==='plecto'?.46:0,size:1,shape:key==='cup'?'flutes':'circle',expose:key==='cup'?.8:0,pitch:p.pitch,yaw:-p.yaw,roll:p.roll||0,ink:p.ink,label:p.label};
+}
+for(const [style,cfg] of Object.entries(racks))studies[style]={style,...cfg,pair:true,planes:true,skel:false,angle:100,reach:100,curl:100,inherit:82,size:1,cutoff:.70,edits:{},chosen:'B'};
+Object.assign(studies.shadhavar,{pair:false,planes:false});
+studies.velvet={...studies.red,label:'Red stag · secondary growth',velvet:true};
+const config={
+ spread:['Spread',0,6,.05,''],cutoff:['Cutoff',.30,.95,.01,'%'],size:['Blob size',.45,1.65,.01,'×'],
+ taper:['Taper',-.97,.97,.001,''],bend:['Turns',-2.5,2.5,.01,''],spin:['Twist',-1,1,.01,''],length:['Advance',3,22,.1,'u'],expose:['Exposure',0,1,.01,'%'],
+ tilt:['Axis tilt',-75,75,.1,'°'],pinch:['Neck',0,.8,.01,'%'],inherit:['Inherit',0,100,1,'pct'],
+ depth:['Fork depth',0,6,1,''],angle:['Fork angle',55,140,1,'pct'],reach:['Side tines',45,150,1,'pct'],curl:['Curve',0,165,1,'pct']
+};
+const controls={},study=$('.study'),view=$('.view'),map=$('.map'),wheel=$('.wheel'),time=$('.time'),history=[];
+let s,tab='blobs',brush=2,sculpt=false,arrows=false,selected=0,yaw=0,pitch=.4,playing=false,stamp=0,frame=0,geometry=true,cursor=null;
+let head='',proportion=1,zoom=1,panX=0,panY=0;
+const mounts={
+ shadhavar:['shadhavar',.87,null,null,.15],
+ // Head, display scale, initial direction, bend direction and portrait yaw.
+ krampus:['krampus',.75,[.34,-.16,1],[1,-.35,0],.17],
+ narwhal:['narwhal',.34,[0,1,.43],[0,0,1],-.94],
+ unicorn:['unicorn',.65,[0,.69,1],[0,-1,0],1.02],
+ bull:['elephant',.46,[.17,.60,-.81],[.22,1,1],.43],
+ cow:['elephant',.40,[.17,.60,-.81],[.22,1,1],.63],
+ giraffe:['giraffe',.52,[.13,-.04,1],[0,-1,0],.48],
+ rhino:['rhino',.82,[0,.33,1],[0,-1,0],1.09],
+ nautilus:['nautilus',1,[0,-.96,-.28],[0,0,1],1.15],
+ auger:['snail',.61,[.35,.49,.8],[1,-.23,-.25],1.04],
+ sundial:['snail',1.17,[1,0,.07],[0,-1,0],.76],
+ red:['deer',.88,null,null,.13],velvet:['deer',.88,null,null,.13],mule:['deer',.90,null,null,.17],white:['deer',.9,null,null,.32],
+ wild:['',.88,null,null,.16],longhorn:['cow',.87,[1,0,-.08],[0,.18,1],.13],
+ ox:['bull',1,[1,.16,.08],[0,.47,1],.24],goat:['goat',.76,[.27,.1,1],[.24,-1,0],.46],
+ ram:['sheep',.82,[.66,-.55,.65],[.74,0,-1],.25],
+ kudu:['antelope',.48,[.92,.05,.43],[0,-1,0],.14],
+ sable:['antelope',.8,[.3,.24,1],[.06,-1,0],.65],
+ oryx:['antelope',.76,[.17,-.18,1],[.08,-1,0],.44],
+ buck:['antelope',.27,[.7,.1,.76],[0,-1,0],.2]
+};
+function fitCamera(){
+ zoom=1;panX=panY=0;
+ yaw=head==='narwhal'?mounts.narwhal[4]:head?(mounts[s.key]?.[4]??.22):studies[s.key].yaw||0;
+ pitch=head==='narwhal'?.32:head==='snail'?(s.key==='sundial'?.55:.18):head?.105:studies[s.key].pitch;
+}
+const current=()=>s.blobs[selected],copy=o=>JSON.parse(JSON.stringify(o));
+function blob(angle,shape='circle',size=1){
+ return {a:cos(angle),b:sin(angle),shape,size,outline:table(shapes[shape]),forward:table(()=>1),radial:table(()=>0),density:table(()=>100),halfLife:table(()=>35)};
+}
+function reset(key){
+ const spec=studies[key],n=spec.count||1;
+ s={key,age:1,base:false,law:'linear',bend:0,spin:0,length:9,spread:0,cutoff:.70,taper:0,expose:0,guard:false,tilt:0,roll:0,pinch:key==='neck'?.54:0,inherit:82,depth:0,angle:100,reach:100,curl:100,velvet:false,rest:0,local:false,coatD:100,coatH:35,...copy(spec),
+  blobs:Array.from({length:n},(_,i)=>blob(i*T/n,spec.shape,spec.size))};
+ s.audio={partial:0,position:0,inlet:'@',closed:[],hose:0,wind:s.style?-45:0,driver:'jet',jetspeed:12,gap:4,sweep:false};
+ s.target={root:988,quality:'cluster'};
+ if(n===1)s.blobs[0].a=0;
+ const p=archive[key],b=s.blobs[0];
+ if(key==='unicorn'){
+  s.spin=.96;
+  b.outline=table(a=>1+.16*cos(5*a)-.035*cos(10*a));
+ }
+ if(key==='narwhal'){
+  // The axis stays straight. The cross section turns from tip to root.
+  s.spin=2.8;
+  b.outline=table(a=>1+.095*cos(3*a)-.024*cos(6*a));
+ }
+ if(p){
+  b.forward=table(a=>p.mean+p.bend*cos(a+(key==='ram'?-.14:key==='spiral'?.19:0))+(key==='bloom'?.065*cos(5*a):0));
+  b.radial=table(a=>p.color+(key==='spiral'?.14*cos(3*a):key==='bloom'?.81*cos(5*a):0));
+ }
+ tab=s.velvet?'velvet':'instrument';sculpt=arrows=false;
+ selected=0;head=mounts[key]?.[0]||'';proportion=1;fitCamera();stop();sync();request();
+}
+const sound={cm:5,wall:2.5,drill:8,breath:62};
+function snapshot(){return {s:copy(s),selected,tab,brush,sculpt,arrows,yaw,pitch,head,proportion,zoom,panX,panY,sound:{...sound}}}
+function record(){history.push(snapshot());if(history.length>28)history.shift();$('.undo').disabled=false}
+function save(){
+ window.openai?.setWidgetState?.({modelContent:{study:s.key,head,proportion,blobs:s.blobs.length,spread:s.spread,cutoff:s.cutoff,feed:s.base?'base':'tip',age:s.age,velvet:s.velvet,extraAge:s.rest,hoseCm:s.audio.hose,wind:s.audio.wind,jet:s.audio.jetspeed,target:s.style==='shadhavar'?s.target:null},privateContent:snapshot()})?.catch(()=>{});
+}
+function restore(v){
+ if(!v||!v.s||!Object.hasOwn(studies,v.s.key)||!Array.isArray(v.s.blobs)||v.s.blobs.length<1||v.s.blobs.length>4)return false;
+ if(!v.s.blobs.every(b=>b&&['outline','forward','radial'].every(k=>Array.isArray(b[k])&&b[k].length===N&&b[k].every(Number.isFinite))&&[b.a,b.b,b.size].every(Number.isFinite)))return false;
+ if(![v.s.age,v.pitch,v.yaw,...Object.keys(config).filter(k=>k!=='size').map(k=>v.s[k])].every(Number.isFinite))return false;
+ s=copy(v.s);selected=clamp(v.selected|0,0,s.blobs.length-1);tab=v.tab==='instrument'?'instrument':v.tab==='rim'?'rim':s.style?'tree':v.tab==='motion'?'motion':'blobs';brush=clamp(v.brush|0,0,5);sculpt=!!v.sculpt;yaw=v.yaw;pitch=v.pitch;
+ for(const k of Object.keys(sound)){
+  const el=$('.'+k);
+  if(Number.isFinite(v.sound?.[k]))sound[k]=clamp(v.sound[k],+el.min,+el.max);
+ }
+ head=Object.hasOwn(coats,v.head)?v.head:'';
+ const num=(v,d,lo,hi)=>Number.isFinite(v)?clamp(v,lo,hi):d;
+ const a=s.audio||{},port=id=>typeof id==='string'&&/^(@|[AB]{0,6})$/.test(id);
+ if(s.style==='shadhavar')s.pair=false;
+ s.target={root:[740,784,831,880,932,988,1047].includes(s.target?.root)?s.target.root:988,
+  quality:['major','minor','sus','cluster'].includes(s.target?.quality)?s.target.quality:'cluster'};
+ if(s.lineage)s.lineage=Object.fromEntries(Object.entries(s.lineage).filter(([id,k])=>/^[AB]{1,6}$/.test(id)&&Number.isFinite(k)&&k>=.68&&k<=1.52));
+ s.audio={partial:Math.round(num(a.partial,0,0,48)),position:Math.round(num(a.position,0,0,95)),hose:Math.round(num(a.hose,head==='hose'?100:0,0,200)),
+  driver:['noise','passive'].includes(a.driver)?a.driver:'jet',jetspeed:num(a.jetspeed,12,0,28),gap:num(a.gap,4,2.5,5.5),sweep:!!a.sweep,
+  wind:Math.round(num(a.wind,s.style?-45:0,-180,180)),inlet:a.inlet==='longest'||port(a.inlet)?a.inlet:'@',closed:Array.isArray(a.closed)?a.closed.filter(port).slice(0,65):[]};
+ if(v.tab==='velvet')tab='velvet';
+ s.velvet=!!s.velvet;s.local=!!s.local;s.rest=num(s.rest,0,0,150);
+ s.coatD=num(s.coatD,100,0,200);s.coatH=num(s.coatH,35,2,120);
+ for(const b of s.blobs){
+  b.density=Array.from({length:N},(_,i)=>num(b.density?.[i],100,0,200));
+  b.halfLife=Array.from({length:N},(_,i)=>num(b.halfLife?.[i],35,2,120));
+ }
+ zoom=num(v.zoom,1,.4,6);panX=num(v.panX,0,-3,3);panY=num(v.panY,0,-3,3);proportion=num(v.proportion,1,.45,1.7);
+ arrows=!!v.arrows;stop();sync();request();return true;
+}
+function pressed(node,value){node.setAttribute('aria-pressed',String(value))}
+function readControls(){
+ for(const [key,[name,lo,hi,step,unit]] of Object.entries(config)){
+  const value=key==='size'?current().size:s[key],{input,out}=controls[key];
+  if(input.valueAsNumber!==value)input.value=value;
+  const formatted=unit==='%'?Math.round(value*100)+'%':unit==='pct'?value+'%':value.toFixed(step===1?0:step<.01?3:step<.1?2:1)+unit;
+  out.textContent=formatted;input.setAttribute('aria-valuetext',formatted);
+ }
+}
+for(const [key,[name,lo,hi,step]] of Object.entries(config)){
+ const row=$('[data-knob="'+key+'"]');
+ row.innerHTML='<label class="number"><span>'+name+'</span><input type="range" min="'+lo+'" max="'+hi+'" step="'+step+'"><output></output></label>';
+ const input=row.querySelector('input'),out=row.querySelector('output');controls[key]={input,out};
+ let changing=false;
+ input.oninput=()=>{
+  if(!changing)record();changing=true;
+  const value=input.valueAsNumber;
+  if(key==='size')current().size=value;else s[key]=value;
+  readControls();request();
+ };
+ input.onchange=()=>{changing=false;save()};
+}
+function sync(){
+ const n=s.blobs.length;
+ root.classList.toggle('attending',tab==='velvet');
+ study.value=s.key;
+ time.max=s.style?100:160;
+ $('.taxon').textContent=studies[s.key].label||extras[s.key];
+ const ref=references[s.key],index=study.selectedIndex+1;
+ $('.reference').textContent=String(index).padStart(2,'0')+' / '+study.options.length+'   ·   '+(ref?'Original   ·   '+ref[0]+' u   ·   '+ref[1]+' u²':s.style==='shadhavar'?'Original · 1 horn · 42 outlets':s.style?'Original pair   ·   '+s.points+' points   ·   '+s.ref+' u':s.key==='tight'?'Intentional crossing test':'Growth study');
+ $('.overlay span').textContent=s.style?'Drag to turn · Tap a tine':'Drag to turn · Pinch to zoom';
+ const outletPanel=$('.outlets');
+ if(outletPanel.dataset.study!==s.key){
+  outletPanel.open=s.style!=='shadhavar';
+  outletPanel.dataset.study=s.key;
+ }
+ const player=$('.player'),anchor=$('.camera');
+ $('.nursery').hidden=s.style!=='shadhavar';
+ if(player.nextElementSibling!==anchor)anchor.before(player);
+ $('.paired').closest('label').hidden=s.style==='shadhavar';
+ $('.head').value=head;$('.mount').hidden=!head;
+ $('.proportion').value=Math.round(proportion*100);
+ $('.mount output').textContent=$('.proportion').value+'%';
+ $('.mount .small').textContent=s.style==='shadhavar'?'Single hollow crown · model contacts ignored':s.style?'Measures antlers only · model contacts ignored':
+  head==='narwhal'?'Left upper jaw · model contacts ignored':
+  head==='unicorn'?'Single forehead mount · model contacts ignored':singleMount(head)?'One opening · model contacts ignored':head==='rhino'?'Tandem · checks and measures front horn':
+  head==='elephant'?'Paired · checks and measures one tusk':'Mirrored · checks and measures one horn';
+ $('.measure').textContent=s.style?'Total':'Axis';
+ $('[data-tab=tree]').hidden=!s.style;
+ for(const name of ['motion','blobs'])$('[data-tab='+name+']').hidden=!!s.style;
+ $('[data-knob=inherit]').hidden=!s.style;
+ $('[data-knob=pinch]').hidden=s.law!=='neck';
+ controls.depth.input.max=s.style&&s.style!=='wild'?racks[s.style].depth:6;
+ controls.length.input.max=max(22,ceil((studies[s.key].length||9)*1.6));
+ const turnLimit=max(2.5,ceil(abs(studies[s.key].bend||0)*1.4));
+ controls.spin.input.max=s.key==='narwhal'?4:1;controls.spin.input.min=-controls.spin.input.max;
+ controls.bend.input.min=-turnLimit;controls.bend.input.max=turnLimit;
+ if(s.style)for(const k of ['pair','planes','skel'])$(k==='pair'?'.paired':'.'+k).checked=s[k];
+ for(const el of all('[data-tab]')){const on=tab===el.dataset.tab;pressed(el,on);$('.'+el.dataset.tab).hidden=!on}
+ $('.chips').hidden=tab==='motion'||tab==='instrument'||!!s.style||n===1;$('.chips').replaceChildren();
+ s.blobs.forEach((b,i)=>{
+  const el=document.createElement('button');el.textContent='Blob '+(i+1);el.style.setProperty('--dot',dots[i]);pressed(el,i===selected);
+  el.onclick=()=>{selected=i;sync();request(false);save()};$('.chips').append(el);
+ });
+ $('.minus').disabled=n===1;$('.plus').disabled=n===4;
+ controls.spread.input.disabled=n===1&&current().a===0&&current().b===0;
+ $('.n').textContent=n+(n===1?' blob':' blobs');
+ $('.copy').disabled=n===1;$('.copy').hidden=n===1;$('.shape').value=current().shape;
+ $('.law').value=s.law;$('.guard').checked=s.guard;
+ $('.law [value=saddle]').hidden=s.key!=='saddle';
+ $('[data-knob=taper]').hidden=s.law==='saddle';
+ pressed($('.atbase'),s.base);pressed($('.attip'),!s.base);
+ pressed($('.paint'),!sculpt&&!arrows);pressed($('.sculpt'),sculpt);pressed($('.arrows'),arrows);
+ all('.tools button').forEach((el,i)=>pressed(el,!sculpt&&!arrows&&brush===i));
+ $('.hint').textContent=sculpt?'Pull the outline inward or outward.':arrows?'Drag up for more advance, right for more expansion.':s.style?'Root paint · Inherit controls how much reaches each fork.':'Thickness steers · Color changes radius';
+ $('.fill').disabled=sculpt||arrows;
+ wheel.setAttribute('aria-label',arrows?'Edit the nearest arrow. Left and right select. Up and down change advance. Shift and up or down change expansion.':'Left and right move along the rim. Use space to paint or up and down to sculpt.');
+ readControls();
+ coatControls();
+}
+function action(fn){record();fn();sync();request();save()}
+$('.undo').onclick=()=>{if(history.length){restore(history.pop());$('.undo').disabled=!history.length;save()}};
+const experiments=new Map();
+function openStudy(key){
+ hush();
+ const stay=tab==='velvet';
+ experiments.set(s.key,snapshot());
+ action(()=>{if(!restore(experiments.get(key)))reset(key);if(stay)tab='velvet'});
+}
+$('.reset').onclick=()=>action(()=>reset(s.key));
+study.onchange=()=>openStudy(study.value);
+function step(dir){const names=[...study.options].map(o=>o.value);openStudy(names[(names.indexOf(s.key)+dir+names.length)%names.length])}
+$('.prev').onclick=()=>step(-1);$('.next').onclick=()=>step(1);
+all('[data-tab]').forEach(el=>el.onclick=()=>{tab=el.dataset.tab;sync();request(false);save()});
+$('.plus').onclick=()=>action(()=>{
+ const n=s.blobs.length;
+ if(n===1){s.blobs[0].a=-1;s.blobs[0].b=0}
+ const b=copy(current()),angle=n===1?0:n===2?PI/2:-PI/2;
+ b.a=cos(angle);b.b=sin(angle);s.blobs.push(b);selected=n;if(s.spread===0)s.spread=3.1;
+});
+$('.minus').onclick=()=>action(()=>{
+ s.blobs.splice(selected,1);selected=0;
+ if(s.blobs.length===1){current().a=current().b=0;s.spread=0}
+});
+$('.guard').onchange=()=>action(()=>{s.guard=$('.guard').checked});
+$('.atbase').onclick=()=>action(()=>s.base=true);
+$('.attip').onclick=()=>action(()=>s.base=false);
+$('.law').onchange=()=>action(()=>s.law=$('.law').value);
+$('.shape').onchange=()=>action(()=>{const b=current();b.shape=$('.shape').value;b.outline=table(shapes[b.shape])});
+$('.copy').onclick=()=>action(()=>{const src=current();s.blobs=s.blobs.map(b=>({...copy(src),a:b.a,b:b.b}))});
+all('.tools button').forEach((btn,i)=>btn.onclick=()=>{brush=i;sculpt=arrows=false;sync();request(false);save()});
+for(const name of ['paint','arrows','sculpt'])$('.'+name).onclick=()=>{sculpt=name==='sculpt';arrows=name==='arrows';sync();request(false);save()};
+$('.fill').onclick=()=>action(()=>{const b=current();if(brush<3)b.forward.fill(.55+.45*brush);else b.radial.fill(brush-4)});
+// Sweep one shared field through a moving frame. Angles on each source keep
+// their own paint even when its isolated contour is inside another source.
+// Integrate an exponentially decaying rate against the ORIGINAL radius.
+// A duration of 1 is the time to the specimen's 100% reference stage.
+function velvetGain(age,density,halfLife){
+ if(age<=0||density<=0)return 0;
+ const tau=halfLife/(100*Math.LN2);
+ return -.01*density*tau*Math.expm1(-age/tau);
+}
+function prepare(){
+ const blobs=s.blobs.map(b=>{
+  let speed=0,dx=0,dy=0;
+  for(let i=0;i<N;i++){const w=b.forward[i]/N;speed+=w;dx+=2*w*X[i];dy+=2*w*Y[i]}
+  return {...b,speed,dx,dy,shade:table(()=>0)};
+ });
+ const mean=k=>blobs.reduce((v,b)=>v+b[k],0)/blobs.length;
+ const p=archive[s.key],speed=mean('speed')/(p?.mean||1),dx=mean('dx'),dy=mean('dy');
+ const steer=p?4*PI*s.span:-8;
+ const bx=s.bend*T+steer*(dx-(p?.bend||0)),by=steer*dy,turn=hypot(bx,by),phi=turn<1e-6?0:atan2(by,bx);
+ return {blobs,speed,dx,dy,turn,phi,now:s.age};
+}
+function schedule(t){
+ const scale=s.law==='scale'||s.law==='neck';
+ const k=scale?exp(4.5*s.taper*(t-1)):1;
+ const neck=s.law==='neck'?1-s.pinch*exp(-(((t-(s.refKey?5.13/5.7:.79))/(s.refKey?.16/5.7:.069))**2)):1;
+ const radius=s.law==='saddle'?(1+.09*exp(-((s.length*t-.24)**2)/.025))/(1+.049*s.length*t):scale?k*neck:s.law==='power'?(max(.002,.002+(s.taper<0?1-t:t))/1.002)**abs(s.taper):max(.035,1+s.taper*(2*t-1));
+ return {radius,k};
+}
+function shade(b,dt){
+ const r=b.rad;
+ for(let i=0;i<N;i++){
+  let a=0,q=0;
+  for(let k=1;k<N/4;k++){
+   a=max(a,(X[k]-r[i]/r[(i+N-k)%N])/Y[k]);
+   q=max(q,(X[k]-r[i]/r[(i+k)%N])/Y[k]);
+  }
+  b.shade[i]+=dt*(Math.atan(a)+Math.atan(q))/PI;
+ }
+}
+// sigma(theta) controls the source itself. The cutoff controls the
+// observed perimeter, including regions covered by several sources.
+const iso0=sqrt(-2*log(.70));
+function unitWidth(outline,paint,t){return outline*exp(.86*t*paint)}
+function sourceWidth(b,i,t,sc,shadow,detail){
+ const p=archive[s.key],paint=b.radial[i],a=i*T/N,age=t*(s.span||1);
+ const radius=b.size*b.outline[i];
+ if(s.law==='cup')return radius*b.cup[i]/iso0;
+ if(s.law==='petals')return radius*max(.025,1+(paint+s.taper-(p?.color||0))*t)/iso0;
+ if(s.law==='horn'){
+  const q=clamp(paint+s.taper-(p?.color||0),-1,1);
+  const g=age<=1?age:1+1.6*Math.log1p((age-1)/1.6);
+  if(s.key==='giraffe'){
+   const cap=sqrt(1-max(0,1-age/.19)**2),knob=.36*exp(-(((age-.16)/.125)**2));
+   return radius*max(.0001,cap*(.45+knob+q*g+.28*g**4))/iso0;
+  }
+  const r=.19*(1-exp(-12*age))/(1+max(0,-q)*g*2)+max(0,q)*g;
+  const ring=T*(p?.rings||22)*age;
+  const grain=s.key==='unicorn'?1:s.key==='rhino'?1+.002*sin(ring):1+detail*((p?.rings?.037:.016)*sin(ring)+.005*sin(.48*ring))*(p?.rings?min(1,age*2):1);
+  return radius*max(.0001,r)*grain/iso0;
+ }
+ if(s.law==='power'&&p?.tuskRadius){
+  const power=max(.002,abs(s.taper));
+  const d=s.taper<0?max(.001,1-t):t;
+  return radius*p.tuskRadius*max(.00001,d)**power*max(1,s.length*t)**(paint-p.color)/iso0;
+ }
+ if((s.law==='scale'||s.law==='neck')&&p?.rate){
+  const correction=clamp((paint-p.color)*age*p.rate/p.color,-10,1.6);
+  return radius*p.radius*sc.radius*exp(correction)*(1+.006*cos(12*a))/iso0;
+ }
+ return b.size*sc.radius*unitWidth(b.outline[i],paint-(p?.color||0),t);
+}
+function phase(t,turn){
+ const spec=archive[s.key],u=(s.span||1)*t;
+ // A single cycle of alternating curvature gives the mask its swept tips.
+ if(s.key==='krampus'&&s.law==='horn')return turn*(t+1.88*sin(T*t));
+ if(s.law==='neck'&&s.refKey&&u>5.2)return turn*(5.2+log(1+4*(u-5.2))/4)/s.span;
+ if((s.law==='horn'||s.law==='power')&&spec?.widen)return turn*log(1+spec.widen*u)/(spec.widen*s.span);
+ return turn*t;
+}
+function makeLayer(ctx,t,old){
+ const {blobs,speed,dx,dy,turn,phi}=ctx,dt=t-(old?.t||0),sc=schedule(t);
+ const angle=phase(t,turn),half=(angle-(old?.angle||0))/2,mid=angle-half;
+ const travel=s.length*speed*dt*schedule(t-dt*.5).k;
+ const tilt=s.tilt*PI/180,A=sin(tilt),C=cos(tilt),step=s.refKey?-travel:travel;
+ const arc=abs(half)<1e-7?step:step*sin(half)/half;
+ const cx=(old?.cx||0)+arc*C*sin(mid),cy=(old?.cy||0)+A*C*(step-cos(mid)*arc),cz=(old?.cz||0)+A*A*step+C*C*cos(mid)*arc;
+ const twist=T*t*s.spin-phi,ct=cos(twist),st=sin(twist);
+ const cp=cos(phi),sp=sin(phi),ca=cos(angle),sa=sin(angle);
+ const e=[cp*ca-sp*A*sa,sp*ca+cp*A*sa,-C*sa];
+ const f=[-cp*A*sa-sp*(C*C+A*A*ca),-sp*A*sa+cp*(C*C+A*A*ca),A*C*(1-ca)];
+ const axis=[C*sa*cp-A*C*(1-ca)*sp,C*sa*sp+A*C*(1-ca)*cp,A*A+C*C*ca];
+ const layer={t,cx,cy,cz,angle,phi,travel,axis,origin:[cx*cp-cy*sp,cx*sp+cy*cp,cz],
+  U:e.map((x,i)=>ct*x+st*f[i]),V:e.map((x,i)=>-st*x+ct*f[i]),spots:[]};
+ let left=Infinity,right=-Infinity,low=Infinity,high=-Infinity;
+ for(const b of blobs){
+  const fork=s.law==='saddle',progress=fork?max(0,(t-1.45/10.242)/(1-1.45/10.242)):t**1.45;
+  const drift=s.spread*progress*(fork?sc.radius:1),d=2*s.spread*progress;
+  const u=drift*b.a-7*t*t*(b.dx-dx)+(fork?.072*d*d-.15*d:0),v=drift*b.b-7*t*t*(b.dy-dy);
+  if(s.expose&&dt>0)shade(b,dt);
+  // Keep the birth profile separate. Later thickening must not feed back
+  // into the shading that determined the next section's initial size.
+  const birth=b.rad=new Float64Array(N),rad=s.velvet?new Float64Array(N):birth;
+  const elapsed=ctx.now-t+s.rest/100;
+  let largest=0;
+  if(!b.cup)b.cup=table(()=>.56);
+  for(let i=0;i<N;i++){
+   const shadow=(b.shade[(i+N-1)%N]+2*b.shade[i]+b.shade[(i+1)%N])*.25;
+   const rate=b.radial[i]+s.taper-(archive[s.key]?.color||0),shield=dt?(shadow-(b.lastShadow?.[i]||0))/dt:0;
+   if(!b.lastShadow)b.lastShadow=new Float64Array(N);
+   b.lastShadow[i]=shadow;
+   b.cup[i]=max(.03,b.cup[i]+dt*1.52*rate*(rate>0?1-s.expose*shield:1));
+   birth[i]=sourceWidth(b,i,t,sc,shadow,ctx.detail??1)*(s.law==='cup'?1:exp(-1.45*s.expose*shadow));
+   if(s.velvet)rad[i]=birth[i]*(1+velvetGain(elapsed,b.density[i],b.halfLife[i]));
+   largest=max(largest,rad[i]);
+  }
+  const pad=largest*sqrt(2*log(blobs.length/s.cutoff))*1.14;
+  left=min(left,u-pad);right=max(right,u+pad);low=min(low,v-pad);high=max(high,v+pad);
+  layer.spots.push({u,v,rad,uniform:rad.every(x=>x===rad[0]),largest,pad});
+ }
+ return Object.assign(layer,{left,right,low,high});
+}
+function field(layer,u,v){
+ let value=0;
+ for(const b of layer.spots){
+  const x=u-b.u,y=v-b.v,r2=x*x+y*y;
+  if(r2>22*b.largest*b.largest)continue;
+  let width=b.rad[0];
+  if(!b.uniform){
+   const q=atan2(y,x)*N/T+N,i=floor(q),p=q-i;
+   width=b.rad[i%N]*(1-p)+b.rad[(i+1)%N]*p;
+  }
+  value+=exp(-.5*r2/(width*width));
+ }
+ return value;
+}
+// Surface nets on the (u,v,birth time) lattice. One vertex per mixed
+// cell. Zero-thickness boundary layers retain the two open ends.
+const G=42,D=G+1,B=D*D;
+const edges=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+const offsets=[0,1,D,D+1,B,B+1,B+D,B+D+1];
+let mesh,topLayer;
+// Allocate most sample lines near the sources. A tapering tine otherwise
+// disappears between grid lines when its sibling moves far away.
+function samplesAlong(l,key,lo,hi){
+ const knots=new Float64Array(D);
+ if(l.spots.length===1){
+  for(let i=0;i<=G;i++)knots[i]=lo+(hi-lo)*i/G;
+  return knots;
+ }
+ const stops=[];
+ for(const b of l.spots){
+  const width=b.pad,rate=.42/(width*l.spots.length);
+  stops.push([b[key]-width,rate],[b[key]+width,-rate]);
+ }
+ stops.sort((a,b)=>a[0]-b[0]);
+ let rate=.16/(hi-lo),q=0,u=lo,i=0;
+ for(const [to,delta] of stops){
+  const next=q+rate*(to-u);
+  while(i<G&&i/G<=next){knots[i]=u+(i/G-q)/rate;i++}
+  rate+=delta;q=next;u=to;
+ }
+ knots[G]=hi;
+ return knots;
+}
+function resolution(age){
+ if(s.refKey)return min(108*s.span,320/age);
+ return 76;
+}
+function detailLevel(density){
+ const freq=archive[s.key]?.rings||22;
+ return clamp((density/(s.span||1)/freq-2)/1.8,0,1);
+}
+// A single source has an analytic level set, including sculpted profiles.
+// Sample it directly to retain narrow ridges and tips. Adding a second
+// source switches to surface nets on exactly the same field.
+function oneSource(ctx,age,density,rows){
+ const x=[],y=[],z=[],birth=[],tri=[],bands=[],rim=[],layers=[],theta=[];
+ const R=sqrt(-2*log(s.cutoff)),M=2*N;
+ let length=0;
+ for(let j=0;j<=rows;j++){
+  const t=j===rows?age:j/density;
+  const l=makeLayer(ctx,t,layers.at(-1)),b=l.spots[0];
+  layers.push(l);length+=l.travel;
+  for(let i=0;i<M;i++){
+   const k=i>>1,a=i*T/M,r=R*(i%2?(b.rad[k]+b.rad[(k+1)%N])*.5:b.rad[k]);
+   const u=b.u+r*cos(a),v=b.v+r*sin(a);
+   x.push(l.origin[0]+u*l.U[0]+v*l.V[0]);y.push(l.origin[1]+u*l.U[1]+v*l.V[1]);z.push(l.origin[2]+u*l.U[2]+v*l.V[2]);
+   birth.push(t);theta.push(a);
+   if(j===rows)rim.push(j*M+i,j*M+(i+1)%M);
+  }
+  const begin=tri.length;
+  if(j>0)for(let i=0;i<M;i++){
+   const a=(j-1)*M+i,b=(j-1)*M+(i+1)%M;
+   if(s.refKey)tri.push(a,a+M,b,b,a+M,b+M);else tri.push(a,b,a+M,b,b+M,a+M);
+  }
+  bands.push([begin,tri.length]);
+ }
+ topLayer=layers.at(-1);
+ const result={x,y,z,tri,birth,theta,bands,rim,length,age,layers,rows};
+ normals(result);return result;
+}
+function normals(m){
+ const {x,y,z,tri}=m,n=x.length;
+ const nx=m.nx=new Float32Array(n),ny=m.ny=new Float32Array(n),nz=m.nz=new Float32Array(n);
+ let area=0;
+ for(let t=0;t<tri.length;t+=3){
+  const a=tri[t],b=tri[t+1],c=tri[t+2];
+  const u=x[b]-x[a],v=y[b]-y[a],w=z[b]-z[a],f=x[c]-x[a],g=y[c]-y[a],h=z[c]-z[a];
+  const i=v*h-w*g,j=w*f-u*h,k=u*g-v*f;
+  area+=.5*sqrt(i*i+j*j+k*k);
+  nx[a]+=i;ny[a]+=j;nz[a]+=k;nx[b]+=i;ny[b]+=j;nz[b]+=k;nx[c]+=i;ny[c]+=j;nz[c]+=k;
+ }
+ m.area=area;
+}
+function makeMesh(){
+ const ctx=prepare(),age=max(.001,s.age),density=resolution(age),rows=ceil(density*age-1e-8),samples=(rows+1)*B;
+ ctx.detail=detailLevel(density);
+ if(ctx.blobs.length===1)return oneSource(ctx,age,density,rows);
+ const values=new Float32Array(samples),layers=[],index=new Int32Array((rows+2)*B);
+ const x=[],y=[],z=[],birth=[],tri=[],bands=[],rim=[],start=[];
+ let length=0,area=0;
+ for(let j=0;j<=rows;j++){
+  const l=makeLayer(ctx,j===rows?age:j/density,layers.at(-1));layers.push(l);length+=l.travel;
+  l.us=samplesAlong(l,'u',l.left,l.right);
+  l.vs=samplesAlong(l,'v',l.low,l.high);
+  for(let v=0;v<=G;v++)for(let u=0;u<=G;u++)
+   values[j*B+v*D+u]=field(l,l.us[u],l.vs[v])-s.cutoff;
+  // Integrate the positive field region on this nonuniform slice. Count
+  // disjoint openings once each for the equivalent single-bore experiment.
+  l.airArea=0;
+  for(let v=0;v<G;v++)for(let u=0;u<G;u++){
+   const k=j*B+v*D+u;
+   const n=(values[k]>0)+(values[k+1]>0)+(values[k+D]>0)+(values[k+D+1]>0);
+   l.airArea+=n*.25*(l.us[u+1]-l.us[u])*(l.vs[v+1]-l.vs[v]);
+  }
+ }
+ const buf=new Float64Array(8);
+ function vertex(u,v,k,at){
+  const lo=layers[max(0,k-1)],hi=layers[min(rows,k)],src=max(0,k-1)*B+at;
+  let mask=0;
+  for(let p=0;p<8;p++){
+   const n=buf[p]=values[src+offsets[p]-(lo===hi&&p>=4?B:0)];
+   if(n>0)mask|=1<<p;
+  }
+  if(mask===0||mask===255)return;
+  let a=0,b=0,c=0,count=0;
+  for(let m=0;m<12;m++){
+   const [i,j]=edges[m];if((buf[i]>0)===(buf[j]>0))continue;
+   const f=buf[i]/(buf[i]-buf[j]);
+   a+=(i&1)+(m<4?f:0);b+=((i>>1)&1)+(m>=4&&m<8?f:0);c+=(i>>2)+(m>=8?f:0);count++;
+  }
+  a/=count;b/=count;c/=count;
+  const p=lo.us[u]*(1-a)+lo.us[u+1]*a,q=lo.vs[v]*(1-b)+lo.vs[v+1]*b;
+  const f=hi.us[u]*(1-a)+hi.us[u+1]*a,g=hi.vs[v]*(1-b)+hi.vs[v+1]*b;
+  const pos=i=>(1-c)*(lo.origin[i]+lo.U[i]*p+lo.V[i]*q)+c*(hi.origin[i]+hi.U[i]*f+hi.V[i]*g);
+  index[k*B+at]=x.length;x.push(pos(0));y.push(pos(1));z.push(pos(2));birth.push(lo.t+c*(hi.t-lo.t));
+ }
+ for(let k=0;k<=rows+1;k++)for(let v=0;v<G;v++)for(let u=0;u<G;u++){
+  const at=v*D+u,p=max(0,k-1)*B+at,q=min(k,rows)*B+at;
+  const inside=values[p]>0;
+  if((values[p+1]>0)===inside&&(values[p+D]>0)===inside&&(values[p+D+1]>0)===inside&&
+    (values[q]>0)===inside&&(values[q+1]>0)===inside&&(values[q+D]>0)===inside&&(values[q+D+1]>0)===inside)continue;
+  vertex(u,v,k,at);
+ }
+ const nx=new Float32Array(x.length),ny=new Float32Array(x.length),nz=new Float32Array(x.length);
+ function face(a,b,c){
+  const u=x[b]-x[a],v=y[b]-y[a],w=z[b]-z[a],f=x[c]-x[a],g=y[c]-y[a],h=z[c]-z[a];
+  const i=v*h-w*g,j=w*f-u*h,k=u*g-v*f,mag=sqrt(i*i+j*j+k*k);
+  if(mag<1e-11)return;
+  area+=mag*.5;tri.push(a,b,c);
+  nx[a]+=i;ny[a]+=j;nz[a]+=k;nx[b]+=i;ny[b]+=j;nz[b]+=k;nx[c]+=i;ny[c]+=j;nz[c]+=k;
+ }
+ function quad(at,p,q,positive){
+  const a=index[at-p-q],b=index[at-q],c=index[at],e=index[at-p];
+  if(positive){face(a,b,c);face(a,c,e)}else{face(a,c,b);face(a,e,c)}
+ }
+ for(let k=0;k<=rows;k++){
+  const begin=tri.length;
+  for(let v=1;v<G;v++)for(let u=1;u<G;u++){
+   const p=k*B+v*D+u,at=p+B,inside=values[p]>0;
+   if(inside!==(values[p+1]>0)){
+    quad(at,D,B,inside);
+    if(k===rows)rim.push(index[at-D],index[at]);if(!k)start.push(index[p-D],index[p]);
+   }
+   if(inside!==(values[p+D]>0)){
+    quad(at,B,1,inside);
+    if(k===rows)rim.push(index[at-1],index[at]);if(!k)start.push(index[p-1],index[p]);
+   }
+   if(k<rows&&inside!==(values[p+B]>0))quad(at,1,D,inside);
+  }
+  bands.push([begin,tri.length]);
+ }
+ topLayer=layers.at(-1);
+ const result={x,y,z,nx,ny,nz,tri,birth,bands,rim,start,length,area,hit:null,age,layers,rows};
+ return result;
+}
+// Look for strict crossings between separate time bands in world space.
+// A change of connectivity within one slice is a legitimate fork.
+function collision(m){
+ const {x,y,z,tri,bands}=m;
+ const box=new Float32Array(tri.length*2);
+ function bounds(from,to){
+  let a=Infinity,b=Infinity,c=Infinity,d=-Infinity,e=-Infinity,f=-Infinity;
+  for(let i=from;i<to;i+=3){
+   const u=tri[i],v=tri[i+1],w=tri[i+2],j=2*i;
+   a=min(a,box[j]=min(x[u],x[v],x[w]));b=min(b,box[j+1]=min(y[u],y[v],y[w]));c=min(c,box[j+2]=min(z[u],z[v],z[w]));
+   d=max(d,box[j+3]=max(x[u],x[v],x[w]));e=max(e,box[j+4]=max(y[u],y[v],y[w]));f=max(f,box[j+5]=max(z[u],z[v],z[w]));
+  }
+  return [a,b,c,d,e,f];
+ }
+ const boxes=bands.map(b=>bounds(...b));
+ // A nearly planar band has a very loose axis-aligned box when the
+ // specimen curls. Project both bands onto the intervening tangent.
+ const spans=bands.map(([start,end])=>{
+  let lo=Infinity,hi=-1;
+  for(let i=start;i<end;i++){lo=min(lo,tri[i]);hi=max(hi,tri[i])}
+  return [lo,hi];
+ });
+ function apart(a,b){
+  const layer=m.layers[(a+b)>>1];
+  const [u,v,w]=layer.axis;
+  let hi=-Infinity,lo=Infinity;
+  for(let i=spans[a][0];i<=spans[a][1];i++)hi=max(hi,u*x[i]+v*y[i]+w*z[i]);
+  for(let i=spans[b][0];i<=spans[b][1];i++)lo=min(lo,u*x[i]+v*y[i]+w*z[i]);
+  return lo>hi;
+ }
+ const groups=bands.map(([lo,hi])=>{
+  const chunks=[];
+  for(let i=lo;i<hi;i+=36){
+   const end=min(i+36,hi),b=bounds(i,end);
+   b.push(i,end);chunks.push(b);
+  }
+  return chunks;
+ });
+ let cutA,cutB,cutT;
+function crosses(i,j,a,b,c){
+ if(i===a||i===b||i===c||j===a||j===b||j===c)return false;
+ const ux=x[b]-x[a],uy=y[b]-y[a],uz=z[b]-z[a];
+ const vx=x[c]-x[a],vy=y[c]-y[a],vz=z[c]-z[a];
+ const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+ const sx=x[i]-x[a],sy=y[i]-y[a],sz=z[i]-z[a];
+ const dx=x[j]-x[i],dy=y[j]-y[i],dz=z[j]-z[i];
+ const num=nx*sx+ny*sy+nz*sz,den=nx*dx+ny*dy+nz*dz;
+ const t=-num/den;
+ if(!(t>1e-6&&t<1-1e-6))return false;
+ const n2=nx*nx+ny*ny+nz*nz;
+ if(n2<1e-24||min(num*num,(num+den)**2)<n2*1e-14)return false;
+ const ax=sx+t*dx,ay=sy+t*dy,az=sz+t*dz;
+ const u=(ay*vz-az*vy)*nx+(az*vx-ax*vz)*ny+(ax*vy-ay*vx)*nz;
+ if(u< -1e-7*n2||u>1.0000001*n2)return false;
+ const v=(uy*az-uz*ay)*nx+(uz*ax-ux*az)*ny+(ux*ay-uy*ax)*nz;
+ if(v< -1e-7*n2||u+v>1.0000001*n2)return false;
+ cutA=i;cutB=j;cutT=t;return true;
+}
+function triangles(a,b,c,d,e,f){
+ return crosses(a,b,d,e,f)||crosses(b,c,d,e,f)||crosses(c,a,d,e,f)||
+        crosses(d,e,a,b,c)||crosses(e,f,a,b,c)||crosses(f,d,a,b,c);
+}
+ for(let b=3;b<bands.length;b++)for(let a=0;a<b-2;a++){
+  const p=boxes[a],q=boxes[b];
+  if(p[0]>q[3]||p[1]>q[4]||p[2]>q[5]||p[3]<q[0]||p[4]<q[1]||p[5]<q[2])continue;
+  if(apart(a,b))continue;
+  for(const w of groups[a])for(const v of groups[b]){
+   if(w[0]>v[3]||w[1]>v[4]||w[2]>v[5]||w[3]<v[0]||w[4]<v[1]||w[5]<v[2])continue;
+  for(let i=w[6];i<w[7];i+=3){
+   const j=i*2;
+   if(box[j]>v[3]||box[j+1]>v[4]||box[j+2]>v[5]||box[j+3]<v[0]||box[j+4]<v[1]||box[j+5]<v[2])continue;
+   for(let l=v[6];l<v[7];l+=3){
+    const k=2*l;
+    if(box[j]>box[k+3]||box[j+1]>box[k+4]||box[j+2]>box[k+5]||box[j+3]<box[k]||box[j+4]<box[k+1]||box[j+5]<box[k+2])continue;
+    if(triangles(tri[i],tri[i+1],tri[i+2],tri[l],tri[l+1],tri[l+2]))return [cutA,cutB,cutT];
+   }
+  }
+  }
+ }
+ return null;
+}
+// Recursive specialization. A node opens a two-source neck at the end of
+// its run and transports a separate frame down each daughter. The same
+// paint fields and isolated widths are sampled in every new frame.
+const recursive=(()=>{
+const deg=PI/180,ease=t=>t*t*(3-2*t);
+let tree,cacheKey;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(a,m)=>[a[0]*m,a[1]*m,a[2]*m],sub=(a,b)=>add(a,mul(b,-1));
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>mul(a,1/(hypot(...a)||1));
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const mix=(a,b,t)=>add(mul(a,1-t),mul(b,t)),normal=(a,n)=>unit(sub(a,mul(n,dot(a,n))));
+function rotate(v,axis,a){return add(add(mul(v,cos(a)),mul(cross(axis,v),sin(a))),mul(axis,dot(v,axis)*(1-cos(a))))}
+const localDefault={duration:100,turn:0,tilt:0,mode:'auto'};
+function editOf(id){return s.edits[id]||localDefault}
+// The two letters are lineage names. Each daughter gets a fresh transported
+// frame and its own speed, lifespan, heading and permission to repeat.
+// Entries give length, the preferred direction early and late, and a label.
+const form=(len,a,b,label)=>({len,a:unit(a),b:unit(b),label});
+function recipe(style,id){
+ if(style==='shadhavar'){
+  // Split a contiguous range of outlets between the two daughters.
+  if(!id)return form(2.94,[0,.49,1],[0,-.24,1],'Wind stem');
+  let lo=0,hi=42;
+  for(const letter of id){
+   if(hi-lo<2)return;
+   const mid=floor((hi+lo)/2);
+   if(letter==='A')hi=mid;else lo=mid;
+  }
+  const d=id.length,side=id.endsWith('A')?-1:1,leaf=hi-lo===1;
+  const angle=(lo+hi-42)/42*1.53;
+  const fold=(d%2?1:-1)*side*(d<3?.12:d===3?.27:.45);
+  const spread=side*(d===1?.24:d===2?.18:.12);
+  const len=[0,2.7,2.29,1.96,1.64,1.49,1.22][d]+(leaf?.22*sin(1.7*lo)+(d===5?.80:0):0);
+  return form(len,[sin(angle+spread),fold,cos(angle+spread)],
+   [sin(angle),fold*.74+.15*sin((lo+hi)*.43),cos(angle)+.23],
+   leaf?'Opening '+(lo+1):'Bough '+(lo+1)+'–'+hi);
+ }
+ if(style==='red')return ({
+  '':form(1.05,[.56,-.1,.91],[.69,-.21,.86],'Burr'),
+  B:form(3.9,[-.14,1,.05],[-.04,.16,1],'Brow tine'),
+  A:form(1.75,[.73,-.28,.8],[.72,-.16,.85],'Lower beam'),
+  AB:form(3.18,[-.14,.94,.33],[-.16,.16,1],'Bez tine'),
+  AA:form(2.40,[.66,-.32,.82],[.28,-.45,1],'Middle beam'),
+  AAB:form(3.95,[-.52,.88,.36],[-.17,.23,1],'Trez tine'),
+  AAA:form(2.48,[.23,-.52,1],[-.16,-.44,1],'Upper beam'),
+  AAAB:form(2.95,[.82,.12,.43],[.37,.23,1],'Outer crown'),
+  AAAA:form(1.26,[-.4,-.23,1],[-.45,-.04,1],'Crown beam'),
+  AAAAA:form(2.38,[-.09,-.46,1],[.18,-.21,1],'Crown point'),
+  AAAAB:form(2.62,[-.86,.52,.65],[-.38,.26,1],'Inner crown')
+ })[id];
+ if(style==='mule')return ({
+  '':form(1.3,[.62,0,.8],[.8,-.12,.72],'Burr'),
+  B:form(1.65,[-.21,.8,.67],[-.31,.25,1],'Brow tine'),
+  A:form(3.92,[.95,-.2,.58],[.25,-.28,1],'Main beam'),
+  AA:form(2.42,[.86,-.4,.74],[.34,-.24,1],'Outer fork'),
+  AB:form(2.22,[-.68,.7,.8],[-.53,.39,1],'Inner fork'),
+  AAA:form(2.65,[.58,-.16,.88],[.1,0,1],'Outer point'),
+  AAB:form(3.16,[-.6,.33,1],[-.37,.1,1],'Middle point'),
+  ABA:form(3.44,[.06,.12,1],[-.05,-.16,1],'Middle point'),
+  ABB:form(2.48,[-.84,.24,.68],[-.42,.09,1],'Inner point')
+ })[id];
+ if(style==='white')return ({
+  '':form(1.58,[.58,-.54,.8],[.76,-.28,.52],'Burr'),
+  B:form(2.26,[-.28,.24,1],[-.21,.03,1],'Brow tine'),
+  A:form(1.97,[1,-.13,.53],[1,.23,.33],'Lower beam'),
+  AB:form(3.74,[-.16,.04,1],[-.29,.17,1],'Second point'),
+  AA:form(1.75,[1,.44,.28],[.81,.73,.23],'Middle beam'),
+  AAB:form(3.25,[.08,.24,1],[-.21,.27,1],'Third point'),
+  AAA:form(1.71,[.53,.91,.29],[-.14,1,.13],'Upper beam'),
+  AAAB:form(2.34,[.41,.4,.9],[.16,.14,1],'Fourth point'),
+  AAAA:form(3.52,[-.64,1,.22],[-1,.54,.48],'Beam tip')
+ })[id];
+ if(style==='wild'&&!id)return form(2.4,[.83,0,.65],[.63,0,1],'Stem');
+}
+function branches(id){
+ const mode=editOf(id).mode;
+ if(mode==='end'||id.length>=6)return false;
+ if(mode==='fork')return true;
+ if(id.length>=s.depth)return false;
+ return s.style==='wild'||!!recipe(s.style,id+'A');
+}
+function parameters(id,incoming,parent,atFork=false){
+ const e=atFork?localDefault:editOf(id),side=id.endsWith('B')?-1:1;
+ let r=recipe(s.style,id),free=!r;
+ if(!r){
+  const axis=normal(abs(incoming[1])<.9?[0,1,0]:[1,0,0],incoming);
+  const splitAxis=rotate(axis,incoming,(id.length%2?.28:-.34)+(id.length-1)*.39);
+  const spread=(s.style==='wild'?34:32)*deg;
+  const dir=rotate(incoming,splitAxis,side*spread);
+  r=form(max(.72,(parent?.len||2)*.79),dir,unit(add(dir,[0,0,.39])),'Daughter');
+ }
+ const main=branches(id);
+ const aux=!!id&&(!main||s.style==='wild')&&id.endsWith('B');
+ const reach=aux?s.reach/100:1;
+ const f=id?s.angle/100:1;
+ const adjust=v=>unit(rotate(rotate(v,[0,1,0],e.turn*deg),[1,0,0],-e.tilt*deg));
+ let a=unit(mix(incoming,r.a,f)),b=unit(add(a,mul(sub(r.b,r.a),s.curl/100)));
+ // Aim the whole subtree with the edited parent frame.
+ if(parent&&!free){
+  const prev=parent.original,axis=cross(prev,parent.end);
+  if(hypot(...axis)>1e-5){
+   const angle=atan2(hypot(...axis),dot(prev,parent.end));
+   a=rotate(a,unit(axis),angle);b=rotate(b,unit(axis),angle)
+  }
+ }
+ const len=r.len*reach*e.duration/100;
+ return {a:adjust(a),b:adjust(b),original:r.b,main,len,id,free,label:r.label,speed:aux?.86:1};
+}
+// Normalized cross sections of an equal Gaussian pair. At the critical
+// separation the central saddle is exactly on the material boundary.
+const cutoff=.7,critical=sqrt(8*log(2/cutoff)),N=32;
+function forkSection(q){
+ const h=critical*q/2;
+ const value=x=>exp(-.5*(x-h)**2)+exp(-.5*(x+h)**2);
+ let lo=h,hi=h+3;
+ for(let i=0;i<32;i++){const m=(lo+hi)*.5;if(value(m)>cutoff)lo=m;else hi=m}
+ const pts=[],arc=[0];
+ for(let i=0;i<=128;i++){
+  const t=(i/128-.5)*PI,x=hi*cos(t),y=(i<64?-1:1)*sqrt(max(0,2*log(value(x)/cutoff)));
+  const p=[x*2/critical,y*2/critical];
+  if(i===0||i===128){p[0]=0;if(q===1)p[1]=0}
+  if(i===64)p[1]=0;
+  pts.push(p);if(i)arc[i]=arc[i-1]+hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]);
+ }
+ const half=[];
+ for(let i=0,j=1;i<=N/2;i++){
+  const target=arc[128]*i/(N/2);
+  while(j<128&&arc[j]<target)j++;
+  const f=(target-arc[j-1])/(arc[j]-arc[j-1]);
+  half.push([pts[j-1][0]*(1-f)+pts[j][0]*f,pts[j-1][1]*(1-f)+pts[j][1]*f]);
+ }
+ return half;
+}
+const forkSteps=12,profiles=Array.from({length:forkSteps+1},(_,i)=>forkSection(i/forkSteps));
+function firstHit(mesh){
+ const {x,y,z,tri,born}=mesh;
+ let first=null,midline=null;
+ let cutA,cutB,cutT;
+function crosses(i,j,a,b,c){
+ if(i===a||i===b||i===c||j===a||j===b||j===c)return false;
+ const ux=x[b]-x[a],uy=y[b]-y[a],uz=z[b]-z[a];
+ const vx=x[c]-x[a],vy=y[c]-y[a],vz=z[c]-z[a];
+ const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+ const sx=x[i]-x[a],sy=y[i]-y[a],sz=z[i]-z[a];
+ const dx=x[j]-x[i],dy=y[j]-y[i],dz=z[j]-z[i];
+ const num=nx*sx+ny*sy+nz*sz,den=nx*dx+ny*dy+nz*dz;
+ const t=-num/den;
+ if(!(t>1e-6&&t<1-1e-6))return false;
+ const n2=nx*nx+ny*ny+nz*nz;
+ if(n2<1e-24||min(num*num,(num+den)**2)<n2*1e-14)return false;
+ const ax=sx+t*dx,ay=sy+t*dy,az=sz+t*dz;
+ const u=(ay*vz-az*vy)*nx+(az*vx-ax*vz)*ny+(ax*vy-ay*vx)*nz;
+ if(u< -1e-7*n2||u>1.0000001*n2)return false;
+ const v=(uy*az-uz*ay)*nx+(uz*ax-ux*az)*ny+(ux*ay-uy*ax)*nz;
+ if(v< -1e-7*n2||u+v>1.0000001*n2)return false;
+ cutA=i;cutB=j;cutT=t;return true;
+}
+function triangles(a,b,c,d,e,f){
+ return crosses(a,b,d,e,f)||crosses(b,c,d,e,f)||crosses(c,a,d,e,f)||
+        crosses(d,e,a,b,c)||crosses(e,f,a,b,c)||crosses(f,d,a,b,c);
+}
+ function group(lo,hi){
+  let a=Infinity,b=Infinity,c=Infinity,d=-Infinity,e=-Infinity,f=-Infinity;
+  let left=null,right=null;
+  if(hi-lo>30){
+   const mid=lo+3*floor((hi-lo)/6);
+   left=group(lo,mid);right=group(mid,hi);
+   a=min(left.a,right.a);b=min(left.b,right.b);c=min(left.c,right.c);
+   d=max(left.d,right.d);e=max(left.e,right.e);f=max(left.f,right.f);
+  }else for(let i=lo;i<hi;i++){
+   const j=tri[i];
+   a=min(a,x[j]);b=min(b,y[j]);c=min(c,z[j]);
+   d=max(d,x[j]);e=max(e,y[j]);f=max(f,z[j]);
+   if(x[j]<0&&(!midline||born[j]<midline.t))midline={t:born[j],p:[0,y[j],z[j]]};
+  }
+  return {lo,hi,a,b,c,d,e,f,left,right};
+ }
+ function test(p,q){
+  if(p.d<q.a||p.e<q.b||p.f<q.c||q.d<p.a||q.e<p.b||q.f<p.c)return;
+  if(p===q&&p.left){test(p.left,p.left);test(p.right,p.right);test(p.left,p.right);return}
+  if(p.left&&(!q.left||p.hi-p.lo>=q.hi-q.lo)){test(p.left,q);test(p.right,q);return}
+  if(q.left){test(p,q.left);test(p,q.right);return}
+  for(let i=p.lo;i<p.hi;i+=3){
+   const a=tri[i],b=tri[i+1],c=tri[i+2];
+   const xmin=min(x[a],x[b],x[c]),xmax=max(x[a],x[b],x[c]),ymin=min(y[a],y[b],y[c]),ymax=max(y[a],y[b],y[c]),zmin=min(z[a],z[b],z[c]),zmax=max(z[a],z[b],z[c]);
+   if(xmax<q.a||ymax<q.b||zmax<q.c||xmin>q.d||ymin>q.e||zmin>q.f)continue;
+   for(let j=p===q?i+3:q.lo;j<q.hi;j+=3){
+    const u=tri[j],v=tri[j+1],w=tri[j+2];
+    if(a===u||a===v||a===w||b===u||b===v||b===w||c===u||c===v||c===w)continue;
+    if(min(x[u],x[v],x[w])>xmax||max(x[u],x[v],x[w])<xmin||
+       min(y[u],y[v],y[w])>ymax||max(y[u],y[v],y[w])<ymin||
+       min(z[u],z[v],z[w])>zmax||max(z[u],z[v],z[w])<zmin)continue;
+    const t=max(born[a],born[b],born[c],born[u],born[v],born[w]);
+    if(first&&first.t<=t)continue;
+    if(triangles(a,b,c,u,v,w))first={t,p:[x,y,z].map(k=>k[cutA]*(1-cutT)+k[cutB]*cutT)};
+   }
+  }
+ }
+ const box=group(0,tri.length);test(box,box);
+ return {first,midline};
+}
+function contact(t,hits=tree.hits){
+ const {first,midline}=hits;
+ const h=s.pair&&midline&&(!first||midline.t<first.t)?midline:first;
+ return h&&h.t<=t?h:null;
+}
+function build(){
+ const x=[],y=[],z=[],tri=[],owner=[],groove=[],born=[],nx=[],ny=[],nz=[],nodes=[];
+ const fluted=s.style==='shadhavar';
+ const source=prepare().blobs[0];
+ let finish=0;
+ function vertex(p,node,t,rib){
+  const i=x.length;x.push(p[0]);y.push(p[1]);z.push(p[2]);nx.push(0);ny.push(0);nz.push(0);owner.push(node.index);born.push(t);groove.push(rib);return i;
+ }
+ function face(i,j,k){
+  if(i===j||i===k||j===k)return;
+  const a=x[j]-x[i],b=y[j]-y[i],c=z[j]-z[i],u=x[k]-x[i],v=y[k]-y[i],w=z[k]-z[i];
+  const mx=b*w-c*v,my=c*u-a*w,mz=a*v-b*u;
+  for(const p of [i,j,k]){nx[p]+=mx;ny[p]+=my;nz[p]+=mz}
+  tri.push(i,j,k);
+ }
+ function bridge(low,up){
+  if(!low)return;
+  const n=low.length;
+  for(let i=0;i<n;i++){
+   const j=(i+1)%n,k=i*up.length/n,l=j*up.length/n;
+   if(up.length===2*n){
+    face(low[i],low[j],up[k+1]);face(low[j],up[l],up[k+1]);face(low[i],up[k+1],up[k]);
+   }else{face(low[i],low[j],up[k]);face(low[j],up[l],up[k])}
+  }
+ }
+ function grow(id,parent,init){
+  const node=parameters(id,init.tangent,parent),root=!id;
+  const strength=(s.inherit/100)**id.length;
+  const steer=add(mul(init.u,-source.dx),mul(cross(init.tangent,init.u),-source.dy));
+  node.len*=1+(source.speed-1)*strength;
+  if(hypot(...steer)>1e-8){
+   node.a=unit(add(node.a,mul(steer,.9*strength)));
+   node.b=unit(add(node.b,mul(steer,2.4*strength)));
+  }
+  node.index=nodes.length;node.first=tri.length;nodes.push(node);node.steps=[];node.start=init.clock;
+  // Stretch the terminal axis, retaining the sampled flare and turning law.
+  const stretch=!node.main?s.lineage?.[id]||1:1;
+  const span=node.len*stretch/node.speed;
+  node.stop=init.clock+span;
+  finish=max(finish,node.stop);
+  const r0=init.radius;
+  const forkLength=node.main?min(.60*node.len,r0*2.7):0;
+  const straight=node.len-forkLength;
+  const count=fluted?max(11,ceil(straight*8)):max(12,ceil(straight*14)),dt=straight/count;
+  let p=init.p,u=init.u,n=init.tangent,ring=init.ring;
+  const forkRadius=r0*(id.length===0?.89:node.free?.86:.91);
+  function step(dist,r,v,angle=0){
+   node.steps.push({clock:init.clock+dist*stretch/node.speed,p,n,u,v,r,ring,dist:dist*stretch,angle,until:tri.length});
+  }
+  if(!root)step(0,r0,cross(n,u));
+  for(let j=root?0:1;j<=count;j++){
+   const dist=j===count?straight:j*dt,f=min(1,dist/node.len),stage=dist/straight;
+   const along=unit(mix(node.a,node.b,ease(stage)));
+   const fraction=min(1,dist/max(.02,min(straight*.87,r0*4.45)));
+   const axis=cross(init.tangent,along),angle=atan2(hypot(...axis),dot(init.tangent,along));
+   const next=angle<1e-6?along:rotate(init.tangent,unit(axis),angle*(fraction*.55+ease(fraction)*.45));
+   if(j)p=add(p,mul(unit(add(n,next)),dt*stretch));
+   n=next;u=normal(u,n);const v=cross(n,u);
+   let radius=node.main?r0+(forkRadius-r0)*stage:r0*max(.007,(1-f**1.65)**.73);
+   if(fluted&&!node.main)radius=r0*(1-.18*f+1.6*f**6);
+   if(root)radius*=1+.31*exp(-(((dist-.145)/.101)**2))+.09*exp(-dist*4);
+   const upper=[],clock=init.clock+dist*stretch/node.speed;
+   for(let i=0;i<N;i++){
+    const a=i*T/N,texture=.5*cos(9*a+.6*dist)+.35*sin(13*a+.31*dist)+.15*sin(5*a+dist);
+    const irregular=1+texture*(.032+(root?.086*exp(-dist*4):0))+.018*cos(3*a+dist);
+    // Sample the painted Gaussian in this daughter's local plane.
+    // Return to the equal-source profile as the next saddle begins.
+    const sample=i*source.outline.length/N,lo=floor(sample),frac=sample-lo;
+    const sampleAt=arr=>arr[lo]*(1-frac)+arr[(lo+1)%arr.length]*frac;
+    const paint=unitWidth(sampleAt(source.outline),sampleAt(source.radial),stage);
+    const blend=node.main?1-ease(clamp((stage-.63)/.37,0,1)):1;
+    const multiplier=1+strength*blend*(paint-1);
+    let off=mul(add(mul(u,cos(a)),mul(v,sin(a))),radius*irregular*multiplier);
+    // Keep the inherited half of the saddle intact as the new plane
+    // starts to turn. Ease its teardrop section into a round tine.
+    if(!root&&dist<min(straight,r0*2.25)){
+     const k=floor(i/2),l=(k+1)%(N/2);
+     const arc=profiles[forkSteps];
+     const sx=(arc[k][0]+arc[i%2?l:k][0])*.5,sy=(arc[k][1]+arc[i%2?l:k][1])*.5;
+     const initial=mul(add(mul(u,1-sx),mul(v,-sy)),init.parentRadius);
+     off=mix(initial,off,ease(dist/min(straight,r0*2.25)));
+    }
+    upper.push(vertex(add(p,off),node,clock,texture));
+   }
+   bridge(ring,upper);ring=upper;step(dist,radius,v);
+  }
+  node.end=n;
+  if(!node.main){
+   if(fluted)return;
+   const cap=vertex(p,node,node.stop,0);
+   for(let i=0;i<N;i++)face(ring[i],ring[(i+1)%N],cap);
+   node.steps.at(-1).until=tri.length;
+   return;
+  }
+  // The parent chooses the split axis before any local daughter edits.
+  const a=parameters(id+'A',n,node,true),b=parameters(id+'B',n,node,true);
+  const axis=normal(sub(a.a,b.a),n);
+  const side=hypot(...axis)>.01?axis:u,across=cross(n,side);
+  const phase=atan2(dot(side,cross(n,u)),dot(side,u))-PI/2;
+  const shift=Math.round(phase*N/T);
+  node.forkShift=shift;
+  ring=ring.map((_,i)=>ring[(i+shift+2*N)%N]);
+  u=side;
+  for(let j=1;j<=forkSteps;j++){
+   const t=j/forkSteps,profile=profiles[j],dist=straight+forkLength*t;
+   p=add(p,mul(n,forkLength/forkSteps));
+   const next=[],clock=init.clock+dist/node.speed;
+   for(let i=0;i<N;i++){
+    if(i===N/2&&j===forkSteps){next.push(next[0]);continue}
+    const sign=i<N/2?1:-1,[x0,y0]=profile[i%(N/2)];
+    const off=mul(add(mul(side,x0),mul(across,y0)),sign*forkRadius);
+    next.push(vertex(add(p,off),node,clock,.23*cos(9*i*T/N)));
+   }
+   bridge(ring,next);ring=next;step(dist,forkRadius,across,t);
+  }
+  // Allocate daughter radii from the inherited plan. Later edits to one
+  // tine must not thin its sibling or change the sibling's path.
+  const firstContinues=!!recipe(s.style,a.id+'A'),secondContinues=!!recipe(s.style,b.id+'A');
+  const balanced=firstContinues===secondContinues;
+  for(const [child,sign] of [[a,1],[b,-1]]){
+   const factor=fluted?.818:balanced?.752:(sign>0?firstContinues:secondContinues)?.95:.64;
+   const start=add(p,mul(side,sign*forkRadius));
+   grow(child.id,node,{p:start,tangent:n,u:mul(side,-sign),radius:forkRadius*factor,parentRadius:forkRadius,clock:node.stop,
+    ring:sign>0?ring.slice(0,N/2):ring.slice(N/2)});
+  }
+ }
+ const tangent=recipe(s.style,'').a;
+ grow('',null,{p:[1.03,0,0],tangent,u:normal([1,0,0],tangent),radius:fluted?.53:.345,clock:0,ring:null});
+ for(let i=0;i<x.length;i++){
+  const mag=hypot(nx[i],ny[i],nz[i])||1;nx[i]/=mag;ny[i]/=mag;nz[i]/=mag;
+ }
+ return {nodes,finish,x,y,z,nx,ny,nz,owner,born,tri,groove};
+}
+function atTime(t){
+ const list=[];let forks=0,points=0,live=0,length=0;
+ for(const node of tree.nodes){
+  if(t<node.start)continue;
+  const active=t<node.stop;
+  if(!active&&node.main)forks++;
+  if(!active&&!node.main)points++;
+  if(active)live++;
+  let i=node.steps.length-1;
+  while(i>0&&node.steps[i].clock>t)i--;
+  const step=node.steps[i];
+  length+=step.dist;
+  list.push({node,step,active,i});
+ }
+ return {list,forks,points,live,length};
+}
+// Keep the cached birth mesh immutable. Each visible ring gets its own
+// age, including completed tines that stopped advancing long ago.
+function matureTree(state,tri){
+ const x=tree.x.slice(),y=tree.y.slice(),z=tree.z.slice(),b=s.blobs[0];
+ const width=b.density.length;
+ state.forkRadii=new Map();
+ for(const {node,i} of state.list){
+  const inherited=(s.inherit/100)**node.id.length;
+  for(let j=node.id?1:0;j<=i;j++){
+   const step=node.steps[j],elapsed=s.age+s.rest/100-step.clock/tree.finish;
+   if(elapsed<=0||step.angle===1)continue;
+   // Preserve the shared saddle. Blend in on either side of the junction.
+   const strength=inherited*(1-ease(step.angle))*(node.id?ease(min(1,step.dist/1.05)):1);
+   const [cx,cy,cz]=step.p;
+   let mean=0;
+   for(let k=0;k<step.ring.length;k++){
+    const sample=((k+(step.angle?node.forkShift:0))*width/step.ring.length+width)%width;
+    const lo=floor(sample),frac=sample-lo,hi=(lo+1)%width;
+    const d=b.density[lo]*(1-frac)+b.density[hi]*frac;
+    const h=b.halfLife[lo]*(1-frac)+b.halfLife[hi]*frac;
+    const amount=strength*velvetGain(elapsed,d,h),v=step.ring[k];
+    x[v]+=(x[v]-cx)*amount;y[v]+=(y[v]-cy)*amount;z[v]+=(z[v]-cz)*amount;
+    mean+=amount;
+   }
+   if(step.angle)state.forkRadii.set(step,step.r*(1+mean/step.ring.length));
+  }
+ }
+ const grown={...tree,x,y,z,tri};
+ normals(grown);
+ return grown;
+}
+function evaluate(){
+ const signature=JSON.stringify({...s,audio:null,age:0,pair:false,planes:false,skel:false,chosen:'',guard:false,
+  velvet:false,rest:0,local:false,coatD:0,coatH:0,blobs:s.blobs.map(({density,halfLife,...b})=>b)});
+ if(signature!==cacheKey){
+  tree=build();tree.hits=firstHit(tree);cacheKey=signature;
+  tree.mirror={};
+  if(s.style!=='shadhavar')for(const name of ['x','y','z','nx','ny','nz','groove','born','owner']){
+   const a=tree[name];tree.mirror[name]=Array.from(a).concat(name==='x'||name==='nx'?a.map(v=>-v):a);
+  }
+  const {tri,x,y,z}=tree;
+  tree.prefix=new Float64Array(tri.length/3+1);
+  for(let i=0;i<tri.length;i+=3){
+   const a=tri[i],b=tri[i+1],c=tri[i+2];
+   const u=x[b]-x[a],v=y[b]-y[a],w=z[b]-z[a],f=x[c]-x[a],g=y[c]-y[a],h=z[c]-z[a];
+   tree.prefix[i/3+1]=tree.prefix[i/3]+.5*hypot(v*h-w*g,w*f-u*h,u*g-v*f);
+  }
+ }
+ const t=tree.finish*s.age,state=atTime(t),factor=s.pair?2:1;
+ let hit=contact(t);
+ const tri=[],rim=[];
+ let area=0;
+ for(const {node,step,active} of state.list){
+  for(let k=node.first;k<step.until;k++)tri.push(tree.tri[k]);
+  area+=tree.prefix[step.until/3]-tree.prefix[node.first/3];
+  if(s.planes&&active)for(let k=0;k<step.ring.length;k++)rim.push(step.ring[k],step.ring[(k+1)%step.ring.length]);
+ }
+ let geometry=s.pair?tree.mirror:tree;
+ if(s.velvet){
+  const grown=matureTree(state,tri);
+  area=grown.area;
+  hit=contact(t,firstHit(grown));
+  if(s.pair){
+   geometry={...tree.mirror};
+   for(const name of ['x','y','z','nx','ny','nz']){
+    const a=Array.from(grown[name]);
+    geometry[name]=a.concat(name==='x'||name==='nx'?a.map(v=>-v):a);
+   }
+  }else geometry=grown;
+ }
+ if(s.pair){
+  const offset=tree.x.length;
+  for(let i=0,n=tri.length;i<n;i+=3)tri.push(tri[i]+offset,tri[i+2]+offset,tri[i+1]+offset);
+  for(let i=0,n=rim.length;i<n;i++)rim.push(rim[i]+offset);
+ }
+ return {...geometry,nodes:tree.nodes,finish:tree.finish,birth:geometry.born,tri,rim,area:area*factor,length:state.length*factor,state,hit,age:s.age,velvet:s.velvet};
+}
+return {evaluate};
+})();
+// The nose or shell opening faces +Y.
+// The skull and ears are lofts through curved sections, with markings sampled
+// directly on the surface. The two horn sockets stay at (+/-1.03,0,0).
+const coats={
+ // width, face length, muzzle width, main coat, shadow, light, nose
+ shadhavar:[.95,1.05,.70,[72,149,154],[32,50,73],[255,226,164],[38,49,60]],
+ krampus:[1,1,1,[184,61,40],[52,32,31],[255,228,176],[87,43,32]],
+ narwhal:[1,1,1,[155,188,207],[44,64,88],[235,244,238],[45,65,80]],
+ elephant:[1,1,1,[155,154,161],[79,70,78],[217,183,161],[103,91,95]],
+ rhino:[1,1,1,[163,155,148],[83,73,71],[221,200,170],[104,91,84]],
+ giraffe:[1.07,1.14,1,[228,160,79],[125,61,26],[255,227,170],[97,65,58]],
+ horse:[1.04,1.32,1.08,[183,98,57],[56,33,30],[255,228,198],[76,55,53]],
+ unicorn:[1.04,1.28,1.03,[244,235,255],[117,91,157],[255,250,242],[119,95,137]],
+ dog:[1.06,.86,.93,[196,120,59],[66,40,33],[255,234,201],[39,32,31]],
+ hose:[1,1,1,[46,158,121],[22,76,69],[249,208,112],[180,116,43]],
+ nautilus:[1,1,1,[237,190,144],[120,49,32],[255,239,205],[77,41,38]],
+ snail:[1,1,1,[99,184,177],[26,77,92],[250,195,102],[38,96,116]],
+ deer:[1,1,.75,[181,109,60],[76,43,32],[255,227,187],[51,37,35]],
+ antelope:[.94,1.08,.72,[173,126,91],[59,42,38],[254,232,193],[49,39,39]],
+ goat:[.92,.94,.71,[220,176,112],[85,54,38],[255,239,206],[94,61,49]],
+ sheep:[1,.94,.81,[117,77,53],[51,37,34],[255,232,191],[54,41,38]],
+ bull:[1.34,.97,1.24,[84,53,43],[45,31,29],[198,126,75],[76,57,54]],
+ cow:[1.19,1,1.16,[170,77,41],[88,44,31],[255,237,203],[225,147,122]]
+};
+const portraitCache=new Map();
+function portrait(kind,hose=100){
+ const cached=portraitCache.get(kind);
+ if(cached&&(kind!=='hose'||cached.hose===hose))return cached;
+ const [w,L,m,fur,dark,pale,nose]=coats[kind];
+ const shadhavar=kind==='shadhavar';
+ const bull=kind==='bull',cow=kind==='cow',ox=bull||cow,ram=kind==='sheep',goat=kind==='goat',deer=kind==='deer',ant=kind==='antelope'||shadhavar;
+ const x=[],y=[],z=[],tri=[],rgb=[],shine=[];
+ const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*clamp(k,0,1)), shade=(a,k)=>a.map(v=>v*k);
+ const plus=(a,b,k=1)=>a.map((v,i)=>v+k*b[i]);
+ const pow=(a,n)=>Math.sign(a)*abs(a)**n;
+ const ease=t=>t*t*(3-2*t);
+ const band=(d,width=.055)=>clamp(.5+d/width,0,1);
+ // Closed rings with shared seam vertices. Reverse the winding for mirrored parts.
+ function surface(cols,rows,sample,reverse=false){
+  const first=x.length;
+  for(let j=0;j<=rows;j++)for(let i=0;i<cols;i++){
+   const [p,c,glint=0]=sample(T*i/cols,j/rows);
+   const k=x.length;
+   x.push(p[0]);y.push(p[1]);z.push(p[2]);rgb.push(c);shine.push(glint);
+   if(j===0)continue;
+   const n=first+j*cols+(i+1)%cols,lo=k-cols,ln=n-cols;
+   if(reverse)tri.push(lo,k,ln,ln,k,n);else tri.push(lo,ln,k,ln,n,k);
+  }
+ }
+ // Local basis vectors U,V,D are scaled semi-axes. Winding is chosen from
+ // their handedness, so mirrored ears, eyelids and nostrils shade consistently.
+ function oval(o,U,V,D,color,glint=0,cols=16,rows=10){
+  const det=U[0]*(V[1]*D[2]-V[2]*D[1])+U[1]*(V[2]*D[0]-V[0]*D[2])+U[2]*(V[0]*D[1]-V[1]*D[0]);
+  surface(cols,rows,(a,t)=>{
+   const b=PI*(t-.5),p=plus(plus(plus(o,U,cos(a)*cos(b)),V,sin(a)*cos(b)),D,sin(b));
+   return [p,typeof color==='function'?color(p,a,t):color,glint];
+  },det<0);
+ }
+ function lump(o,rx,ry,rz,c,glint=0,n=16){oval(o,[rx,0,0],[0,ry,0],[0,0,rz],c,glint,n,ceil(n*.6))}
+ function loft(profile,cols,steps,color,round=.93){
+  surface(cols,(profile.length-1)*steps,(a,t)=>{
+   const q=t*(profile.length-1),k=min(profile.length-2,floor(q)),v=q-k;
+   const [h,r,mid,depth]=profile[k].map((b,i)=>{
+    const c=profile[k+1][i],d=profile[min(k+2,profile.length-1)][i],a=profile[max(0,k-1)][i];
+    return b+(c-b)*ease(v)+.5*v*(1-v)*((1-v)*(c-a)-v*(d-b));
+   });
+   const u=pow(sin(a),round),f=pow(cos(a),round);
+   return [[u*r,mid+f*depth,-h],color(u,f,h,a)];
+  });
+ }
+ function finish(){
+  const mesh={x,y,z,tri,rgb,shine,hose};
+  normals(mesh);portraitCache.set(kind,mesh);return mesh;
+ }
+ // Sweep circular sections along a smooth path. Parallel transport keeps
+ // the stripes and ridges continuous around a curl.
+ function tube(path,color,cols=10,steps=4){
+  const unit=a=>shade(a,1/(hypot(...a)||1));
+  const cross=(a,b)=>a.map((_,i)=>a[(i+1)%3]*b[(i+2)%3]-a[(i+2)%3]*b[(i+1)%3]);
+  const sample=t=>{
+   const q=clamp(t,0,1)*(path.length-1),k=min(path.length-2,floor(q)),v=q-k;
+   return path[k].map((b,i)=>{
+    const c=path[k+1][i],d=path[min(k+2,path.length-1)][i],a=path[max(0,k-1)][i];
+    return b+(c-b)*ease(v)+.5*v*(1-v)*((1-v)*(c-a)-v*(d-b));
+   });
+  };
+  let o,U,V,r;
+  surface(cols,steps*(path.length-1),(a,t)=>{
+   if(a===0){
+    const p=sample(t);o=p.slice(0,3);r=max(0,p[3]);
+    const tangent=unit(plus(sample(t+.001).slice(0,3),sample(t-.001),-1));
+    V=unit(cross(tangent,U||(abs(tangent[0])<.9?[1,0,0]:[0,1,0])));
+    U=cross(V,tangent);
+   }
+   return [plus(plus(o,U,r*cos(a)),V,r*sin(a)),typeof color==='function'?color(a,t):color,.08];
+  });
+ }
+ function eye(sign,x,y,z,r,iris,angle=.57){
+  const o=[sign*x,y,z],out=[sign*cos(angle),sin(angle),0],side=[sign*sin(angle),-cos(angle),0];
+  function part(d,w,h,b,c,g=0){
+   oval(plus(o,out,r*d),shade(side,w*r),[0,0,h*r],shade(out,b*r),c,g);
+  }
+  part(-.22,1.44,1.14,.86,shade(fur,.84));
+  part(.16,1.08,.88,.71,shade(dark,.58));
+  part(.45,.87,.7,.54,iris,.35);
+  part(.76,.49,.54,.32,[18,15,19],.57);
+  lump(plus(plus(o,out,r*1.04),[0,.13,.24],r),r*.14,r*.14,r*.14,[255,249,230],.7,10);
+ }
+ if(kind==='krampus'){
+  const black=[28,18,23],bone=[249,217,166],brass=[244,161,53];
+  const grain=(a,t)=>shade(fur,.98+.06*cos(16*a+5*t)+.035*sin(29*a-12*t));
+  // A carved face sits inside a mantle of individually tapered locks.
+  loft([[-.4,0,0,0],[-.06,1.31,-.14,1.29],[.86,1.81,-.15,1.68],
+   [1.73,1.85,-.13,1.66],[2.46,1.71,.08,1.57],[3.17,1.49,.18,1.36],
+   [4,1.3,.19,1.17],[4.63,.69,.46,.74],[4.84,0,.61,0]],68,6,
+   (u,f,h,a)=>mix(grain(a,h),dark,clamp(.65-f+.42*abs(u),0,1)),.86);
+  for(let i=0;i<34;i++){
+   const a=T*(i+.5)/34,u=sin(a),f=cos(a),q=cos(17.2*i);
+   if(f>.63)continue;
+   const wool=shade([89,66,60],.87+.28*cos(i*11));
+   tube([[.3*u,.38*f,.12,.32],[1.1*u,1.02*f,-.04,.44],[1.68*u,1.47*f,-.78,.52],[1.84*u,1.73*f,-2.16,.52],
+    [2.16*u,1.88*f,-3.39,.45],[(2.15+.22*q)*u,1.86*f,-4.43+.22*q,.32],
+    [(2.6+.47*q)*u,1.66*f+.31,-5.27+.53*q,.012]],(a,t)=>shade(wool,.96+.18*cos(5*a+3*t)),12,4);
+  }
+  for(let j=-7;j<=7;j++){
+   const x=j/7,r=abs(x),q=sin(13*j);
+   tube([[x*1.52,.62,-3.3,.29],[x*1.58,1.01,-4.12+.34*r,.4],
+    [x*1.42,1.44,-4.77+.34*r,.31],[x*1.1,1.25,-5.59+1.04*r+.19*q,.23],
+    [x*1.24+.16*q,1.55,-6.47+1.58*r+.25*q,.005]],
+    (a,t)=>shade([84,61,52],.93+.18*cos(a*5+4*t)+.24*q+.21*t),12,4);
+  }
+  // Grimace, exposed canines and the curling crimson tongue.
+  lump([0,1.56,-3.47],1.29,.52,.85,shade(fur,.63),0,32);
+  lump([0,1.71,-3.47],1.23,.54,.73,black,0,32);
+  for(let i=-4;i<=4;i++){
+   const v=i/4,r=abs(v),h=-2.95-.19*r*r;
+   tube([[v,2.1-.27*r*r,h,.157],[v*.97,2.22-.26*r*r,h-.17,.13],
+    [v*.90,2.29-.26*r*r,h-.37-.37*r**5,.006]],bone);
+  }
+  surface(32,38,(a,t)=>{
+   const cap=sqrt(1-t**12),width=.45*(1-.37*t)*cap,f=cos(a);
+   const dy=1.6+.14*T*cos(T*t),dz=-2.15+6.3*t**5;
+   const depth=.16*cap*f*(1-.24*abs(f)**19)/hypot(dy,dz);
+   const p=[.62*t*t+sin(a)*width,2.08+1.6*t+.14*sin(T*t)-dz*depth,-3.76-2.15*t+1.05*t**6+dy*depth];
+   return [p,shade([250,51,70],1-.26*abs(f)**19+.035*cos(a*11)),.2];
+  });
+  for(const d of [-1,1]){
+   lump([d*1.03,0,-.17],.78,.75,.49,shade(dark,1.36));
+   // Sharp leaf ears, with a folded rim and a brass ring.
+   surface(32,26,(a,t)=>{
+    const u=sin(a),f=cos(a),r=sin(PI*t)**.91;
+    return [[d*(1.39+2.01*t-.28*u*r),.08+.22*t+.52*r*(f-.98*f**3),-1.94+1.17*t+.64*u*r],
+     mix(mix(fur,nose,band(f-.5,.2)),dark,t**4)];
+   },d<0);
+   surface(10,26,(a,t)=>{
+    const r=.31+.076*cos(a);
+    return [[d*(2.61+r*cos(t*T)),.29+.078*sin(a),-2.07+r*sin(t*T)],brass,.58];
+   },d<0);
+   // Faceted cheeks and tapering brows frame amber eyes.
+   oval([d*1.12,1.29,-2.23],[d*.63,-.29,.31],[.14*d,.12,-.36],[.18*d,.3,.04],(p,a,t)=>grain(a,t));
+   function slit(x,y,z,w,h,b,c,g=0){
+    oval([d*x,y,z],[d*w,-.24*w,.39*w],[-d*.35*h,0,h],[.12*d*b,b,0],c,g,24,12);
+   }
+   slit(.85,1.48,-1.62,.82,.4,.29,black);
+   slit(.85,1.67,-1.62,.54,.225,.17,[255,151,35],.25);
+   slit(.79,1.77,-1.65,.27,.189,.095,[255,224,97],.32);
+   lump([d*.79,1.863,-1.65],.066,.046,.16,black);
+   lump([d*.73,1.908,-1.57],.046,.028,.044,pale,.61);
+   tube([[d*.09,1.59,-1.37,.07],[d*.5,1.66,-1.2,.3],[d*1.09,1.39,-.84,.32],[d*1.65,.94,-.58,.04]],grain,14);
+   tube([[d*.12,1.77,-1.53,.015],[d*.69,1.86,-1.26,.155],[d*1.38,1.46,-.9,.2],[d*1.82,.91,-.44,.008]],dark,12);
+   tube([[d*.24,1.94,-2.79,.16],[d*.63,1.97,-2.77,.25],[d*1.14,1.63,-3,.18],[d*1.48,1.12,-2.75,.008]],nose);
+   tube([[d*.88,1.77,-3.97,.2],[d*1.05,2,-3.72,.15],[d*1.17,2.05,-3.39,.002]],bone);
+   lump([d*.39,1.96,-2.49],.38,.38,.28,fur);
+   slit(.39,2.27,-2.55,.18,.091,.11,black);
+  }
+  // Long hooked nose and two creases following the grain of the forehead.
+  tube([[0,1.22,-.88,.18],[0,1.68,-1.58,.32],[0,2.16,-2.23,.44],[0,2.37,-2.6,.33],[0,2.42,-2.83,.08]],grain,22,6);
+  for(const z of [-.49,-.71])tube([[-.85,1.16,z+.19,.01],[-.46,1.44,z,.055],[0,1.51,z-.16,.085],[.46,1.44,z,.055],[.85,1.16,z+.19,.01]],nose);
+  return finish();
+ }
+ if(kind==='narwhal'){
+  // Longitudinal stations: forward position, half-width, height, half-depth.
+  const body=[[2.59,0,.24,0],[2.46,.57,.29,.45],[2.18,.89,.34,.81],
+   [1.73,1.14,.33,1.12],[1.02,1.32,.19,1.36],[.14,1.49,-.06,1.54],
+   [-1,1.55,-.49,1.61],[-2.2,1.45,-1,1.49],[-3.4,1.22,-1.47,1.26],
+   [-4.56,.87,-1.79,.98],[-5.66,.56,-1.88,.75],[-6.65,.34,-1.72,.52],
+   [-7.47,.22,-1.46,.31],[-7.87,0,-1.38,0]];
+  function station(t){
+   const q=t*(body.length-1),k=min(body.length-2,floor(q)),v=q-k;
+   return body[k].map((b,i)=>{
+    const c=body[k+1][i],d=body[min(k+2,body.length-1)][i],a=body[max(0,k-1)][i];
+    return b+(c-b)*ease(v)+.5*v*(1-v)*((1-v)*(c-a)-v*(d-b));
+   });
+  }
+  function skin(p,f){
+   const [x,y,z]=p,u=x*8+y*6+z*4,v=y*9-z*7-x*3;
+   const flecks=sin(u+1.6*cos(v*.72))*sin(v+.6*sin(14*x))+.31*cos(1.7*u+v)+.22*sin(v*2.7-u);
+   const base=mix(pale,fur,band(f+.2,1.2));
+   return mix(base,dark,clamp(.24+.27*f+.18*cos(.8*y)+.35*band(flecks-.4,.22),0,.9)*band(f+.55,.52));
+  }
+  surface(104,143,(a,t)=>{
+   const [y,r,z,h]=station(t),f=cos(a),u=sin(a);
+   const ridge=.12*exp(-((u/.1)**2)-(((y+3.4)/1.5)**2))*max(0,f);
+   const p=[u*r,y,z+h*f+ridge];
+   return [p,skin(p,f),.22];
+  },true);
+  for(const d of [-1,1]){
+   eye(d,1.20,1.33,.16,.196,[91,131,150],.33);
+   const lip=[];
+   for(let i=0;i<=14;i++){
+    const [y,r,z,h]=station((.86+2.74*i/14)/13),f=(-.013+.18*(i/14)**3-z)/h;
+    lip.push([d*r*sqrt(1-f*f),y,z+h*f,.032*(1-.83*(i/14)**5)]);
+   }
+   tube(lip,shade(dark,.6),8,2);
+   // Short flippers sweep out and back from the shoulders.
+   surface(32,24,(a,t)=>{
+    const r=sin(PI*t)**.54,u=sin(a)*r,f=cos(a)*r;
+    const p=[d*(1.15+1.64*t+.48*u),-.13-1.42*t+.5*u,-.67-1.80*t+.23*f+.20*t*t];
+    return [p,mix(dark,fur,.41+.19*f+.18*t),.22];
+   },d<0);
+   // Two broad horizontal flukes with a central notch.
+   surface(36,24,(a,t)=>{
+    const span=sin(PI*t)**.72,u=sin(a)*span,f=cos(a)*span;
+    const p=[d*2.37*t,-7.42-1.39*t**2+1.02*u,-1.45+.56*t+.21*f-.29*u];
+    return [p,mix(dark,fur,.57+.32*u+.15*f),.22];
+   },d<0);
+  }
+  oval([0,.66,1.55],[.17,0,0],[0,.079,.014],[0,0,.037],dark);
+  return finish();
+ }
+ if(kind==='hose'){
+  // Schematic winding. Keep just the current length in the portrait cache.
+  if(hose>0){
+   const loop=[[0,0,-.8,.36],[0,0,-2.05,.36],[-.82,0,-3.18,.36]];
+   const turns=hose/52;
+   for(let i=0;i<=ceil(20*turns);i++){
+    const turn=min(i/20,turns),a=T*turn;
+    loop.push([-1.22-2.04*sin(a),-.98*turn,-5.22+2.04*cos(a),.36]);
+   }
+   const [x,y,z]=loop.at(-1),a=T*turns;
+   for(const v of [.6,1.3,1.8])loop.push([x-v*cos(a),y-v*v*.58,z-v*sin(a),.36]);
+   tube(loop,(a,t)=>mix(shade(fur,.94+.06*cos(24*a+56*t)),pale,band(cos(2*a)-.966,.02)),24,3);
+   const [u,v,w]=loop.at(-1);
+   tube([[u+.12*cos(a),v+.46,w+.12*sin(a),.39],[u,v,w,.40],
+    [u-.05*cos(a),v-.2,w-.05*sin(a),.42]],pale,22);
+   lump([u-.05*cos(a),v-.16,w-.05*sin(a)],.32,.1,.32,dark);
+  }
+  loft([[0,.01,0,.01],[.01,.70,0,.7],[.22,.7,0,.7],[.24,.56,0,.56],[.8,.56,0,.56],[.86,.68,0,.68],[1.04,.68,0,.68],[1.18,.38,0,.38]],
+   60,6,(u,f,h,a)=>h>.25&&h<.81?shade(dark,1+.31*cos(20*a)):mix(nose,pale,.61+.3*cos(h*42)),1);
+  return finish();
+ }
+ if(kind==='elephant'){
+  const skin=(u,f,h,a)=>shade(fur,.92+.022*cos(20*h+2*cos(5*a))+.027*sin(29*a+5*h)+.07*f);
+  loft([[-.62,.01,-.31,.01],[-.35,1.38,-.27,1.42],[.55,2.15,-.21,2.05],
+   [1.73,2.32,-.13,2.17],[2.7,2.04,-.05,2],[3.62,1.44,.15,1.71],[4.3,.81,.24,1.05],[4.58,0,.24,0]],68,9,skin);
+  for(const d of [-1,1]){
+   // Broad pinna, rolled upper edge and a folded lower lobe.
+   surface(54,34,(a,t)=>{
+    const v=sin(a),f=cos(a),width=sin(PI*t)**.53,h=-2.34+1.52*t+width*(3.75-1.36*t)*v;
+    const fold=.18*sin(9*t+1.9*v)+.05*cos(14*v+3*t)+.023*sin(29*t-7*v);
+    const pos=[d*(1.17+4.18*t+.42*v*width),-.35-1.34*t+width*(.72*v*v+fold+.22*f),h];
+    const pink=band(f-.38,.35)*band(t-.18,.23)*(.28+.27*sin(PI*t)+.16*v);
+    return [pos,shade(mix(fur,[194,124,111],pink),.82+.14*v+.28*t+.06*cos(22*v+6*t))];
+   },d<0);
+   oval([d*1.13,1.67,-3],[.66,0,0],[0,.58,.46],[d*.13,.67,-.94],shade(fur,.92),0,26,18);
+   eye(d,1.67,1.34,-1.84,.32,[141,78,40],.79);
+   tube([[d*1.28,1.66,-1.56,.04],[d*1.71,1.51,-1.52,.17],[d*2.08,.94,-1.69,.06]],fur);
+  }
+  tube([[0,.79,-.56,.16],[0,1.58,-1.45,1.03],[0,2.16,-2.62,.88],[.03,2.43,-3.9,.68],
+   [.12,2.65,-5.43,.54],[.23,3.2,-6.69,.42],[.31,4.14,-7.12,.36],[.37,5.02,-6.68,.31],
+   [.33,5.19,-5.94,.27],[.26,5.02,-5.62,.29]],(a,t)=>shade(fur,.94+.09*cos(282*t+1.1*cos(a*3))+.03*cos(131*t)),32,23);
+  for(const d of [-1,1])lump([.26+.115*d,5.01,-5.60],.076,.125,.043,dark);
+  return finish();
+ }
+ if(kind==='rhino'){
+  const hide=(u,f,h,a)=>shade(fur,.96+.03*cos(21*a+6*h)+.014*cos(38*h+21*a)-.036*cos(h*8+.4*f));
+  loft([[-.28,.02,-1.22,.02],[-.06,1.24,-1.18,1.44],[.64,1.85,-.65,2.17],
+   [1.24,2,-.12,2.48],[1.67,1.94,.24,3.21],[2.1,1.83,.48,3.76],[2.81,1.73,.65,3.88],
+   [3.63,1.53,.97,3.78],[4.08,1.39,1.55,3.25],[4.35,1.33,2.44,2.23],[4.51,0,2.44,0]],76,6,hide,.73);
+  for(const d of [-1,1]){
+   surface(32,22,(a,t)=>{
+    const u=sin(a),f=cos(a),p=sin(PI*t)**.66;
+    return [[d*(1.17+.98*t+p*(.5*u+.26*f)),-.85+.22*t+p*(.31*f-.36*f**3-.46*u+.32*u*u),-.85+2.35*t-.28*u*p],
+     mix(fur,dark,band(f-.5,.32)*.86+.44*t**6)];
+   },d<0);
+   eye(d,1.85,1.15,-1.83,.28,[137,79,43]);
+   tube([[d*1.34,1.75,-1.56,.03],[d*1.81,1.28,-1.43,.19],[d*2.02,.52,-1.75,.015]],fur);
+   oval([d*1.13,3.84,-3.03],[d*.47,-.37,-.26],[0,-.22,.63],[d*.24,.43,.14],shade(fur,.87));
+   oval([d*1.31,4.19,-2.97],[d*.21,-.14,-.15],[0,-.09,.31],[d*.13,.14,.07],shade(dark,.38));
+  }
+  loft([[3.37,.78,3.71,.59],[3.79,1.52,3.97,1.08],[4.09,1.47,4,1.12],[4.16,1.34,4,1.01],
+   [4.25,1.31,4,.97],[4.49,1.21,3.83,.99],[4.61,.12,3.75,.15]],48,4,
+   (u,f,h)=>shade(nose,1.48-.83*exp(-(((h-4.17)/.047)**2))),.55);
+  return finish();
+ }
+ if(kind==='nautilus'){
+  lump([0,.31,-.02],1.13,1.04,1.08,(p,a,t)=>mix(fur,dark,.24+.19*cos(18*a+2*t)),.1,34);
+  // Mantle hood with a mottled rust edge.
+  oval([0,.86,.54],[.99,0,0],[0,1.2,-.35],[0,.15,.41],(p,a,t)=>{
+   const spots=sin(16*p[0]+3*cos(6*p[1]))*sin(14*p[1]+sin(8*p[0]));
+   return mix(pale,dark,.12+.73*band(spots-.24,.34)+.5*band(.56-t,.18));
+  },.16,64,32);
+  for(const d of [-1,1])eye(d,1,.65,.02,.29,[219,140,64]);
+  for(let i=0;i<32;i++){
+   const a=T*i/32,u=sin(a),v=cos(a),c=.33*sin(i*7.7),l=2.84+.56*cos(i*4.32)+.28*v;
+   tube([[u*.56,.88,v*.48-.19,.18],[u*.79,1.5,v*.54-.3,.115],
+    [u*.95+c*.35,2.06,v*.77-.39,.079],[u*1.13+c,l,v*.94-.46+c,.042],
+    [u*1.30+c*1.53,l+.38,v*1.14-.35+c*1.66,.004]],
+    (a,t)=>mix(dark,pale,.28+.56*t+.17*sin(a)+.11*cos(26*t)),8,4);
+  }
+  return finish();
+ }
+ if(kind==='snail'){
+  const flecks=(p,a,t)=>mix(fur,pale,band(cos(16*p[0]+6*p[1])*cos(9*p[1]-8*p[2])-.58,.19));
+  // A rippled foot, mantle, short snout and feelers with basal eyes.
+  surface(64,39,(a,t)=>{
+   const f=cos(a),v=sin(a),r=sin(PI*t)**.64*(.54+.77*t),edge=.047*cos(58*t+2*v);
+   const p=[v*r*(1+edge),-4.3+6.6*t,-1.03+.45*f*r+edge*v*v];
+   return [p,mix(flecks(p),dark,band(-f-.28,.12)*.72),.16];
+  });
+  lump([0,-.64,-.56],.86,1.81,.85,flecks,.19,40);
+  lump([0,1.33,-.46],.81,1.14,.53,flecks,.25,40);
+  for(const d of [-1,1]){
+   tube([[d*.39,1.57,-.39,.24],[d*.72,2,-.14,.152],[d*1.11,2.4,.33,.083],[d*1.39,3.12,.64,.024]],
+    (a,t)=>mix(fur,pale,t**2),12,6);
+   eye(d,.81,2.09,-.18,.15,[239,174,66],1.08);
+  }
+  return finish();
+ }
+ const unicorn=kind==='unicorn',giraffe=kind==='giraffe',horse=kind==='horse'||unicorn,dog=kind==='dog';
+ // Distance to the two closest jittered patch centers gives a continuous
+ // pale network around the neck. Use a periodic grid at the back seam.
+ function patches(a,h){
+  const x=7*a/T+.14*sin(4*h+a*2),y=h*.73+.08*sin(4*a+h);
+  let first=10,second=10,tone=0;
+  for(let i=floor(x)-1;i<=floor(x)+1;i++)for(let j=floor(y)-1;j<=floor(y)+1;j++){
+   const seed=((i+7)%7)*19+j*37;
+   const d=hypot(x-i-.5-.27*cos(seed*5),y-j-.5-.32*sin(seed*4));
+   if(d<first){second=first;first=d;tone=cos(seed*12)}else second=min(second,d);
+  }
+  return mix(pale,shade(dark,1.18+.15*tone),band(second-first-.105,.066));
+ }
+ if(horse){
+  loft([[.1,.42,-.45,.52],[1.3,1.27,-1.05,1.66],[3.3,1.43,-1.6,2.1],
+   [5.4,1.57,-1.92,2.6],[6.68,1.87,-2.16,2.97],[6.78,0,-2.16,.01]],56,6,
+   (u,f,h)=>shade(fur,.82+.12*f+.09*cos(5*u+h)));
+  if(unicorn){
+   const silk=[[105,129,212],[117,205,216],[167,137,231],[234,147,197],[255,194,163]];
+   for(let i=0;i<16;i++){
+    const y=-1.24-.19*i,z=-.35*i;
+    for(const d of [-1,1]){
+     const hair=silk[(i+(d<0?1:0))%silk.length],wave=.37*sin(i*1.23),fall=1-i/19;
+     tube([[0,y+.34,z,.26],[d*.63,y,z+.13,.53],[d*1.17,y-.45,z-.14,.51],
+      [d*(1.56+wave*.44),y-.33+wave,z-.9,.43],[d*1.65,y-.74+wave,z-1.19-fall,.30],
+      [d*1.76,y-1.6+wave,z-1.22-1.35*fall,.13],[d*1.69,y-1.93+wave,z-1.02-1.5*fall,.004]],
+      (a,t)=>shade(hair,1+.11*cos(6*a+t*7)),14,4);
+    }
+   }
+   for(let i=-4;i<=4;i++){
+    const d=i<0?-1:1;
+    tube([[i*.16,-.6,.01,.18],[i*.2,.36,.25,.29],[i*.18+d*.35,1.12,-.14,.20],
+     [i*.18+d*.58,1.39,-1.08+.12*abs(i),.01]],silk[(i+4)%5]);
+   }
+   lump([0,1.35,-.65],.70,.47,.54,pale,.28,32);
+  }else{
+  for(let i=0;i<15;i++){
+   const y=-1.38-.2*i,z=-.38*i;
+   tube([[0,y+.61,z,.12],[-.13,y,z,.42],[-.36,y-.58,z-.42,.31],[-.51,y-.82,z-1.42,.01]],shade(dark,1+.12*sin(2*i)));
+  }
+  for(let i=-3;i<=3;i++)tube([[i*.16,-.32,-.02,.16],[i*.16,.6,.11,.265],[i*.17,1.2,-.12,.18],[i*.15+.31,1.6,-1.09+.23*abs(i),.01]],shade(dark,.96+.11*cos(i*2)));
+  }
+ }else if(giraffe){
+  loft([[.8,.4,-.54,.44],[2.3,1.23,-.88,1.48],[4,1.16,-1.37,1.61],[7,1.26,-1.99,1.75],
+   [9.5,1.49,-2.54,1.95],[9.65,1.46,-2.54,1.93],[9.7,.01,-2.54,.01]],152,24,(u,f,h,a)=>patches(a,h));
+  for(let i=0;i<21;i++)oval([0,-2.24-.13*i,-1.65-i*.375],[.17,0,0],[0,.63,.24],[0,0,.32],shade(dark,.82+.12*sin(2*i)));
+ }else loft([[.64,.58,-.35,.48],[1.68,1.16*w,-.43,1.34],[2.94,1.22*w,-.51,1.79],[4.12,1.32*w,-.99,1.94],[4.85,1.55*w,-1.24,2.1],[5,1.51*w,-1.24,2.11],[5.04,.02,-1.24,.02]],48,4,
+  (u,f,h)=>shade(mix(fur,ram?pale:cow?pale:dark,ram?.86:cow?band(.46-abs(u)+.14*sin(2*h)): .34+.25*f),.82-.21*f-.12*cos(2*h)));
+ const bridge=horse?2.54:dog?2.41:ox?1.83:2.08,H=4.34*L;
+ loft([[-.31,.025,0,.03],[-.18,.85*w,0,.88],[.12,1.27*w,0,1.29],
+  [.71,1.47*w,.10,1.48],[1.54,1.54*w,.28,1.49],[2.13,1.45*w,.37,1.53],
+  [2.67,1.22*w,.68,1.47],[3.32*L,m*1.12,1.33,1.22],[H-.51,m*1.05,bridge-.22,1.03],
+  [H,m,bridge,.87],[H+.42,m*.71,bridge-.09,.64],[H+.52,.02,bridge-.14,.03]],88,6,(u,f,h,a)=>{
+   const v=abs(u),side=band(f,.18),cheek=exp(-(((h-2.42)/.92)**2)),fore=exp(-(((h-.68)/.96)**2));
+   const eye=exp(-(((v-.81)/.26)**2)-(((h-1.6)/.33)**2))*side;
+   const fleck=.026*sin(23*a+3*h)*cos(8*h)+.012*sin(47*a-7*h);
+   let c=mix(fur,dark,.31*fore+.26*(1-f)+eye*.9);
+   if(horse){
+    c=mix(c,pale,side*band(.13+.13*fore+.045*sin(h*3)+fleck-v));
+    c=mix(c,nose,band(h-H+1.24,.92));
+   }else if(dog){
+    c=mix(c,dark,.84*band(v-.36)*band(2.1+.36*u-h,.42));
+    c=mix(c,pale,side*band(.16+.48*cheek-v+fleck));
+    c=mix(c,fur,side*band(.16-abs(h-1.04))*band(v-.57));
+   }else if(giraffe){
+    c=mix(c,patches(a,h),.88*band(v-.69,.18)*band(h-.26,.38));
+    c=mix(c,pale,side*band(.49-abs(h-1.56),.23)*band(v-.52,.4));
+   }else if(cow){
+    const edge=.31+.23*fore+.19*sin(2.31*h+u*1.5)+.13*sin(6*u+3*h)+fleck;
+    c=mix(c,pale,max(side*band(edge-v),band(h-3.38+u*.48),band(-f-.54+.35*sin(5*u+h))));
+   }else if(ant){
+    c=mix(c,dark,side*band(.56-v)*band(h-1.44,.36)*.78);
+    c=mix(c,pale,side*band(.115-abs(h-1.46+v*.78)+fleck));
+    c=mix(c,pale,band(.10-abs(v-.94))*cheek);
+   }else if(goat){
+    c=mix(c,dark,side*band(.18-abs(v-.68+.05*h))*band(h-.66,.5)*.81);
+    c=mix(c,pale,side*band(.21+.10*cheek-v+fleck));
+   }else if(deer){
+    c=mix(c,dark,side*(.4*band(.41-v,.36)*cheek+.55*band(v-.61)*cheek));
+    c=mix(c,pale,side*band(.17-abs(h-1.46+.47*v),.18)*band(v-.21,.22)*.86);
+   }else if(bull)c=mix(c,pale,.28*side*cheek);
+   else c=mix(c,pale,.13*side+.2*cheek);
+   c=mix(c,bull||ram?shade(fur,1.3):pale,band(h-H+.62-.29*f+.13*cos(3*a),.26));
+   return shade(c,(.99+fleck-.26*eye)*(1-.19*fore*v));
+  },ox?.79:.94);
+ // The lower lip, divided upper lip, nose pad and the two nostrils.
+ const muzzle=horse?shade(nose,1.48):bull?shade(fur,1.42):ram?shade(fur,1.45):pale;
+ if(dog){
+  lump([0,bridge+.37,-H-.49],.65,.72,.56,shade(dark,.54));
+  oval([0,bridge+1.02,-H-.89],[.41,0,0],[0,.18,0],[0,.16,-.59],[238,120,127],.24);
+ }
+ lump([0,bridge+.13,-H-.39],.79*m,.79,.34,shade(muzzle,.9),0,26);
+ lump([0,bridge+.33,-H-.26],.92*m,.74,.19,dark,0,24);
+ for(const sign of [-1,1])lump([sign*m*.35,bridge+.38,-H-.09],m*.69,.75,.34,muzzle,0,24);
+ const nr=m*(horse?1.05:dog?.63:ox?.99:.85),nh=horse?.61:ox?.48:.36;
+ lump([0,bridge+.85,-H+.15],nr,.5,nh,(p,a,t)=>shade(nose,.9+.13*sin(t*PI)+.07*cos(2*a)),.28,32);
+ for(const sign of [-1,1]){
+  oval([sign*nr*.54,bridge+1.254,-H+.18],[sign*nr*.25,-.08,.073],[.03*sign,0,-nh*.34],[sign*.035,.068,0],shade(dark,.35),.08);
+  // Eyes face forward and to the side. The outer fleck sits on the cornea.
+  const eye=[sign*w*(dog?.9:1.16),dog?1.54:ox?1.33:1.135,-1.56];
+  const across=[sign*.66,-.75,.19],out=[sign*.75,.66,0],up=[0,0,1];
+  function eyePart(d,u,v,a,b,c,color,glint=0){
+   oval(plus(plus(plus(eye,out,d),across,u),up,v),shade(across,a),shade(up,b),shade(out,c),color,glint,22,12);
+  }
+  eyePart(-.095,0,.09,.73,.444,.31,shade(fur,.88));
+  eyePart(.065,0,0,.51,.31,.26,ant||goat||deer?shade(pale,.78):shade(fur,.63));
+  eyePart(.135,0,0,.455,.261,.238,[44,26,22]);
+  eyePart(.229,0,.005,.35,.204,.188,[21,16,15],.32);
+  eyePart(.343,-.05,-.005,.217,.165,.099,unicorn?[115,208,239]:goat?[211,164,95]:[131,68,29],.4);
+  eyePart(.396,-.058,.01,.191,goat?.049:.107,.067,[20,15,13],.52);
+  eyePart(.441,-.114,.077,.046,.039,.023,[255,249,217],.7);
+  eyePart(-.102,-.026,.28,.67,.20,.25,shade(fur,.97));
+  if(giraffe||unicorn)for(let k=0;k<6;k++){
+   const q=k/6,p=plus(plus(eye,out,.31),across,.04+.34*q);
+   tube([plus(p,up,.18-.1*q),plus(p,[.11*sign,.14,.29-.16*q]),plus(p,[.19*sign,.17,.42-.17*q])]
+    .map((point,i)=>[...point,[.041,.03,0][i]]),shade(dark,.42),6,2);
+  }
+  // Leaf-shaped ear with a recessed inner bowl.
+  const length=giraffe?2.28:ant?2.45:deer?2.22:goat?1.99:ram?1.68:2.02;
+  const lift=giraffe?.81:ant?1.05:deer?1.23:goat?.55:ram?-.45:bull?-.66:-.44;
+  if(horse||dog){
+   surface(32,26,(a,t)=>{
+    const u=sin(a),f=cos(a),r=sin(PI*t)**(dog?.52:.81),outer=dog?dark:fur;
+    const p=horse?[sign*(1.18+1.05*t+.47*r*u),-.49+.4*t+r*(.27*f-.30*f**3+.24*u*u),-.85+2.35*t]:
+      [sign*(1.22+.94*sin(t*2.18)+.29*r*f),.62+.77*r*u+.21*t,-.58-2.68*t+.43*r];
+    return [p,dog?shade(outer,1.1+.21*u):mix(outer,dark,band(f-.53,.18)*.9+.6*t**4)];
+   },horse?sign<0:sign>0);
+  }else surface(36,23,(a,t)=>{
+   const u=sin(a),f=cos(a),lobe=sin(PI*t)**(ox?.56:.78);
+   const width=(ox?.59:ram?.46:.62)*lobe*(.84+.4*t);
+   const h=-1.05+lift*t+width*u+.22*sin(t*PI);
+   const front=f>0?.34*f-.43*f**3:-.39*abs(f);
+   const pos=[sign*(w*1.1+length*t-width*u*lift/length),-.36+t*.47+front*lobe,h];
+   const inner=mix(shade(dark,.6),cow?[239,154,124]:[223,149,109],.19+.65*t+.13*u);
+   const rim=mix(fur,pale,.27+.4*max(0,f));
+   return [pos,mix(mix(rim,inner,band(f-.53,.19)*band(t-.12,.15)),dark,band(t-.85,.13)*.75)];
+  },sign<0);
+  // Rounded pedicles blend the growth plane into the brow.
+  if(!unicorn&&!shadhavar)lump([sign*1.03,0,-.17],ox?.71:.55,.61,.43,shade(fur,.84),0,20);
+  if(shadhavar)for(let j=0;j<5;j++){
+   const r=.115-j*.014;
+   lump([sign*(.24+j*.15),1.48-.038*j*j,-.74+.11*j],r,r,r,pale,.42,12);
+  }
+ }
+ if(shadhavar){
+  lump([0,.71,-.14],.65,.62,.48,shade(fur,.91));
+  oval([0,1.58,-.52],[.15,0,0],[0,.12,0],[0,-.11,.38],pale,.7);
+ }
+ if(goat){
+  for(let i=-3;i<=3;i++){
+   const q=i/3;
+   oval([q*.38,1.53,-H-.92],[.24,0,0],[0,.32,0],[-q*.16,-.27,-1.09+.52*abs(q)],shade(dark,1.15+.12*cos(3*i)));
+  }
+ }
+ if(ram||bull||goat){
+  const wool=ram?pale:bull?shade(fur,1.13):muzzle;
+  for(let j=0;j<3;j++)for(let i=-4;i<=4;i++){
+   const a=i*.34,rr=(ram?.42:bull?.36:.28)+.046*sin(i*7+j*23);
+   lump([sin(a)*w*(1.12+j*.14),cos(a)*(1+j*.29),.01-.29*j+.15*cos(i*4+j*7)],rr*w,.43,rr*1.08,shade(wool,.93+.075*cos(9*i+2*j)),0,12);
+  }
+ }
+ return finish();
+}
+function canvasSize(node,limit=460000){
+ const w=node.clientWidth,h=node.clientHeight,r=min(max(node===view?1.55:1,window.devicePixelRatio||1),2.4,sqrt(limit/(w*h)));
+ const W=Math.round(w*r),H=Math.round(h*r);
+ if(node.width!==W||node.height!==H){node.width=W;node.height=H}
+ const g=node.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+ return {w,h,W,H,g,r};
+}
+// Align a grown mesh to its actual feeding plane. The mount only transforms
+// the display copy. Editing or measuring the original recipe stays independent.
+function attachment(m){
+ const spec=mounts[s.key],scale=(spec?.[1]??.69)*proportion;
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const unit=a=>a.map(v=>v/hypot(...a));
+ const direction=head==='narwhal'?mounts.narwhal:head==='unicorn'&&s.key==='narwhal'?mounts.unicorn:spec;
+ const axis=head==='hose'?[0,0,1]:unit(direction?.[2]||[.45,-.08,1]),bend=head==='hose'?[1,0,0]:direction?.[3]||[.2,-1,0];
+ const right=unit(bend.map((v,i)=>dot(bend,axis)*axis[i]-v));
+ const forward=axis.map((_,i)=>axis[(i+1)%3]*right[(i+2)%3]-axis[(i+2)%3]*right[(i+1)%3]);
+ const layer=m.layers[s.base?m.layers.length-1:0];
+ const dir=!!s.refKey===s.base?1:-1;
+ // Removing the final turn while retaining the paint's spin keeps the
+ // center of the feeding plane fixed through the entire replay.
+ const spin=T*layer.t*s.spin,c=cos(spin),d=sin(spin);
+ const X=layer.U.map((v,i)=>c*v-d*layer.V[i]),Y=layer.V.map((v,i)=>c*v+d*layer.U[i]);
+ return (x,y,z)=>{
+  const u=[x,y,z].map((v,i)=>v-layer.origin[i]);
+  const a=dot(u,X)*dir,b=dot(u,Y),h=dot(u,layer.axis)*dir;
+  return axis.map((v,i)=>scale*(v*h+right[i]*a+forward[i]*b));
+ };
+}
+function singleMount(kind){return kind==='shadhavar'||kind==='nautilus'||kind==='snail'||kind==='hose'||kind==='unicorn'||kind==='narwhal'}
+function socket(kind,u,v,w,sign){
+ if(kind==='shadhavar')return [u,.71+v,w-.06];
+ if(kind==='narwhal')return [u-.21,v+2.41,w+.26];
+ if(kind==='unicorn')return [u,1.35+v,w-.65];
+ if(kind==='elephant')return [sign*(1.17+u),2+v,w-3.31];
+ if(kind==='rhino')return sign>0?[u,v+3.46,w-2.21]:[u*.46,v*.46+1.79,w*.46-1.19];
+ if(singleMount(kind))return [u,v,w];
+ return [sign*(u+1.03),v,w-(kind==='cow'||kind==='bull'?.29:.11)];
+}
+// Frame the mature silhouette during playback, even when only a bud is visible.
+// The samples are for framing only, outside the mesh and collision checks.
+let framingKey='',mature=[];
+function frameSamples(){
+ const key=JSON.stringify({...s,age:1,guard:false,proportion,head});
+ if(key===framingKey)return mature;
+ const ctx=prepare(),layers=[];
+ ctx.now=1;
+ for(let i=0;i<=52;i++)layers.push(makeLayer(ctx,i/52,layers.at(-1)));
+ const place=attachment({layers});
+ mature=[];
+ for(const l of layers){
+  const b=l.spots[0],r=sqrt(-2*log(s.cutoff));
+  for(let i=0;i<N;i+=4){
+   const u=b.u+r*b.rad[i]*X[i],v=b.v+r*b.rad[i]*Y[i];
+   mature.push(place(...l.origin.map((p,j)=>p+l.U[j]*u+l.V[j]*v)));
+  }
+ }
+ framingKey=key;return mature;
+}
+let picking=null;
+function drawModel(m){
+ const {g,W,H,r}=canvasSize(view);if(!W||!H)return;
+ const {x,y,z,nx,ny,nz,tri,birth,age}=m;
+ const image=g.createImageData(W,H),pix=image.data,depth=new Float32Array(W*H).fill(-Infinity);
+ const face=head?portrait(head,s.audio.hose):null,placed=!!face&&!s.style,paired=placed&&!singleMount(head);
+ const count=x.length*(paired?2:1);
+ const collar=paired&&head!=='rhino'&&head!=='elephant'&&s.base&&s.law==='horn'&&s.blobs.length===1;
+ const size=count+(face?.x.length||0)+(collar?N*4:0);
+ const arr=()=>new Float32Array(size),px=arr(),py=arr(),pz=arr(),red=arr(),green=arr(),blue=arr();
+ const ca=cos(yaw),sa=sin(yaw),cp=cos(pitch),sp=sin(pitch);
+ const a=s.base?-topLayer.angle:0,C=cos(a),S=sin(a),f=s.style?0:topLayer.phi,U=cos(f),V=sin(f);
+ const angle=s.tilt*PI/180,A=sin(angle),B=cos(angle),rc=cos(s.roll),rs=sin(s.roll);
+ const ids=s.style?new Uint16Array(W*H):null;
+ picking=ids?{ids,W,H,r,paths:[]}:null;
+ // Give the full-length swimmer a diagonal pose in the portrait viewport.
+ const dive=head==='narwhal'?-.43:0,dx=cos(dive),dy=sin(dive);
+ const camera=(x,y,z)=>{
+  const u=x*ca-y*sa,v=(y*ca+x*sa)*sp-z*cp;
+  return [dx*u-dy*v,dy*u+dx*v,(y*ca+x*sa)*cp+z*sp];
+ };
+ const mounted=placed?attachment(m):null;
+ const factor=(mounts[s.key]?.[1]||1)*proportion;
+ function orient(x,y,z,sign=1){
+  if(placed)return camera(...socket(head,...mounted(x,y,z),sign));
+  if(face){
+   if(s.style==='shadhavar')return camera((x-1.03)*factor,.71+y*factor,z*factor-.06);
+   const spacing=head==='hose'?(s.pair?.28:0):1.03;
+   return camera(sign*spacing+(x-sign*1.03)*factor,y*factor,z*factor-.075);
+  }
+  const u=x*U+y*V,v=y*U-x*V;
+  const w=C*u-A*S*v+B*S*z,q=A*S*u+(B*B+A*A*C)*v+A*B*(1-C)*z;
+  const t=-B*S*u+A*B*(1-C)*v+(A*A+B*B*C)*z;
+  const flip=s.refKey?!s.base:s.base;
+  const h=(flip?-w:w)*U-q*V,k=q*U+(flip?-w:w)*V,j=k*ca+h*sa;
+  const xx=h*ca-k*sa,yy=j*sp-(flip?-t:t)*cp;
+  return [xx*rc-yy*rs,yy*rc+xx*rs,j*cp+(flip?-t:t)*sp];
+ }
+ let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
+ const shell=s.law==='scale'||s.law==='neck',coral=s.expose>0;
+ function project(obj,start,end,offset,sign,isHead){
+ const {x,y,z,nx,ny,nz}=obj;
+ const point=isHead?camera:orient,origin=point(0,0,0,sign);
+ const basis=(x,y,z)=>point(x,y,z,sign).map((v,i)=>v-origin[i]);
+ const AX=basis(1,0,0),AY=basis(0,1,0),AZ=basis(0,0,1);
+ for(let i=start;i<end;i++){
+  const index=i+offset;
+  const u=px[index]=origin[0]+x[i]*AX[0]+y[i]*AY[0]+z[i]*AZ[0],v=py[index]=origin[1]+x[i]*AX[1]+y[i]*AY[1]+z[i]*AZ[1];
+  pz[index]=origin[2]+x[i]*AX[2]+y[i]*AY[2]+z[i]*AZ[2];
+  left=min(left,u);right=max(right,u);top=min(top,v);bottom=max(bottom,v);
+  const a=nx[i]*AX[0]+ny[i]*AY[0]+nz[i]*AZ[0],b=nx[i]*AX[1]+ny[i]*AY[1]+nz[i]*AZ[1],c=nx[i]*AX[2]+ny[i]*AY[2]+nz[i]*AZ[2];
+  const inv=(c<0&&!isHead?-1:1)/(sqrt(a*a+b*b+c*c)||1),edge=(1-max(0,c*inv))**3;
+  const diffuse=max(0,(-.58*a-.66*b+.47*c)*inv);
+  if(isHead){
+   const light=.42+.65*diffuse+.15*edge+.08*max(0,(a-b)*inv);
+   const glint=obj.shine[i]*105*max(0,(-.34*a-.4*b+.85*c)*inv)**28;
+   const rgb=obj.rgb[i];
+   red[index]=rgb[0]*light+glint+edge*8;
+   green[index]=rgb[1]*light+glint+edge*12;
+   blue[index]=rgb[2]*light+glint+edge*14;
+   continue;
+  }
+  const gloss=42*max(0,(-.34*a-.4*b+.85*c)*inv)**19+14*edge;
+  const t=birth[i],band=shell?.82+.21*cos(106*t+1.4*sin(29*t)):s.law==='power'?1:.97+.047*sin(116*t);
+  if(s.style){
+   const node=m.nodes[m.owner[i]],p=clamp((t-node.start)/(node.stop-node.start),0,1);
+   const fade=node.main?0:clamp((p-.26)*1.44,0,1);
+   const light=(.39+.68*diffuse+.14*edge+.08*m.groove[i]+.024*sin(42*t+.43*m.groove[i]))*(1-.22*exp(-.65*t));
+   const sel=tab==='tree'&&s.highlight&&node.id===s.chosen;
+   if(s.style==='shadhavar'&&!sel){
+    const brass=node.main?(.74+.22*cos(t*5)):(p>.75||p<.17?1:.13);
+    red[i]=(69+183*brass)*light+gloss;
+    green[i]=(189+18*brass)*light+gloss;
+    blue[i]=(180-66*brass)*light+gloss;continue;
+   }
+   red[i]=(sel?255:207+48*fade)*light+gloss;
+   green[i]=(sel?159:167+71*fade)*light+gloss;
+   blue[i]=(sel?70:123+79*fade)*light+gloss;continue;
+  }
+  if(s.refKey){
+   const p=archive[s.key],u=t*s.span,theta=m.theta?.[i]??0;
+   const ring=T*(p.rings||22)*u;
+   const finish=p.rings?.93+.12*cos(ring):s.key==='cup'?1+.11*cos(24*theta+.2*sin(5*u))+.04*sin(ring):.96+.025*sin(9*theta+u*4);
+   let ink=0;
+   if(s.key==='krampus'){
+    const tip=exp(-((t/.35)**2)),light=(.46+.65*diffuse+.17*edge)*finish;
+    red[index]=(118+135*tip)*light+gloss;
+    green[index]=(84+137*tip)*light+gloss;
+    blue[index]=(64+99*tip)*light+gloss;
+    continue;
+   }else if(s.key==='narwhal'){
+    const ridge=.5+.5*cos(3*theta),light=(.58+.52*diffuse+.12*edge);
+    red[index]=(188+67*ridge)*light+gloss;
+    green[index]=(139+100*ridge)*light+gloss;
+    blue[index]=(89+113*ridge)*light+gloss;
+    continue;
+   }else if(s.key==='unicorn'){
+    const gold=.5+.5*cos(5*theta),light=(.49+.59*diffuse+.17*edge);
+    red[index]=(212+43*gold)*light+gloss;
+    green[index]=(123+101*gold)*light+gloss;
+    blue[index]=(54+110*gold)*light+gloss;
+    continue;
+   }else if(s.key==='giraffe'){
+    const hair=clamp((.29-u+.021*cos(14*theta))*17,0,1);
+    const light=(.44+.62*diffuse+.09*edge)*finish;
+    red[index]=(233-157*hair)*light;green[index]=(158-118*hair)*light;blue[index]=(73-49*hair)*light;
+    continue;
+   }else if(s.key==='rhino')ink=.45*exp(-((t/.35)**2))+.09*cos(theta*12);
+   else if(s.key==='nautilus'){
+    const stripe=sin(13*T*u+5*(1-cos(theta))+1.2*sin(31*u)+.3*cos(6*theta));
+    ink=clamp((stripe-.15-.55*(1-cos(theta)))*2,0,1);
+   }else if(s.key==='sundial')ink=clamp((cos(theta*9)+.62*cos(20*T*u+theta*3)-.45)*1.5,0,1);
+   else if(s.key==='auger')ink=clamp(.24+.43*cos(theta*6)+.28*sin(9*T*u+3*theta)+.25*sin(2*theta),0,1);
+   else if(s.key==='plecto')ink=.16+.10*cos(19*T*u+sin(theta));
+   const light=(.43+.64*diffuse+.12*edge)*(c<0?.64:1)*finish;
+   if(['longhorn','ox','goat'].includes(s.key))ink=.96*exp(-((t/.28)**2));
+   red[index]=(p.ink[0]-105*ink)*light+gloss;green[index]=(p.ink[1]-153*ink)*light+gloss;blue[index]=(p.ink[2]-138*ink)*light+gloss;
+   continue;
+  }
+  const light=(.39+.65*diffuse+.10*edge)*(c<0?.58:1)*band;
+  const warm=exp(-3*t);
+  red[index]=(251-63*warm)*light+gloss;
+  green[index]=(coral?145:213-79*warm)*light+gloss;
+  blue[index]=(coral?110:167-89*warm)*light+gloss;
+ }
+ }
+ if(s.style&&s.pair&&face){
+  project(m,0,x.length/2,0,1,false);
+  project(m,x.length/2,x.length,0,-1,false);
+ }else project(m,0,x.length,0,1,false);
+ if(paired)project(m,0,x.length,x.length,-1,false);
+ if(face)project(face,0,face.x.length,count,1,true);
+ if(placed&&mounts[s.key]&&s.blobs.length===1&&s.age<1){
+  for(const [x,y,z] of frameSamples())for(const sign of paired?[-1,1]:[1]){
+   const [u,v]=camera(...socket(head,x,y,z,sign));
+   left=min(left,u);right=max(right,u);top=min(top,v);bottom=max(bottom,v);
+  }
+ }
+ // Tuck the open growth edge into the scalp for a mounted horn.
+ const join=[];
+ if(collar)for(const side of [0,1]){
+  const [u,v,d]=camera(side?-.76:.76,0,-.56);
+  const ring=x.length*(side+1)-2*N,start=count+face.x.length+side*2*N;
+  for(let j=0;j<2*N;j++){
+   const i=ring+j,k=start+j,n=(j+1)%(2*N);
+   px[k]=.26*px[i]+.74*u;py[k]=.26*py[i]+.74*v;pz[k]=.26*pz[i]+.74*d;
+   red[k]=.45*red[i];green[k]=.4*green[i];blue[k]=.38*blue[i];
+   join.push(i,k,ring+n,ring+n,k,start+n);
+  }
+ }
+ const scale=zoom*min(.90*W/max(right-left,3.8),.84*H/max(bottom-top,3.8));
+ const ox=W*(.50+panX)-(left+right)*scale/2,oy=H*(.467+panY)-(top+bottom)*scale/2;
+ for(let i=0;i<size;i++){px[i]=px[i]*scale+ox;py[i]=py[i]*scale+oy}
+ function raster(indices,offset){
+ for(let k=0;k<indices.length;k+=3){
+  const i=indices[k]+offset,j=indices[k+1]+offset,l=indices[k+2]+offset,ax=px[i],ay=py[i];
+  const u=px[j]-ax,v=py[j]-ay,e=px[l]-ax,h=py[l]-ay,det=u*h-v*e;
+  if(abs(det)<1e-8)continue;
+  const x0=max(0,ceil(min(ax,px[j],px[l]))),x1=min(W-1,floor(max(ax,px[j],px[l])));
+  if(x0>x1)continue;
+  const y0=max(0,ceil(min(ay,py[j],py[l]))),y1=min(H-1,floor(max(ay,py[j],py[l])));
+  for(let row=y0;row<=y1;row++){
+   let f=((x0-ax)*h-(row-ay)*e)/det,b=((row-ay)*u-(x0-ax)*v)/det;
+   for(let col=x0;col<=x1;col++,f+=h/det,b-=v/det){
+    const a=1-f-b;if(min(a,f,b)<-1e-6)continue;
+    const d=pz[i]*a+pz[j]*f+pz[l]*b,q=row*W+col;
+    if(d<depth[q])continue;
+    depth[q]=d;if(ids)ids[q]=l>=count?0:m.owner[l]+1;const p=q*4;
+    pix[p]=red[i]*a+red[j]*f+red[l]*b;pix[p+1]=green[i]*a+green[j]*f+green[l]*b;pix[p+2]=blue[i]*a+blue[j]*f+blue[l]*b;pix[p+3]=255;
+   }
+  }
+ }
+ }
+ if(face)raster(face.tri,count);
+ if(!s.style||!s.skel)raster(tri,0);
+ if(paired)raster(tri,x.length);
+ if(collar)raster(join,0);
+ g.putImageData(image,0,0);
+ g.strokeStyle='#d5f79a';g.lineWidth=1.6;g.lineCap='round';g.beginPath();
+ if(!face||!s.base)for(const off of paired?[0,x.length]:[0])for(let p=0;p<m.rim.length;p+=2){
+  const i=m.rim[p]+off,j=m.rim[p+1]+off,idx=Math.round((py[i]+py[j])/2)*W+Math.round((px[i]+px[j])/2);
+  if((pz[i]+pz[j])/2+.05<depth[idx])continue;
+  g.moveTo(px[i]/r,py[i]/r);g.lineTo(px[j]/r,py[j]/r);
+ }
+ g.stroke();
+ if(s.style){
+  for(const sign of s.pair?[1,-1]:[1]){
+   const project=p=>{const [u,v]=orient(sign*p[0],p[1],p[2],sign);return [(ox+u*scale)/r,(oy+v*scale)/r]};
+   for(const {node,step,active,i} of m.state.list){
+    const sel=tab==='tree'&&s.highlight&&node.id===s.chosen;
+    const path=node.steps.slice(0,i+1).map(stage=>project(stage.p));
+    if(node.id)path.unshift(project(m.nodes.find(n=>n.id===node.id.slice(0,-1)).steps.at(-1).p));
+    picking.paths.push({node,path});
+    if(!node.main&&!active&&!s.skel&&s.audio.inlet!=='longest'){
+     const [a,b]=path.at(-1),shut=s.audio.closed.includes(node.id)&&node.id!==s.audio.inlet;
+     const exposure=windExposure(step.n,s.audio.wind);
+     if(activeWind()&&!shut&&node.id!==s.audio.inlet){
+      g.beginPath();g.arc(a,b,2+6*exposure,0,T);
+      g.fillStyle='rgba(126,255,226,'+(.03+.36*exposure)+')';g.fill();
+     }
+     if(shut||activeWind()){
+      g.beginPath();g.arc(a,b,shut?2.5:1.55,0,T);
+      g.fillStyle=shut?'#ff8b76':exposure>.27?'#dcfff5':'#598580';g.fill();
+     }
+    }
+    if(s.skel){
+     g.beginPath();for(const p of path)g.lineTo(...p);g.strokeStyle=sel?'#ffbf74':active?'#cefb97':'#e4d4b8';g.lineWidth=sel?3:2;g.stroke();
+     if(!active&&node.main){g.beginPath();g.arc(...path.at(-1),3.6,0,T);g.fillStyle='#ffbb80';g.fill()}
+    }
+    if(active&&s.planes){
+     const rr=max(.31,step.r*1.35);
+     g.beginPath();
+     for(let j=0;j<=32;j++)g.lineTo(...project(step.p.map((q,k)=>q+rr*(cos(j*T/32)*step.u[k]+sin(j*T/32)*step.v[k]))));
+     g.fillStyle='#befa9a44';g.fill();g.strokeStyle='#d5f79a';g.lineWidth=1.5;g.stroke();
+     g.beginPath();g.moveTo(...project(step.p));g.lineTo(...project(step.p.map((q,k)=>q+rr*2.35*step.n[k])));g.stroke();
+    }
+    if(sel){g.beginPath();g.arc(...path.at(-1),5,0,T);g.strokeStyle='#ffce96';g.stroke()}
+   }
+   if(m.hit){const [u,v]=project(m.hit.p);g.beginPath();g.arc(u,v,8,0,T);g.fillStyle='#ff765d';g.fill()}
+  }
+ }else if(m.hit){
+  const [a,b,t]=m.hit,u=(px[a]*(1-t)+px[b]*t)/r,v=(py[a]*(1-t)+py[b]*t)/r;
+  g.beginPath();g.arc(u,v,10,0,T);g.fillStyle='#ff765d';g.fill();g.strokeStyle='#321e17';g.lineWidth=2;g.stroke();
+  g.beginPath();g.moveTo(u-3,v-3);g.lineTo(u+3,v+3);g.moveTo(u+3,v-3);g.lineTo(u-3,v+3);g.stroke();
+ }
+}
+function loops(m){
+ const graph=new Map();
+ for(let i=0;i<m.rim.length;i+=2){
+  const u=m.rim[i],v=m.rim[i+1];
+  if(!graph.has(u))graph.set(u,[]);if(!graph.has(v))graph.set(v,[]);
+  graph.get(u).push(v);graph.get(v).push(u);
+ }
+ let n=0;
+ while(graph.size){
+  const todo=[graph.keys().next().value];n++;
+  while(todo.length){const v=todo.pop();if(!graph.has(v))continue;todo.push(...graph.get(v));graph.delete(v)}
+ }
+ return n;
+}
+let transform,dragMap;
+function drawMap(){
+ if(tab!=='blobs')return;
+ const {g,w,h,W,H,r}=canvasSize(map);if(!W||!H)return;
+ const l=topLayer,{left,right,low,high}=l;
+ const scale=min((w-32)/(right-left),(h-25)/(high-low));
+ const ox=w/2-(right+left)*scale/2,oy=h/2-(high+low)*scale/2;
+ transform={scale,ox,oy};
+ const img=g.createImageData(W,H),pix=img.data;
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+  const u=(i/r-ox)/scale,v=(j/r-oy)/scale,val=field(l,u,v);
+  const a=min(1,val),b=val>=s.cutoff?1:0,q=(j*W+i)*4;
+  pix[q]=16+38*a+b*20;pix[q+1]=33+84*a+b*30;pix[q+2]=33+76*a+b*12;pix[q+3]=255;
+ }
+ g.putImageData(img,0,0);
+ const points=new Map(),{rim,x,y,z}=mesh;
+ function pos(i){
+  if(points.has(i))return points.get(i);
+  const a=x[i]-l.origin[0],b=y[i]-l.origin[1],c=z[i]-l.origin[2];
+  const dot=e=>a*e[0]+b*e[1]+c*e[2];
+  const pt=[ox+dot(l.U)*scale,oy+dot(l.V)*scale];points.set(i,pt);return pt;
+ }
+ g.strokeStyle='#d5f79a';g.lineWidth=2;g.lineCap='round';g.beginPath();
+ for(let i=0;i<rim.length;i+=2){g.moveTo(...pos(rim[i]));g.lineTo(...pos(rim[i+1]))}
+ g.stroke();
+ for(const i of [...l.spots.keys()].sort((a,b)=>Number(a===selected)-Number(b===selected))){
+  const b=l.spots[i];
+  const x=ox+b.u*scale,y=oy+b.v*scale;
+  const radius=sqrt(-2*log(s.cutoff));
+  g.beginPath();for(let j=0;j<N;j++)g.lineTo(x+scale*b.rad[j]*radius*X[j],y+scale*b.rad[j]*radius*Y[j]);g.closePath();
+  g.setLineDash([3,5]);g.strokeStyle=dots[i];g.lineWidth=1.2;g.stroke();g.setLineDash([]);
+  if(i===selected){g.beginPath();g.arc(x,y,15,0,T);g.strokeStyle=dots[i];g.lineWidth=1.7;g.stroke()}
+  g.beginPath();g.arc(x,y,10.5,0,T);g.fillStyle=dots[i];g.fill();
+  g.fillStyle='#132827';g.textAlign='center';g.textBaseline='middle';g.font='600 12px system-ui';g.fillText(i+1,x,y);
+ }
+}
+function wheelColor(t){
+ const c=t<0?[255,140,124]:[129,188,255];
+ return 'rgb('+[120,223,174].map((x,i)=>Math.round(x+abs(t)*(c[i]-x))).join(',')+')';
+}
+function drawWheel(){
+ if(tab!=='rim')return;
+ const {g,w,h}=canvasSize(wheel),r=min(w,h)*(arrows?.26:.318);
+ const b=current();g.translate(w/2,h/2);
+ g.strokeStyle='#688987';g.setLineDash([3,5]);g.lineWidth=1;g.beginPath();g.arc(0,0,r,0,T);g.stroke();g.setLineDash([]);
+ g.lineCap='round';
+ for(let i=0;i<N;i++){
+  const k=(i+1)%N;
+  g.beginPath();g.moveTo(r*X[i]*b.outline[i],r*Y[i]*b.outline[i]);g.lineTo(r*X[k]*b.outline[k],r*Y[k]*b.outline[k]);
+  g.lineWidth=sculpt?4:b.forward[i]*r*.23;g.strokeStyle=wheelColor(b.radial[i]);g.stroke();
+  if(sculpt&&i%4===0){g.beginPath();g.arc(r*X[i]*b.outline[i],r*Y[i]*b.outline[i],4,0,T);g.fillStyle='#eeffe3';g.fill()}
+ }
+ if(arrows)for(let i=0;i<N;i+=6){
+  const dx=16*b.radial[i],dy=-15*b.forward[i],theta=atan2(dy,dx);
+  g.save();g.translate(r*X[i]*b.outline[i],r*Y[i]*b.outline[i]);
+  g.beginPath();g.moveTo(0,0);g.lineTo(dx,dy);
+  for(const sign of [-1,1]){g.moveTo(dx,dy);g.lineTo(dx-6*cos(theta+sign*.62),dy-6*sin(theta+sign*.62))}
+  g.lineWidth=4.5;g.strokeStyle='#102121';g.stroke();g.lineWidth=2;g.strokeStyle=cursor===i?'#d5f79a':'#fff9e6';g.stroke();
+  g.beginPath();g.arc(0,0,3.8,0,T);g.fillStyle='#132827';g.fill();g.stroke();g.restore();
+ }
+ if(cursor!==null){
+  const i=cursor;g.beginPath();g.arc(r*X[i]*b.outline[i],r*Y[i]*b.outline[i],9,0,T);g.strokeStyle='#fff9dc';g.lineWidth=2;g.stroke();
+ }
+ g.fillStyle=dots[selected];g.font='600 17px system-ui';g.textAlign='center';g.fillText(selected+1,0,6);
+}
+function gesture(el,down,move,up){
+ let id=null;
+ const pt=e=>{const b=el.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+ el.onpointerdown=e=>{if(id!==null||e.button!==0||down(...pt(e))===false)return;id=e.pointerId;el.setPointerCapture(id);e.preventDefault()};
+ el.onpointermove=e=>{if(e.pointerId===id)move(...pt(e))};
+ el.onlostpointercapture=el.onpointercancel=el.onpointerup=e=>{if(e.pointerId===id){id=null;up()}};
+}
+const coat=$('.coat');
+let coatCursor=0,coatLast=null;
+function coatControls(){
+ const b=current();
+ $('.coatOn').checked=s.velvet;
+ pressed($('.whole'),!s.local);pressed($('.local'),s.local);
+ for(const [key,value] of [['density',s.coatD],['halfLife',s.coatH],['rest',s.rest]]){
+  const el=$('.'+key),arr=key==='rest'?null:b[key];
+  const mixed=arr&&!s.local&&arr.some(v=>v!==arr[0]);
+  const target=arr&&!s.local?arr[0]:value;
+  if(el.valueAsNumber!==target)el.value=target;
+  const label=mixed?'Mixed':target+'%';
+  el.nextElementSibling.textContent=label;
+  el.setAttribute('aria-valuetext',label);
+ }
+ $('.coatHint').textContent=s.local?'Paint both settings around the ring.':'Sliders affect the whole rim. Drag on the ring to paint.';
+}
+$('.coatOn').onchange=e=>action(()=>s.velvet=e.target.checked);
+$('.whole').onclick=()=>action(()=>s.local=false);
+$('.local').onclick=()=>action(()=>s.local=true);
+$('.fillCoat').onclick=()=>action(()=>{
+ const b=current();s.velvet=true;b.density.fill(s.coatD);b.halfLife.fill(s.coatH);
+});
+$('.clearCoat').onclick=()=>action(()=>current().density.fill(0));
+for(const name of ['density','halfLife','rest']){
+ const el=$('.'+name);
+ let editing=false;
+ el.oninput=()=>{
+  if(!editing){record();editing=true}
+  const v=el.valueAsNumber;
+  if(name==='rest'){s.rest=v;s.velvet=true}
+  else{
+   s[name==='density'?'coatD':'coatH']=v;
+   if(!s.local){current()[name].fill(v);s.velvet=true}
+  }
+  coatControls();request(!s.local||name==='rest');
+ };
+ el.onchange=()=>{editing=false;save()};
+}
+function coatInk(h){
+ const t=(h-2)/118;
+ if(t<.5)return 'rgb('+Math.round(131+240*t)+','+Math.round(207+40*t)+','+Math.round(255-118*t)+')';
+ return 'rgb(255,'+Math.round(227-142*(t-.5))+','+Math.round(196-194*(t-.5))+')';
+}
+function drawCoat(){
+ if(tab!=='velvet')return;
+ const {g,w,h}=canvasSize(coat),b=current();
+ const r=min(w,h)*.335,age=s.age+s.rest/100;
+ g.translate(w/2,h/2);g.lineCap='round';
+ let sum=0,total=0,live=0;
+ for(let i=0;i<N;i++){
+  const d=b.density[i],half=b.halfLife[i],a=T*i/N;
+  sum+=velvetGain(age,d,half);
+  if(!s.local||i===coatCursor){total+=d;live+=d*2**(-100*age/half)}
+  g.beginPath();g.arc(0,0,r,a-T/(2*N),a+T/(2*N));
+  g.strokeStyle=d?coatInk(half):'#506e6b';g.lineWidth=3+d*r*.0024;g.stroke();
+ }
+ // The fine outer marks show how much of the original activity is left.
+ for(let i=0;i<N;i++){
+  const d=b.density[i],half=b.halfLife[i];
+  if(!s.velvet||!d)continue;
+  const start=r+3+d*r*.0012,end=start+1+min(w,h)*.044*2**(-100*age/half);
+  g.beginPath();g.moveTo(X[i]*start,Y[i]*start);g.lineTo(X[i]*end,Y[i]*end);
+  g.strokeStyle=coatInk(half);g.lineWidth=1.5;g.stroke();
+ }
+ if(s.local){
+  const x=r*X[coatCursor],y=r*Y[coatCursor];
+  g.beginPath();g.arc(x,y,8,0,T);g.lineWidth=2;g.strokeStyle='#ffffec';g.stroke();
+  g.fillStyle=coatInk(s.coatH);g.beginPath();g.arc(x,y,5,0,T);g.fill();
+ }
+ const val=s.local?velvetGain(age,b.density[coatCursor],b.halfLife[coatCursor]):sum/N;
+ const label='+'+Math.round(100*(s.velvet?val:0))+'%';
+ const detail=s.local?'Local':'Mean';
+ g.textAlign='center';g.fillStyle='#ffdfbc';g.font='20px Georgia,serif';g.fillText(label,0,1);
+ g.font='11px system-ui';g.fillStyle='#bbcdc5';g.fillText('radius',0,16);
+ $('.coatInfo').textContent=s.velvet?'Oldest · '+Math.round(total?100*live/total:0)+'% active':'Original shape';
+ coat.setAttribute('aria-label',detail+' radius change '+label+'. Left and right select. Space paints.');
+}
+function paintCoat(i){
+ const b=current();
+ s.local=true;s.velvet=true;
+ for(let k=-4;k<=4;k++){
+  const j=(i+k+N)%N,f=.5+.5*cos(k*PI/5);
+  b.density[j]=Math.round(b.density[j]+f*(s.coatD-b.density[j]));
+  b.halfLife[j]=Math.round(b.halfLife[j]+f*(s.coatH-b.halfLife[j]));
+ }
+ coatCursor=i;
+}
+function traceCoat(x,y){
+ x-=coat.clientWidth/2;y-=coat.clientHeight/2;
+ if(hypot(x,y)<min(coat.clientWidth,coat.clientHeight)*.15){coatLast=null;return false}
+ const i=(Math.round(atan2(y,x)*N/T)+N)%N;
+ if(coatLast!==null){
+  const d=(i-coatLast+N*1.5)%N-N/2;
+  for(let k=1;k<abs(d);k++)paintCoat((coatLast+Math.sign(d)*k+N)%N);
+ }
+ paintCoat(i);coatLast=i;coatControls();request();
+}
+gesture(coat,(x,y)=>{
+ if(hypot(x-coat.clientWidth/2,y-coat.clientHeight/2)<min(coat.clientWidth,coat.clientHeight)*.15)return false;
+ record();traceCoat(x,y);
+},traceCoat,()=>{coatLast=null;save()});
+coat.onkeydown=e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  coatCursor=(coatCursor+(e.key==='ArrowRight'?1:-1)+N)%N;
+  s.local=true;coatControls();request(false);
+ }else if(e.key===' '){record();paintCoat(coatCursor);coatControls();request();save()}
+ else return;
+ e.preventDefault();
+};
+gesture(map,(x,y)=>{
+ if(!transform)return false;
+ const {scale,ox,oy}=transform;
+ const choices=topLayer.spots.map((b,i)=>({i,dist:hypot(x-ox-b.u*scale,y-oy-b.v*scale)})).sort((a,b)=>a.dist-b.dist||Number(b.i===selected)-Number(a.i===selected));
+ if(choices[0].dist>27)return false;
+ selected=choices[0].i;stop();sync();request(false);
+ dragMap={x,y,scale,a:current().a*s.spread,b:current().b*s.spread,changed:false};
+},(x,y)=>{
+ const p=dragMap;if(!p.changed){if(hypot(x-p.x,y-p.y)<3)return;record();p.changed=true}
+ if(s.spread===0){for(const b of s.blobs)b.a=b.b=0;s.spread=3.0}
+ const k=p.scale*max(.1,s.age**1.45);
+ current().a=clamp(p.a+(x-p.x)/k,-6,6)/s.spread;
+ current().b=clamp(p.b+(y-p.y)/k,-6,6)/s.spread;
+ controls.spread.input.disabled=false;readControls();request();
+},()=>{dragMap=null;save()});
+map.onkeydown=e=>{
+ if(!e.key.startsWith('Arrow'))return;e.preventDefault();
+ action(()=>{
+  if(!s.spread){for(const b of s.blobs)b.a=b.b=0;s.spread=3}
+  const b=current();
+  b.a=clamp(b.a*s.spread+.2*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),-6,6)/s.spread;
+  b.b=clamp(b.b*s.spread+.2*((e.key==='ArrowDown')-(e.key==='ArrowUp')),-6,6)/s.spread;
+ });
+};
+let last=null;
+function changeArrow(i,w,c){
+ const b=current(),dw=clamp(w,.55,1.45)-b.forward[i],dc=clamp(c,-1,1)-b.radial[i];
+ for(let j=-5;j<=5;j++){
+  const k=(i+j+N)%N,f=.5+.5*cos(j*PI/6);
+  b.forward[k]=clamp(b.forward[k]+dw*f,.55,1.45);
+  b.radial[k]=clamp(b.radial[k]+dc*f,-1,1);
+ }
+ cursor=i;request();
+}
+function dab(i,radius){
+ const b=current(),values=brush<3?b.forward:b.radial,target=brush<3?.55+.45*brush:brush-4;
+ const delta=radius-b.outline[i];
+ for(let k=0;k<N;k++){
+  const j=min(abs(k-i),N-abs(k-i)),f=j<5?.5+.5*cos(j*PI/5):0;
+  if(sculpt)b.outline[k]=clamp(b.outline[k]+f*delta,.42,1.35);
+  else values[k]+=f*(target-values[k]);
+ }
+ if(sculpt){b.shape='custom';$('.shape').value='custom'}
+ cursor=i;request();
+}
+function editWheel(x,y){
+ x-=wheel.clientWidth/2;y-=wheel.clientHeight/2;
+ const r=hypot(x,y)/(.318*min(wheel.clientWidth,wheel.clientHeight));if(r<.20){last=null;return}
+ const i=(Math.round(atan2(y,x)*N/T)+N)%N;
+ if(last!==null&&last!==i){
+  const delta=(i-last+N*1.5)%N-N/2;
+  for(let k=1;k<abs(delta);k++)dab((last+Math.sign(delta)*k+N)%N,r);
+ }
+ dab(i,r);last=i;
+}
+gesture(wheel,(x,y)=>{
+ record();
+ if(!arrows)return editWheel(x,y);
+ const b=current(),r=min(wheel.clientWidth,wheel.clientHeight)*.26;
+ let dist=Infinity;
+ for(let i=0;i<N;i+=6){
+  const dx=x-wheel.clientWidth/2-r*X[i]*b.outline[i],dy=y-wheel.clientHeight/2-r*Y[i]*b.outline[i];
+  const d=min(hypot(dx,dy),hypot(dx-16*b.radial[i],dy+15*b.forward[i]));
+  if(d<dist){dist=d;cursor=i}
+ }
+ last={x,y,w:b.forward[cursor],c:b.radial[cursor]};request(false);
+},(x,y)=>{
+ if(!arrows)return editWheel(x,y);
+ if(last)changeArrow(cursor,last.w+(last.y-y)/65,last.c+(x-last.x)/42);
+},()=>{cursor=last=null;request(false);save()});
+wheel.onkeydown=e=>{
+ let i=cursor??0;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft')cursor=(i+(e.key==='ArrowRight'?1:-1)*(arrows?6:1)+N)%N;
+ else if(arrows){
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+  const b=current(),v=e.key==='ArrowUp'?.1:-.1;record();changeArrow(i,b.forward[i]+(e.shiftKey?0:v),b.radial[i]+(e.shiftKey?v:0));save()
+ }
+ else if(e.key===' '||sculpt&&['ArrowUp','ArrowDown'].includes(e.key)){record();dab(i,current().outline[i]+(e.key==='ArrowDown'?-.1:.1));save()}
+ else return;e.preventDefault();request(false);
+};
+const branch=$('.branch'),branchKnobs={};
+function branchEdit(key,value){
+ s.edits[s.chosen]={duration:100,turn:0,tilt:0,mode:'auto',...s.edits[s.chosen],[key]:value};
+ s.highlight=true;
+}
+for(const [key,name,a,b] of [['duration','Lifespan',50,165],['turn','Left / right',-55,55],['tilt','Fore / aft',-55,55]]){
+ const label=document.createElement('label');label.className='number';
+ label.innerHTML='<span>'+name+'</span><input type="range" min="'+a+'" max="'+b+'" step="1"><output></output>';
+ $('.branch-controls').append(label);
+ const input=label.querySelector('input'),out=label.querySelector('output');branchKnobs[key]={input,out};
+ let editing=false;
+ input.oninput=()=>{if(!editing)record();editing=true;stop();branchEdit(key,input.valueAsNumber);request()};
+ input.onchange=()=>{editing=false;save()};
+}
+function syncBranches(){
+ if(branch.nodes!==mesh.nodes){
+  branch.nodes=mesh.nodes;branch.replaceChildren();
+  for(const node of mesh.nodes){
+   const stretch=s.lineage?.[node.id];
+   const o=document.createElement('option');o.value=node.id;o.textContent=(node.id||'Root')+' · '+node.label+(node.main?' · Fork':stretch?' · ×'+stretch:' · Point');branch.append(o);
+  }
+ }
+ const node=mesh.nodes.find(n=>n.id===s.chosen)||mesh.nodes.at(-1);
+ s.chosen=node.id;branch.value=node.id;
+ $('.fork').disabled=node.main||node.id.length>=6;$('.end').disabled=!node.main;
+ for(const [key,{input,out}] of Object.entries(branchKnobs)){
+  const v=s.edits[node.id]?.[key]??(key==='duration'?100:0);
+  if(input.valueAsNumber!==v)input.value=v;
+  out.textContent=v+(key==='duration'?'%':'°');
+ }
+}
+function chooseBranch(id){
+ stop();s.chosen=id;s.highlight=true;tab='tree';sync();syncBranches();request(false);save();
+}
+branch.onchange=()=>chooseBranch(branch.value);
+$('.fork').onclick=()=>action(()=>branchEdit('mode','fork'));
+$('.end').onclick=()=>action(()=>branchEdit('mode','end'));
+for(const k of ['pair','planes','skel'])$(k==='pair'?'.paired':'.'+k).onchange=e=>action(()=>s[k]=e.target.checked);
+$('.head').onchange=e=>action(()=>{
+ head=e.target.value;
+ if(head==='hose'&&!s.audio.hose)s.audio.hose=100;
+ fitCamera();
+});
+let sizing=false;
+$('.proportion').oninput=e=>{
+ if(!sizing){record();sizing=true}
+ proportion=e.target.valueAsNumber/100;
+ $('.mount output').textContent=e.target.value+'%';request(false);
+};
+$('.proportion').onchange=()=>{sizing=false;save()};
+function magnify(amount,x=.5,y=.467,dx=0,dy=0){
+ const next=clamp(amount,.4,6),ratio=next/zoom;
+ panX=clamp(panX*ratio+(x-.5)*(1-ratio)+dx,-next/2,next/2);
+ panY=clamp(panY*ratio+(y-.467)*(1-ratio)+dy,-next/2,next/2);
+ zoom=next;request(false);
+}
+$('.in').onclick=()=>{magnify(zoom*1.3);save()};
+$('.out').onclick=()=>{magnify(zoom/1.3);save()};
+$('.fit').onclick=()=>{fitCamera();request(false);save()};
+const pointers=new Map();
+let cam;
+function position(e){
+ const rect=view.getBoundingClientRect();return [e.clientX-rect.left,e.clientY-rect.top];
+}
+function pinch(){
+ const [[x,y],[u,v]]=pointers.values();
+ return {x:(x+u)/2/view.clientWidth,y:(y+v)/2/view.clientHeight,d:max(4,hypot(x-u,y-v))};
+}
+view.onpointerdown=e=>{
+ if(e.button!==0||pointers.size>=2)return;
+ const [x,y]=position(e);pointers.set(e.pointerId,[x,y]);
+ cam={x,y,pitch,yaw,panX,panY,pan:e.shiftKey,moved:pointers.size>1};
+ if(cam.moved)cam.pinch=pinch();
+ view.setPointerCapture(e.pointerId);e.preventDefault();
+};
+view.onpointermove=e=>{
+ if(!pointers.has(e.pointerId))return;
+ const [x,y]=position(e);pointers.set(e.pointerId,[x,y]);
+ if(pointers.size===2){
+  const prev=cam.pinch,next=cam.pinch=pinch();
+  magnify(zoom*next.d/prev.d,prev.x,prev.y,next.x-prev.x,next.y-prev.y);
+  return;
+ }
+ const dx=x-cam.x,dy=y-cam.y;
+ cam.moved=cam.moved||hypot(dx,dy)>5;
+ if(cam.pan)magnify(zoom,.5,.467,cam.panX-panX+dx/view.clientWidth,cam.panY-panY+dy/view.clientHeight);
+ else{yaw=cam.yaw+dx*.012;pitch=clamp(cam.pitch+dy*.01,-1.56,1.56);request(false)}
+};
+view.onlostpointercapture=view.onpointercancel=view.onpointerup=e=>{
+ if(!pointers.delete(e.pointerId))return;
+ if(pointers.size){
+  const [x,y]=pointers.values().next().value;
+  cam={x,y,pitch,yaw,panX,panY,moved:true};return;
+ }
+ if(e.type==='pointerup'&&picking&&s.style&&!cam.moved){
+  const {x,y}=cam,{r,W,ids,paths}=picking,hit=ids[floor(y*r)*W+floor(x*r)];
+  let node=hit?mesh.nodes[hit-1]:null;
+  if(!node){
+   let d=18;
+   for(const path of paths)for(const p of path.path){
+    const dist=hypot(x-p[0],y-p[1]);if(dist<d){node=path.node;d=dist}
+   }
+  }
+  if(node)return chooseBranch(node.id);
+ }
+ save();
+};
+view.addEventListener('wheel',e=>{
+ e.preventDefault();
+ const [x,y]=position(e);
+ magnify(zoom*exp(-clamp(e.deltaY*(e.deltaMode?16:1)*.002,-.5,.5)),x/view.clientWidth,y/view.clientHeight);save();
+},{passive:false});
+view.onkeydown=e=>{
+ if(['+','=','-','0'].includes(e.key)){
+  e.preventDefault();if(e.key==='0')fitCamera();else magnify(zoom*(e.key==='-'?1/1.3:1.3));
+  request(false);save();return;
+ }
+ if(!e.key.startsWith('Arrow'))return;e.preventDefault();
+ pitch=clamp(pitch+.15*((e.key==='ArrowDown')-(e.key==='ArrowUp')),-1.56,1.56);
+ yaw+=.15*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));request(false);save();
+};
+// One-dimensional bore model. Geometry stays in Rogi units up to the
+// mouthpiece cut. The acoustic solver below uses metres and seconds.
+const acoustics=(()=>{
+ const speed=343,sections=96;
+ function profile(m){
+  if(m.state){
+   // Keep the original single path as a control alongside the full tree.
+   const paths=new Map(),edges=[];let best=[];
+   for(const {node,i} of m.state.list){
+    const path=node.id?paths.get(node.id.slice(0,-1)).slice():[];
+    const start=path.at(-1)?.[0]||0,rows=[];
+    for(let j=0;j<=i;j++){
+     const step=node.steps[j];
+     const ring=step.ring;
+     let area=0;
+     if(!step.angle)for(let k=0;k<ring.length;k++){
+      const a=ring[k],b=ring[(k+1)%ring.length];
+      const x=m.x[a]-step.p[0],y=m.y[a]-step.p[1],z=m.z[a]-step.p[2];
+      const u=m.x[b]-step.p[0],v=m.y[b]-step.p[1],w=m.z[b]-step.p[2];
+      area+=(y*w-z*v)*step.n[0]+(z*u-x*w)*step.n[1]+(x*v-y*u)*step.n[2];
+     }
+     // Keep the nominal shaft radius through the two-lobe transition.
+     const r=step.angle?(m.state.forkRadii?.get(step)??step.r):sqrt(abs(area)/(2*PI));
+     rows.push([step.dist,r]);path.push([start+step.dist,r]);
+    }
+    if(rows.at(-1)[0]>0)edges.push({from:node.id?node.id.slice(0,-1):'@',to:node.id,rows,name:node.label});
+    paths.set(node.id,path);
+    if(path.at(-1)[0]>(best.at(-1)?.[0]??-1))best=path;
+   }
+   const length=best.at(-1)?.[0]||0;
+   const ports=edges.filter(e=>!edges.some(other=>other.from===e.to)).map(e=>({id:e.to,name:(e.to||'Tip')+' · '+e.name}));
+   ports.unshift({id:'@',name:'Root'});
+   return {type:s.style==='shadhavar'?'Crown · longest path':'Drilled antler · longest path',rows:best.reverse().map(([d,r])=>[length-d,r]),edges,ports};
+  }
+  let distance=0;
+  const rows=m.layers.map(l=>{
+   distance+=l.travel;
+   if(l.spots.length>1)return [distance,sqrt(l.airArea/PI)];
+   const rad=l.spots[0].rad;
+   let area=0;
+   for(let j=0;j<N;j++)area+=rad[j]*rad[(j+1)%N];
+   return [distance,sqrt(-log(s.cutoff)*sin(T/N)*area/PI)];
+  });
+  if(rows[0][1]>rows.at(-1)[1]*1.001){
+   rows.reverse();for(const row of rows)row[0]=distance-row[0];
+  }
+  return {type:m.layers[0].spots.length>1?'Combined area · one bore':s.law==='horn'?'Hollow horn':'Hollow replica',rows};
+ }
+ function bore(profile,settings){
+  const scale=settings.cm/100,wall=settings.wall/1000,minR=settings.drill/2000;
+  const rows=profile.rows;
+  if(rows.length<2)return null;
+  let j=0;
+  while(j<rows.length&&rows[j][1]*scale<wall+minR)j++;
+  if(j===rows.length)return null;
+  let cut=0;
+  if(j){
+   const [x,r]=rows[j-1],[y,q]=rows[j];
+   cut=x+(y-x)*((wall+minR)/scale-r)/(q-r);
+  }
+  const length=(rows.at(-1)[0]-cut)*scale;
+  if(length<.045)return null;
+  const radii=[],squares=[],loss=[];
+  j=max(1,j);
+  for(let i=0;i<=sections;i++){
+   const x=cut+length/scale*i/sections;
+   while(j<rows.length-1&&rows[j][0]<x)j++;
+   const [a,r]=rows[j-1],[b,q]=rows[j],t=b>a?clamp((x-a)/(b-a),0,1):1;
+   const radius=max(minR,(r+t*(q-r))*scale-wall);
+   radii.push(radius);
+   if(i){
+    const mid=(radius+radii[i-1])/2;
+    squares.push(mid*mid);
+    loss.push(3e-5*length/(sections*mid));
+   }
+  }
+  return {length,radii,squares,loss,type:profile.type};
+ }
+ // Orient the tree away from the selected mouth. Each branch has its
+ // own samples, in metres. Only the longest path sets the scan scale.
+ function network(edges,inlet,closed,hose=0){
+  const links=new Map();
+  function link(a,b,rows){
+   if(!links.has(a))links.set(a,[]);
+   links.get(a).push({id:b,rows});
+  }
+  for(const {from,to,rows} of edges){
+   const end=rows.at(-1)[0];
+   if(end<=0)continue;
+   link(from,to,rows);link(to,from,rows.map(([d,r])=>[end-d,r]).reverse());
+  }
+  if(!links.has(inlet))return null;
+  // The added cylinder is upstream of the selected inlet. The connection
+  // is a pressure/flow junction, with no radiating end at the coupling.
+  if(hose>0){
+   link('lips',inlet,[[0,.006],[hose,.006]]);
+   inlet='lips';
+  }
+  const order=[];let length=0,opens=0,count=0;
+  function visit(id,parent,distance){
+   const node={id,distance,children:[],shut:closed.includes(id)};
+   for(const e of links.get(id)){
+    if(e.id===parent)continue;
+    const len=e.rows.at(-1)[0];
+    const child=visit(e.id,id,distance+len);
+    child.rows=e.rows;child.len=len;child.parent=node;
+    node.children.push(child);
+   }
+   if(!node.children.length){
+    if(!node.shut)opens++;
+    length=max(length,distance);
+   }
+   order.push(node);return node;
+  }
+  const root=visit(inlet,null,0);
+  if(!opens||length-hose<.045-1e-10)return null;
+  for(const e of order){
+   if(e===root)continue;
+   // Preserve the instrument's sampling when the extension changes.
+   const n=e.parent===root&&hose?sections:max(2,Math.round(sections*e.len/(length-hose)));
+   e.start=count;count+=n+1;
+   e.squares=[];e.loss=[];e.radii=[];
+   let j=1;
+   for(let i=0;i<=n;i++){
+    const x=e.len*i/n;
+    while(j<e.rows.length-1&&e.rows[j][0]<x)j++;
+    const [a,r]=e.rows[j-1],[b,q]=e.rows[j];
+    const v=b>a?r+(q-r)*clamp((x-a)/(b-a),0,1):q;
+    e.radii.push(v);
+    if(i){
+     const mid=(v+e.radii[i-1])/2;
+     e.squares.push(mid*mid);e.loss.push(.00003*e.len/(n*mid));
+    }
+   }
+  }
+  return {root,order,length,opens,hose,radii:root.children[0].radii};
+ }
+ function instrument(profile,settings,audio){
+  const hose=(audio.hose||0)/100;
+  if(profile.edges&&audio.inlet!=='longest'){
+   const scale=settings.cm/100;
+   const edges=profile.edges.map(e=>({...e,rows:e.rows.map(([d,r])=>[d*scale,max(settings.drill/2000,r*scale-settings.wall/1000)])}));
+   const inlet=profile.ports.some(p=>p.id===audio.inlet)?audio.inlet:'@';
+   return network(edges,inlet,audio.closed,hose);
+  }
+  const pipe=bore(profile,settings);
+  if(!pipe)return null;
+  if(!audio.position||profile.edges){
+   if(!hose)return pipe;
+   const rows=pipe.radii.map((r,i)=>[pipe.length*i/sections,r]);
+   const result=network([{from:'mouth',to:'bell',rows}],'mouth',[],hose);
+   // Draw both sides of the diameter step at the same axial coordinate.
+   const [tube,horn]=[result.root.children[0],result.root.children[0].children[0]];
+   result.line=[tube,horn];
+   result.radii=tube.radii.concat(horn.radii);
+   result.positions=result.line.flatMap(e=>e.radii.map((_,i)=>(e.parent.distance+i*e.len/e.squares.length)/result.length));
+   return result;
+  }
+  // An ideal side inlet splits the column. The old mouth is plugged.
+  const j=Math.round(audio.position*sections/100),dx=pipe.length/sections;
+  const ends=[0,sections].map((k,i)=>({from:'mouth',to:i?'bell':'plug',
+   rows:Array.from({length:abs(k-j)+1},(_,h)=>[h*dx,pipe.radii[j+(i?h:-h)]])}));
+  const result=network(ends,'mouth',['plug'],hose);
+  if(result&&!hose){result.side=j;result.radii=pipe.radii;result.full=pipe.length}
+  return result;
+ }
+ // Start each junction at unit pressure. Sum branch admittances and
+ // radiated amplitudes, then propagate both back to the previous fork.
+ function treeResponse(pipe,kL,trace){
+  const {root,order,length}=pipe,k=kL/length,f=k*speed/T,sf=sqrt(f);
+  for(const e of order){
+   let pr=1,pi=0,ur=0,ui=0,or=0,oi=0;
+   if(e.children.length){
+    for(const child of e.children){ur+=child.ur;ui+=child.ui;or+=child.or;oi+=child.oi}
+   }else if(!e.shut){
+    const r=e.radii.at(-1),x=k*r,R=x*x/(4+x*x),X=.613*x/(1+.5*x*x);
+    const y=r*r/max(1e-30,R*R+X*X);
+    ur=R*y;ui=-X*y;or=ur*sqrt(R)/r;oi=ui*sqrt(R)/r;
+   }
+   if(e!==root){
+    const n=e.squares.length,c=cos(k*e.len/n),d=sin(k*e.len/n);
+    if(trace)trace[e.start+n]=[1,0];
+    for(let i=n-1;i>=0;i--){
+     const area=e.squares[i],z=e.loss[i]*sf;
+     const ch=1+.5*z*z,sh=z*(1+z*z/6),a=c*ch,b=d*sh,g=c*sh,h=d*ch;
+     const p=a*pr-b*pi+(g*ur-h*ui)/area,q=b*pr+a*pi+(h*ur+g*ui)/area;
+     const u=a*ur-b*ui+(g*pr-h*pi)*area;
+     ui=b*ur+a*ui+(h*pr+g*pi)*area;
+     ur=u;pr=p;pi=q;
+     if(trace)trace[e.start+i]=[pr,pi];
+    }
+   }
+   const norm=max(1e-30,pr*pr+pi*pi),a=pr/norm,b=-pi/norm;
+   e.ur=a*ur-b*ui;e.ui=a*ui+b*ur;e.or=a*or-b*oi;e.oi=a*oi+b*or;
+   if(trace){e.a=a;e.b=b}
+  }
+  if(trace){
+   // Restore the relative complex pressures on both sides of each fork.
+   for(let j=order.length-2;j>=0;j--){
+    const e=order[j],p=e.parent,a=e.a*p.a-e.b*p.b,b=e.a*p.b+e.b*p.a;
+    e.a=a;e.b=b;
+    for(let i=e.start;i<e.start+e.radii.length;i++){
+     const [u,v]=trace[i];trace[i]=[u*a-v*b,u*b+v*a];
+    }
+   }
+  }
+  const flow=max(1e-24,hypot(root.ur,root.ui));
+  return {f,kL,impedance:root.children[0].squares[0]/flow,
+   output:hypot(root.or,root.oi)/flow,phase:atan2(root.oi,root.or)-atan2(root.ui,root.ur)};
+ }
+ // March pressure and volume velocity back from a unit flow at the bell.
+ // Pressure is scaled by pi/(rho*c), so a slice's impedance is 1/r².
+ function response(pipe,kL,trace){
+  if(pipe.order)return treeResponse(pipe,kL,trace);
+  const {length,radii,squares,loss}=pipe,f=kL*speed/(T*length),root=sqrt(f);
+  const bell=radii[sections],ka=kL*bell/length;
+  const R=ka*ka/(4+ka*ka),X=.613*ka/(1+.5*ka*ka);
+  let pr=R/(bell*bell),pi=X/(bell*bell),ur=1,ui=0;
+  const c=cos(kL/sections),d=sin(kL/sections);
+  if(trace)trace[sections]=[pr,pi];
+  for(let i=sections-1;i>=0;i--){
+   const area=squares[i],z=loss[i]*root;
+   // First-order loss in the complex wavenumber, with exact rotation.
+   const ch=1+.5*z*z,sh=z*(1+z*z/6),a=c*ch,b=d*sh,g=c*sh,h=d*ch;
+   const p=a*pr-b*pi+(g*ur-h*ui)/area,q=b*pr+a*pi+(h*ur+g*ui)/area;
+   const u=a*ur-b*ui+(g*pr-h*pi)*area;
+   ui=b*ur+a*ui+(h*pr+g*pi)*area;
+   ur=u;pr=p;pi=q;
+   if(trace)trace[i]=[pr,pi];
+  }
+  const flow=max(1e-28,ur*ur+ui*ui);
+  return {kL,f,impedance:squares[0]*sqrt((pr*pr+pi*pi)/flow),
+    output:sqrt(R/flow)/bell,phase:-atan2(ui,ur)};
+ }
+ function modes(pipe){
+  const result=[];
+  if(!pipe)return result;
+  const step=pipe.order?.035:.055,limit=min(23,T*2600*pipe.length/speed);
+  let before=response(pipe,.001).impedance,prev=response(pipe,step).impedance;
+  for(let x=2*step;x<limit+step&&result.length<4;x+=step){
+   const value=response(pipe,x).impedance;
+   if(prev>before&&prev>=value){
+    let lo=x-2*step,hi=x;
+    for(let j=0;j<16;j++){
+     const t=(hi-lo)/3;
+     if(response(pipe,lo+t).impedance>response(pipe,hi-t).impedance)hi-=t;else lo+=t;
+    }
+    const trace=[],peak=response(pipe,(lo+hi)/2,trace);
+    const norm=max(...trace.map(([a,b])=>hypot(a,b)));
+    if(peak.f>=28&&peak.f<=2600&&norm>0&&Number.isFinite(peak.impedance)){
+     peak.trace=trace.map(([a,b])=>[a/norm,b/norm]);result.push(peak);
+    }
+   }
+   before=prev;prev=value;
+  }
+  return result;
+ }
+ // An ideal periodic lip flow drives the pipe. Each harmonic has its own
+ // bell transmission and phase. The bore peaks need not be harmonic.
+ function spectrum(pipe,peak){
+  const n=min(48,floor(9200/peak.f)),real=new Float32Array(n+1),imag=new Float32Array(n+1);
+  let sum=0;
+  for(let h=1;h<=n;h++){
+   const out=response(pipe,peak.kL*h);
+   const lip=(1+.32*sin(h*2.35))/(h**1.05*(1+(h/13)**2));
+   const amp=lip*out.output;
+   real[h]=amp*sin(out.phase);imag[h]=amp*cos(out.phase);sum+=abs(amp);
+  }
+  for(let h=1;h<=n;h++){real[h]/=sum||1;imag[h]/=sum||1}
+  return {real,imag};
+ }
+ return {profile,bore,modes,response,spectrum,network,instrument};
+})();
+// The lip oscillator is prescribed. The resonances and harmonic balance come
+// from the transfer matrices above. Audio starts only on a user gesture.
+function blow(ctx,destination,pipe,peak,effort,partial){
+ const t=ctx.currentTime,amp=ctx.createGain(),filter=ctx.createBiquadFilter();
+ const oscillator=ctx.createOscillator(),vibrato=ctx.createOscillator(),depth=ctx.createGain();
+ const hiss=ctx.createBufferSource(),air=ctx.createBiquadFilter(),wind=ctx.createGain();
+ const breath=ctx.createBuffer(1,Math.round(ctx.sampleRate*.72),ctx.sampleRate);
+ const samples=breath.getChannelData(0);
+ for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+ hiss.buffer=breath;hiss.loop=true;
+ air.type='bandpass';air.Q.value=.85;
+ wind.gain.setValueAtTime(.16,t);wind.gain.setTargetAtTime(.026,t+.045,.045);
+ if(!partial)hiss.connect(air).connect(wind).connect(amp);
+ vibrato.frequency.value=4.65;
+ depth.gain.setValueAtTime(0,t);depth.gain.setTargetAtTime(5,t+.15,.17);
+ if(!partial){
+  vibrato.connect(depth).connect(oscillator.detune);
+  oscillator.detune.setValueAtTime(-48,t);oscillator.detune.setTargetAtTime(0,t+.012,.026);
+ }
+ filter.type='lowpass';filter.Q.value=.62;
+ if(partial)oscillator.connect(amp);else oscillator.connect(filter).connect(amp);
+ amp.connect(destination);
+ amp.gain.setValueAtTime(0,t);
+ let last=0,strength=0,released=false;
+ function adjust(level){
+  strength=level/100;
+  const now=ctx.currentTime;
+  filter.frequency.setTargetAtTime(min(13500,last*1.6+650+strength**2*8600),now,.026);
+  amp.gain.setTargetAtTime((.052+.245*strength**1.5)*min(1,sqrt(540/last)),now,.024);
+ }
+ function tune(bore,mode,level){
+  const now=ctx.currentTime,f=mode.f*(partial||1);
+  if(!partial){
+   const {real,imag}=acoustics.spectrum(bore,mode);
+   oscillator.setPeriodicWave(ctx.createPeriodicWave(real,imag));
+  }
+  if(!last)oscillator.frequency.setValueAtTime(f,now);
+  else oscillator.frequency.setTargetAtTime(f,now,.019);
+  air.frequency.setTargetAtTime(min(4700,600+f*3.4),now,.016);
+  last=f;adjust(level);
+ }
+ tune(pipe,peak,effort);
+ const sources=partial?[oscillator]:[oscillator,vibrato,hiss];
+ for(const source of sources)source.start(t);
+ oscillator.onended=()=>{amp.disconnect();for(const source of sources)source.disconnect()};
+ function release(short=false){
+  if(released)return;
+  released=true;
+  const at=max(ctx.currentTime,short?t:t+.28);
+  amp.gain.setTargetAtTime(0,at,short?.009:.038);
+  for(const source of sources)source.stop(at+(short?.065:.26));
+ }
+ return {tune,adjust,release};
+}
+const pads=$('.keys'),boreCanvas=$('.bore'),sustain=$('.sustain');
+const listen=$('.partial'),inlet=$('.inlet'),site=$('.position'),ports=$('.ports'),hoseControl=$('.hose');
+const chord=4,windNote=5,gust=$('.gust'),bearing=$('.bearing');
+function activeWind(){return active===windNote}
+const driver=$('.driver'),sweep=$('.sweep'),jetspeed=$('.jetspeed'),gap=$('.gap'),scope=$('.spectrum');
+function jetControls(){
+ const a=s.audio;
+ driver.value=a.driver;sweep.checked=a.sweep;
+ sweep.closest('label').hidden=$('.jetGeometry').hidden=a.driver==='noise';
+ $('.speedLabel').textContent=a.sweep?'Peak speed':'Jet speed';
+ jetspeed.value=a.jetspeed;gap.value=a.gap;
+ jetspeed.nextElementSibling.textContent=a.jetspeed+' m/s';
+ gap.nextElementSibling.textContent=a.gap.toFixed(1)+' mm';
+}
+for(const input of [jetspeed,gap,sweep]){
+ input.oninput=()=>{
+  s.audio.jetspeed=jetspeed.valueAsNumber;s.audio.gap=gap.valueAsNumber;s.audio.sweep=sweep.checked;
+  jetControls();clearSearch();
+ };
+ input.onchange=save;
+}
+driver.onchange=()=>{
+ // Keep the waves already in the pipes for a live feedback comparison.
+ const restart=activeWind()&&(s.audio.driver==='noise'||driver.value==='noise');
+ if(restart)hush();
+ s.audio.driver=driver.value;jetControls();clearSearch();showNote();save();
+ if(restart)startNote(windNote);
+};
+let ctx=null,voice=null,active=-1,shown=0,airPipe=null,peaks=[],sourceMesh=null,airProfile=null;
+let pressureFrame=0,airTimer=0,deadline=0,keyPointer=null,keyboardNote='',lastCalc=0;
+const padList=Array.from({length:5},(_,i)=>{
+ const pad=document.createElement('button');pad.type='button';
+ pad.innerHTML='<strong>–</strong><small></small>';
+ pad.addEventListener('click',e=>{if(e.detail===0&&!keyboardNote){startNote(i);endNote()}});
+ pads.append(pad);return pad;
+});
+function canPlay(i){
+ if(i!==windNote)return tones(i).length>0;
+ return !!airPipe&&(s.audio.driver!=='noise'||peaks.length>0);
+}
+function tones(i){
+ const available=peaks.filter(p=>p.f*(s.audio.partial||1)<=9200);
+ return i===chord?(available.length>1?available:[]):available[i]?[available[i]]:[];
+}
+// Each resonance has its own lip source in a chord. Mix after synthesis,
+// so the timbre of a single note is independent of the other notes.
+function playBank(){
+ const mix=ctx.createGain();mix.connect(ctx.destination);
+ let bank=[],partial=-1;
+ function tune(){
+  const modes=tones(active);
+  if(partial!==s.audio.partial){
+   for(const v of bank)v.release(true);
+   bank=[];partial=s.audio.partial;
+  }
+  mix.gain.setTargetAtTime(1/max(1,modes.length),ctx.currentTime,.01);
+  while(bank.length>modes.length)bank.pop().release(true);
+  modes.forEach((mode,i)=>{
+   if(bank[i])bank[i].tune(airPipe,mode,sound.breath);
+   else bank.push(blow(ctx,mix,airPipe,mode,sound.breath,partial));
+  });
+ }
+ function release(short){
+  for(const v of bank)v.release(short);
+  setTimeout(()=>mix.disconnect(),short?120:650);
+ }
+ tune();return {tune,release,adjust(level){bank.forEach(v=>v.adjust(level))}};
+}
+// A directional wind excites the connected pipe modes. The dot product
+// selects exposed mouths. Pressure just inside each lip weights its coupling.
+function windExposure(n,degrees){
+ const a=degrees*PI/180;
+ return max(0,n[0]*sin(a)+n[2]*cos(a))**4;
+}
+// A single path uses a frame centred on its bell. A rack uses the crown
+// frame so wind can reach some terminals while leaving others in shadow.
+function windNormals(m){
+ const normals=new Map([['bell',[0,0,1]]]);
+ if(m.state){
+  normals.set('@',m.nodes[0].steps[0].n.map(v=>-v));
+  for(const {node,step} of m.state.list)normals.set(node.id,step.n);
+ }
+ return normals;
+}
+function windLevels(pipe,modes,m,direction){
+ const normals=windNormals(m);
+ if(!pipe.order)return modes.map(()=>sqrt(windExposure(normals.get('bell'),direction)));
+ return modes.map(mode=>{
+  let total=0,power=0;
+  for(const e of pipe.order){
+   if(e.children.length||e.shut)continue;
+   const normal=normals.get(e.id);
+   if(!normal)continue;
+   const [u,v]=mode.trace[e.start+floor(e.squares.length*.8)];
+   const weight=(u*u+v*v)*e.radii.at(-1)**2;
+   total+=weight;power+=weight*windExposure(normal,direction);
+  }
+  return sqrt(power/max(1e-20,total));
+ });
+}
+// Adapt a continuous bore or side inlet to the same travelling-wave graph.
+// Retain taper as short cylindrical sections, including an optional hose.
+function windGraph(pipe){
+ if(pipe.order&&!pipe.order.some(e=>e.id==='bell'))return pipe;
+ const root={children:[]},order=[root],ends=new Map();
+ const paths=pipe.order?pipe.order.slice().reverse().filter(e=>e.parent):
+  [{id:'bell',len:pipe.length,squares:pipe.squares}];
+ for(const path of paths){
+  let parent=ends.get(path.parent)||root;
+  const n=path.squares.length;
+  const count=path.id==='mouth'?1:clamp(floor(path.len/.035),1,min(16,n));
+  for(let j=0;j<count;j++){
+   const a=floor(n*j/count),b=floor(n*(j+1)/count);
+   const node={parent,children:[],id:path.id,len:path.len*(b-a)/n,
+    shut:path.shut,squares:path.squares.slice(a,b)};
+   parent.children.push(node);order.push(node);parent=node;
+  }
+  ends.set(path,parent);
+ }
+ return {order,root,opens:1};
+}
+// Pressure waves in velocity units p/(rho*c), travelling in both directions
+// along each branch. The far end of each directed delay line is a port.
+function whistleTree(pipe,model,rate=24000){
+ pipe=windGraph(pipe);
+ const speed=343,edges=pipe.order.filter(e=>e.parent),n=2*edges.length;
+ const nodes=pipe.order,indices=new Map(nodes.map((e,i)=>[e,i]));
+ const input=new Float64Array(n),out=new Float64Array(n),junction=new Int32Array(n);
+ const inv=new Float64Array(nodes.length),pressure=new Float64Array(nodes.length);
+ const area=new Float64Array(n),delay=new Int32Array(n),fraction=new Float64Array(n);
+ const loss=new Float64Array(n);
+ const tips=[],normals=windNormals(model);
+ let size=1;
+ edges.forEach((e,i)=>{
+  const left=2*i,right=left+1,open=!e.children.length&&!e.shut;
+  junction[left]=indices.get(e.parent);junction[right]=indices.get(e);
+  // Constant-area approximation with the same low-frequency inertance.
+  const a=e.squares.length/e.squares.reduce((sum,s)=>sum+1/s,0);
+  const r=Math.sqrt(a),time=Math.max(1,(e.len+(open?.613*r:0))*rate/speed);
+  while(size<=time+2)size*=2;
+  for(const p of [left,right]){
+   area[p]=a;inv[junction[p]]+=a;
+   loss[p]=Math.exp(-.00003*Math.sqrt(500)*e.len/r);
+   delay[p]=Math.floor(time);fraction[p]=time-delay[p];
+  }
+  if(open){
+   const normal=normals.get(e.id);
+   tips.push({id:e.id,p:right,a,normal,lp:0,jet:0,u:0,
+    memory:new Float64Array(1024),m1:0,m2:0});
+  }
+ });
+ for(let i=0;i<inv.length;i++)inv[i]=2/inv[i];
+ const wave=new Float32Array(size*n),mask=size-1;
+ let clock=0,seed=1787;
+ function render(length,settings){
+  const audio=new Float32Array(length),W=settings.gap*.001,h=.001,b=.4*h,theta=settings.angle*Math.PI/180;
+  // Recorder-style jet drive, after Terrien et al. (2012), Eqs. 2 and 7.
+  const gain=h*Math.exp(.4*W/h)/b;
+  const delta=4/Math.PI*Math.sqrt(2*h*W);
+  const source=delta*b*rate/(W*speed),offset=.1*h/b;
+  const alpha=.6,ratio=2.5,k=ratio/(2*alpha*alpha*speed);
+  const aim=[Math.sin(theta),0,Math.cos(theta)];
+  for(const tip of tips){
+   const exposure=Math.max(0,tip.normal[0]*aim[0]+tip.normal[2]*aim[2]);
+   tip.target=settings.speed*exposure;
+  }
+  for(let sample=0;sample<length;sample++,clock++){
+   pressure.fill(0);
+   for(let p=0;p<n;p++){
+    const t=clock-delay[p],base=(p^1)*size;
+    const a=wave[base+(t&mask)],d=wave[base+((t-1)&mask)];
+    const incoming=loss[p]*(a+fraction[p]*(d-a));
+    input[p]=incoming;
+    pressure[junction[p]]+=area[p]*incoming;
+   }
+   for(let j=0;j<pressure.length;j++)pressure[j]*=inv[j];
+   // Equal pressure at a fork, zero total volume flow. Blind ends reflect.
+   for(let p=0;p<n;p++)out[p]=pressure[junction[p]]-input[p];
+   let radiated=0;
+   for(const tip of tips){
+    const p=tip.p,arriving=input[p],mem=tip.memory;
+    const U=tip.u+=(tip.target-tip.u)*.003;
+    const tau=Math.min(1021,rate*W/(.4*Math.max(U,.01)));
+    const lag=Math.floor(tau),v=mem[(clock-lag)&1023];
+    const delayed=v+(tau-lag)*(mem[(clock-lag-1)&1023]-v);
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const noise=(seed/4294967296-.5);
+    const influence=settings.feedback?gain*delayed/Math.max(.5,U):0;
+    const jet=U*(Math.tanh(influence-offset)+Math.tanh(offset));
+    const drive=source*(jet-tip.jet)+.00003*U*noise;
+    tip.jet=jet;
+    // Open-end reflection with high-frequency radiation loss.
+    const reflected=tip.lp+=.65*(arriving-tip.lp);
+    // Solve v + k*v*abs(v) = free for the lossy window.
+    const free=ratio*(drive-reflected-arriving);
+    const velocity=2*free/(1+Math.sqrt(1+4*k*Math.abs(free)));
+    out[p]=arriving+velocity/ratio;
+    const low=1-Math.exp(-2*Math.PI*.42*Math.max(.5,U)/(rate*W));
+    tip.m1+=low*(velocity-tip.m1);tip.m2+=low*(tip.m1-tip.m2);
+    mem[clock&1023]=tip.m2;
+    radiated+=tip.a*velocity/ratio;
+   }
+   for(let p=0;p<n;p++)wave[p*size+(clock&mask)]=out[p];
+   audio[sample]=radiated;
+  }
+  return audio;
+ }
+ // Compensate for large differences in bell area outside the feedback loop.
+ const gain=min(12500,.36/max(1e-8,...tips.map(t=>t.a)));
+ return {render,rate,gain,openings:tips.length};
+}
+// Listen to the simulated outlet flow. Each peak must be a local maximum
+// in this window. A strong single voice cannot fill three target slots.
+function windPeaks(samples){
+ const n=samples.length,x=new Float64Array(n),y=new Float64Array(n);
+ let rms=0;
+ for(let i=0,j=0;i<n;i++){
+  const v=samples[i];rms+=v*v;
+  x[j]=v*(.5-.5*cos(T*i/(n-1)));
+  let bit=n>>1;while(bit&&(j&bit)){j^=bit;bit>>=1}j|=bit;
+ }
+ if(!(rms/n>1e-14))return [];
+ for(let len=2;len<=n;len*=2){
+  for(let k=0;k<len/2;k++){
+   const a=cos(T*k/len),b=-sin(T*k/len);
+   for(let p=k;p<n;p+=len){
+    const q=p+len/2,r=a*x[q]-b*y[q],s=b*x[q]+a*y[q];
+    x[q]=x[p]-r;y[q]=y[p]-s;x[p]+=r;y[p]+=s;
+   }
+  }
+ }
+ const mag=x.subarray(0,n/2);
+ for(let i=0;i<mag.length;i++)mag[i]=hypot(x[i],y[i]);
+ const top=max(...mag),result=[];
+ for(let i=1;i<mag.length-1;i++){
+  const a=mag[i-1],b=mag[i],c=mag[i+1];
+  if(b<top*.035||b<=a||b<c)continue;
+  const offset=.5*log(a/c)/log(a*c/(b*b));
+  result.push({f:(i+(Number.isFinite(offset)?offset:0))*24000/n,level:b/top});
+ }
+ return result.sort((a,b)=>b.level-a.level);
+}
+function chordTest(peaks,target){
+ const matches=target.map(goal=>{
+  let best={value:0};
+  for(const peak of peaks){
+   const cents=1200*Math.log2(peak.f/goal);
+   if(abs(cents)>95)continue;
+   const value=sqrt(peak.level)/(1+(cents/48)**2);
+   if(value>best.value)best={...peak,cents,value};
+  }
+  return best;
+ });
+ return {matches,peaks};
+}
+function judge(samples,target){
+ const end=samples.length;
+ const windows=[end-4096,end].map(i=>chordTest(windPeaks(samples.subarray(i-4096,i)),target));
+ const values=target.map((_,j)=>min(...windows.map(w=>w.matches[j].value)));
+ const score=(values.reduce((a,b)=>a+b,0)/3+min(...values))/2;
+ return {score,windows};
+}
+// Preserved descendant from trial 36384. Only length factors are stored.
+const fieldGenes={"AAAAA":1.172,"AAAAB":0.963,"AAABA":1.024,"AAABBA":1.35,"AAABBB":0.845,"AABAA":0.897,"AABAB":0.941,"AABBA":1.345,"AABBBA":1.259,"AABBBB":1.055,"ABAAA":0.896,"ABAAB":1.197,"ABABA":0.984,"ABABBA":1.146,"ABABBB":0.918,"ABBAA":1.394,"ABBABA":1.483,"ABBABB":1.369,"ABBBA":1.52,"ABBBBA":0.815,"ABBBBB":1.156,"BAAAA":0.68,"BAAAB":0.724,"BAABA":0.755,"BAABBA":1.465,"BAABBB":1.31,"BABAA":1.071,"BABAB":1.325,"BABBA":1.236,"BABBBA":1.177,"BABBBB":0.811,"BBAAA":0.68,"BBAAB":0.94,"BBABA":0.682,"BBABBA":0.942,"BBABBB":1.158,"BBBAA":1.29,"BBBABA":1.308,"BBBABB":1.013,"BBBBA":1.27,"BBBBBA":0.874,"BBBBBB":1.062};
+function chordGoals({root,quality}){
+ const steps={major:[0,4,7],minor:[0,3,7],sus:[0,5,7],cluster:[0,2,4]}[quality];
+ return steps.map(n=>root*2**(n/12));
+}
+// The same axial stretch is used by grow() and by this cheap acoustic
+// preview. Share the untouched branches and skip triangulation during trials.
+function breedingGround(profile,m,dimensions,audio,ancestor,target){
+ const ids=profile.ports.slice(1).map(p=>p.id);
+ function offspring(genes){
+  const edges=profile.edges.map(e=>{
+   const ratio=(genes[e.to]||1)/(ancestor[e.to]||1);
+   return ratio===1?e:{...e,rows:e.rows.map(([d,r])=>[d*ratio,r])};
+  });
+  const pipe=acoustics.instrument({edges,ports:profile.ports},dimensions,audio);
+  return whistleTree(pipe,m);
+ }
+ const wind={speed:audio.jetspeed,gap:audio.gap,angle:audio.wind,feedback:true};
+ let parents=[],generation=0;
+ function child(rnd){
+  const pick=()=>parents[floor(rnd()*parents.length)].genes;
+  const a=parents.length?pick():ancestor,b=parents.length?pick():ancestor;
+  const genes={},wild=generation===0||rnd()<.15;
+  for(const id of ids){
+   let size=(rnd()<.72?a:b)[id]||1;
+   if(wild||rnd()<.16)size+=wild?(rnd()-.39)*.84:(rnd()-.5)*.24;
+   genes[id]=Math.round(1000*clamp(size,.68,1.52))/1000;
+  }
+  return genes;
+ }
+ function select(children){
+  parents=parents.concat(children).sort((a,b)=>b.score-a.score).slice(0,4);
+  generation++;
+  return parents[0];
+ }
+ return {child,select,offspring,wind,target};
+}
+// Schedule the computed samples in short blocks. Retain the waves between
+// blocks, even when the wind, gap or direction changes.
+function playJet(destination){
+ const volume=ctx.createGain(),pan=ctx.createStereoPanner?.();
+ if(pan)volume.connect(pan).connect(destination);else volume.connect(destination);
+ volume.gain.value=0;
+ let pipe,solver,next=0,timer=0,elapsed=0,released=false,lastSpeed=0;
+ const sources=new Set();
+ function adjust(level){volume.gain.setTargetAtTime(.26*level/100,ctx.currentTime,.045)}
+ function tune(){
+  if(pipe!==airPipe){
+   pipe=airPipe;solver=whistleTree(pipe,sourceMesh);
+  }
+  pan?.pan.setTargetAtTime(.6*sin(s.audio.wind*PI/180),ctx.currentTime,.07);
+  adjust(sound.breath);
+ }
+ function feed(){
+  if(released)return;
+  const block=1440;
+  for(let i=0;i<4&&next<ctx.currentTime+.165;i++){
+   const a=s.audio;
+   lastSpeed=a.jetspeed*(a.sweep?.12+.88*sin(PI*elapsed/7)**2:1);
+   const raw=solver.render(block,{angle:a.wind,gap:a.gap,speed:lastSpeed,feedback:a.driver==='jet'});
+   const buffer=ctx.createBuffer(1,block,solver.rate),data=buffer.getChannelData(0);
+   // Fixed listening gain and a bounded output stage outside the feedback loop.
+   for(let j=0;j<block;j++)data[j]=Math.tanh(solver.gain*raw[j]);
+   const source=ctx.createBufferSource();source.buffer=buffer;source.connect(volume);
+   sources.add(source);source.onended=()=>{sources.delete(source);source.disconnect()};
+   next=max(next,ctx.currentTime+.006);
+   source.start(next);next+=buffer.duration;elapsed+=buffer.duration;
+  }
+  timer=setTimeout(feed,24);
+ }
+ tune();feed();
+ return {tune,adjust,speed:()=>lastSpeed,release(){
+  released=true;clearTimeout(timer);
+  volume.gain.setTargetAtTime(0,ctx.currentTime,.009);
+  for(const node of sources)node.stop(ctx.currentTime+.055);
+  setTimeout(()=>{volume.disconnect();pan?.disconnect()},100);
+ }};
+}
+// Analyse the audio sent to the speakers. No pitch estimate feeds the solver.
+function drawSpectrum(meter,windSpeed){
+ if(!scope.clientWidth)return;
+ const {w,h,g}=canvasSize(scope),ny=ctx?ctx.sampleRate/2:24000;
+ const bins=meter?new Float32Array(meter.frequencyBinCount):null;
+ if(bins)meter.getFloatFrequencyData(bins);
+ const hz=bins?ny/bins.length:1,span=4000;
+ const x=f=>9+(w-18)*f/span,H=h-20;
+ g.font='11px system-ui';g.fillStyle='#b1c6be';
+ for(let k=0;k<=4;k++){
+  g.textAlign=k===0?'left':k===4?'right':'center';
+  g.fillText(k===4?'4 kHz':String(k),x(k*1000),h-5);
+  g.fillStyle='#344544';g.fillRect(x(k*1000),3,1,H-3);g.fillStyle='#b1c6be';
+ }
+ if(!bins)return;
+ let peak=0,power=0;
+ for(let i=1;i<bins.length;i++){
+  if(bins[i]>bins[peak])peak=i;
+  power+=10**(bins[i]/10);
+ }
+ g.strokeStyle='#d5f79a';g.lineWidth=1.5;g.beginPath();
+ for(let i=0;i*hz<span;i++)g.lineTo(x(i*hz),H-clamp((bins[i]+94)/75,0,1)*(H-5));
+ g.stroke();
+ const db=bins[peak],share=power>0?10**(db/10)/power:0;
+ liveGoals(bins,hz,db);
+ const frequency=Math.round(peak*hz);
+ const label=db< -96?'Quiet':share<.04?'Broadband':'Peak ≈ '+frequency+' Hz';
+ $('.measured').textContent=label;
+ $('.jetState').textContent=windSpeed===undefined?'Filtered wind':'Jet · '+windSpeed.toFixed(1)+' m/s';
+ if(share>=.04&&db>=-96&&frequency<span){
+  g.fillStyle='#ffba8b';g.beginPath();g.arc(x(frequency),H-clamp((db+94)/75,0,1)*(H-5),3,0,T);g.fill();
+ }
+}
+function playWind(){
+ const meter=ctx.createAnalyser();
+ meter.fftSize=8192;meter.smoothingTimeConstant=.24;meter.connect(ctx.destination);
+ const bank=s.audio.driver==='noise'?playFilteredWind(meter):playJet(meter);
+ const read=()=>drawSpectrum(meter,bank.speed?.());
+ const timer=setInterval(read,115);
+ return {tune:bank.tune,adjust:bank.adjust,release(short){
+  clearInterval(timer);bank.release(short);
+  setTimeout(()=>meter.disconnect(),500);
+  $('.jetState').textContent='Last spectrum';
+ }};
+}
+function playFilteredWind(destination){
+ const air=ctx.createBufferSource(),mix=ctx.createGain(),pan=ctx.createStereoPanner?.();
+ const buffer=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),data=buffer.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+ air.buffer=buffer;air.loop=true;
+ const filters=Array.from({length:4},()=>{
+  const band=ctx.createBiquadFilter(),level=ctx.createGain();
+  band.type='bandpass';level.gain.value=0;
+  air.connect(band).connect(level).connect(mix);return {band,level};
+ });
+ mix.gain.value=0;
+ if(pan)mix.connect(pan).connect(destination);else mix.connect(destination);
+ function adjust(level){mix.gain.setTargetAtTime(.32*level/100,ctx.currentTime,.11)}
+ function tune(){
+  const gain=windLevels(airPipe,peaks,sourceMesh,s.audio.wind);
+  const now=ctx.currentTime;
+  pan?.pan.setTargetAtTime(.72*sin(s.audio.wind*PI/180),now,.07);
+  filters.forEach(({band,level},i)=>{
+   if(peaks[i]){
+    const f=peaks[i].f,q=32+18*i;
+    band.frequency.setTargetAtTime(f,now,.04);
+    band.Q.setTargetAtTime(q,now,.05);
+    level.gain.setTargetAtTime((.07+.93*gain[i])*min(24,sqrt(q*540/f)),now,.08);
+   }else level.gain.setTargetAtTime(0,now,.04);
+  });
+  adjust(sound.breath);
+ }
+ tune();air.start();
+ return {tune,adjust,release(short){
+  const at=ctx.currentTime;mix.gain.setTargetAtTime(0,at,short?.014:.06);
+  air.onended=()=>{air.disconnect();mix.disconnect();pan?.disconnect()};
+  air.stop(at+(short?.12:.42));
+ }};
+}
+function pitchName(f){
+ const pitch=69+12*log(f/440)/Math.LN2,n=Math.round(pitch);
+ const note=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][n%12]+(floor(n/12)-1);
+ const cents=Math.round((pitch-n)*100);
+ return {note,cents:(cents>0?'+':'')+cents+' cents'};
+}
+const breed=$('.breed'),adopt=$('.adopt'),quality=$('.quality'),tonic=$('.tonic'),report=$('.breedingState');
+let search=null,champion=null;
+function showGoals(matches=[]){
+ const boxes=$('.targetNotes');
+ const targets=chordGoals(s.target);
+ if(!boxes.children.length)for(const _ of targets)boxes.append(document.createElement('span'));
+ targets.forEach((f,i)=>{
+  const box=boxes.children[i],m=matches[i];
+  const label=pitchName(f).note+' · '+Math.round(f)+' Hz';
+  if(!box.firstChild)box.append(document.createTextNode(''),document.createElement('strong'));
+  box.firstChild.nodeValue=label;
+  const found=m?.level>=.12;
+  box.lastChild.textContent=found?Math.round(m.f)+' Hz':'—';
+  box.lastChild.classList.toggle('tuned',found&&abs(m.cents)<=30);
+ });
+}
+function liveGoals(bins,hz,db){
+ if(search||s.style!=='shadhavar')return;
+ const peaks=[];
+ if(db>-85)for(let i=1;i<bins.length-1;i++){
+  if(bins[i]<db-19||bins[i]<bins[i-1]||bins[i]<=bins[i+1])continue;
+  peaks.push({f:i*hz,level:10**((bins[i]-db)/20)});
+ }
+ showGoals(chordTest(peaks,chordGoals(s.target)).matches);
+}
+function clearSearch(){
+ search=null;champion=null;adopt.disabled=true;breed.textContent='Evolve';
+ if(s.style!=='shadhavar')return;
+ quality.value=s.target.quality;tonic.value=s.target.root;
+ const problem=s.age<1?'Grow to 100%':s.velvet?'Switch off thickening':
+  s.audio.inlet==='longest'?'Choose connected branches':!airPipe?'Open a branch':
+  !s.audio.jetspeed?'Increase jet speed':s.audio.driver!=='jet'?'Select Jet feedback':
+  s.audio.sweep?'Turn off Gust':'';
+ breed.disabled=!!problem;
+ report.textContent=problem?problem+' to evolve':s.lineage?'Descendant · target above, live peaks below':'Ancestor · target above, live peaks below';
+ showGoals();
+}
+tonic.onchange=quality.onchange=()=>{
+ s.target={root:+tonic.value,quality:quality.value};clearSearch();save();
+};
+// Interruptible trials yield between audio blocks so the user can stop,
+// rotate the specimen, or switch studies without a stale winner appearing.
+async function breedCrown(){
+ if(search){search.stop=true;return}
+ if(playing||geometry||!airPipe||breed.disabled)return;
+ hush();clearSearch();
+ const trial=search={stop:false},ancestor=s.lineage||{},goals=chordGoals(s.target);
+ const garden=breedingGround(airProfile,sourceMesh,{...sound},copy(s.audio),ancestor,goals);
+ breed.textContent='Stop';
+ let tried=0,original,deadline=performance.now()+12;
+ const assess=async genes=>{
+  const solver=garden.offspring(genes),samples=new Float32Array(12000);
+  for(let i=0;i<samples.length;i+=600){
+   if(performance.now()>=deadline){
+    await new Promise(resolve=>setTimeout(resolve,1));deadline=performance.now()+12;
+    if(search!==trial||trial.stop)return null;
+   }
+   samples.set(solver.render(600,garden.wind),i);
+  }
+  tried++;
+  return {genes,...judge(samples,goals)};
+ };
+ const pct=x=>Math.round(x.score*100);
+ try{
+  for(let gen=1;gen<=6;gen++){
+   const cohort=[];
+   for(let j=0;j<6;j++){
+    report.textContent='Generation '+gen+' / 6 · '+tried+' tested'+(champion?' · best '+pct(champion)+'% fit':'');
+    let genes=garden.child(Math.random);
+    if(gen===1&&j===0)genes=ancestor;
+    if(gen===1&&j===1)genes=Object.fromEntries(Object.keys(genes).map(id=>[id,fieldGenes[id]||1]));
+    const child=await assess(genes);
+    if(search!==trial)return;
+    if(!child)break;
+    original??=child;cohort.push(child);
+    if(!champion||child.score>champion.score){
+     champion=child;showGoals(child.windows.at(-1).matches);
+    }
+   }
+   if(trial.stop)break;
+   garden.select(cohort);
+  }
+  if(search!==trial)return;
+  const improved=champion&&champion.score>original.score;
+  report.textContent=!champion?'Search stopped':tried+' tested · fit '+pct(original)+'% → '+pct(champion)+'%'+
+   (improved?' · best trial':' · no gain');
+  adopt.disabled=!improved;
+ }finally{
+  if(search===trial){search=null;breed.textContent='Evolve'}
+ }
+}
+breed.onclick=breedCrown;
+function hearLineage(genes,field=false){
+ hush();stop();record();
+ if(field){
+  reset('shadhavar');
+  Object.assign(sound,{cm:5,wall:2.5,drill:8});
+ }
+ if(genes)s.lineage={...genes};else delete s.lineage;
+ sync();request();save();
+ // Commit the new mesh before opening the audio stream.
+ cancelAnimationFrame(frame);render(performance.now());
+ startNote(windNote);
+}
+$('.specimen').onclick=()=>hearLineage(fieldGenes,true);
+$('.original').onclick=()=>hearLineage(null);
+adopt.onclick=()=>{if(champion)hearLineage(champion.genes)};
+function showNote(){
+ const mode=peaks[shown];
+ const wind=activeWind();
+ pressed(gust,wind);gust.textContent=wind?'Stop wind':'Play wind';
+ gust.disabled=!canPlay(windNote);
+ bearing.value=s.audio.wind;
+ bearing.nextElementSibling.textContent=s.audio.wind+'°';
+ bearing.setAttribute('aria-valuetext',abs(s.audio.wind)+' degrees '+(s.audio.wind<0?'left':s.audio.wind>0?'right':'on axis'));
+ padList.forEach((pad,i)=>pressed(pad,i===active));
+ const f=mode?.f*(s.audio.partial||1);
+ $('.mode').textContent=active===chord?'Chord · '+tones(chord).length+' voices':mode?(s.audio.partial>1?'Partial '+s.audio.partial:'Mode '+(shown+1))+' · '+f.toFixed(1)+' Hz':'';
+ $('.offset').textContent=active===chord?'Trace · first mode':mode?pitchName(f).cents:'';
+ $('.voice').textContent=active>=0?(sustain.checked?'Playing · Tap again to stop':'Blowing · Slide to switch'):
+  !peaks.length?($('.openCount').textContent==='All closed'&&s.style&&s.audio.inlet!=='longest'?'Open an outlet':'Grow longer or increase scale'):sustain.checked?'Tap to play · Tap again to stop':'Hold a note · Slide to switch';
+ if(wind){
+  $('.mode').textContent=mode?'Reference mode 1':'';
+  $('.offset').textContent='Bore preview';
+  $('.voice').textContent='Tap a pitch to switch to notes';
+ }
+ drawBore();
+}
+function drawBore(){
+ if(tab!=='instrument'||!boreCanvas.clientWidth)return;
+ const {w,h,g}=canvasSize(boreCanvas),mode=peaks[shown];
+ if(!airPipe||!mode)return;
+ const n=airPipe.radii.length-1,cy=h*.5,limit=max(...airPipe.radii);
+ const x=i=>12+(w-24)*(airPipe.positions?.[i]??i/n),y=i=>.39*h*airPipe.radii[i]/limit;
+ const [pr,pi]=mode.trace[airPipe.root?.children[0].start??0],phase=(active<0?0:performance.now()*.006)-atan2(pi,pr);
+ const pressure=mode.trace.map(([a,b])=>a*cos(phase)-b*sin(phase));
+ if(active>=0&&!pressureFrame)pressureFrame=requestAnimationFrame(()=>{pressureFrame=0;drawBore()});
+ if(airPipe.line){
+  const [tube,horn]=airPipe.line;
+  const p=pressure.slice(tube.start).concat(pressure.slice(0,horn.radii.length));
+  pressure.splice(0,pressure.length,...p);
+  g.fillStyle='#57d7ba24';g.fillRect(x(0),0,x(tube.squares.length)-x(0),h);
+ }
+ if(airPipe.order&&!airPipe.side&&!airPipe.line){
+  const {order,root,length}=airPipe,leaves=order.filter(e=>!e.children.length);
+  const label=id=>id==='@'?'Root':id||'Tip';
+  const wide=leaves.length<=8;
+  const W=w-(wide?63:16);
+  for(const e of order){
+   e.y=e.children.length?e.children.reduce((sum,c)=>sum+c.y,0)/e.children.length:(leaves.indexOf(e)+.5)*h/leaves.length;
+   e.x=12+W*e.distance/length;
+  }
+  g.lineCap='round';g.font='11px system-ui';g.textBaseline='middle';
+  if(airPipe.hose){
+   g.fillStyle='#57d7ba24';g.fillRect(12,0,W*airPipe.hose/length,h);
+  }
+  for(const e of order){
+   if(e===root)continue;
+   const p=e.parent,n=e.squares.length;
+   for(let j=0;j<n;j++){
+    const level=pressure[e.start+j];
+    g.lineWidth=clamp(e.radii[j]*390,1.8,9);
+    g.strokeStyle=level>=0?'#d5f79a':'#82c8ff';g.globalAlpha=.32+.68*abs(level);
+    g.beginPath();for(const t of [j/n,(j+1)/n])g.lineTo(p.x+t*(e.x-p.x),p.y+t*(e.y-p.y));g.stroke();
+   }
+   g.globalAlpha=1;
+   if(!e.children.length){
+    g.fillStyle=e.shut?'#ff9879':'#f4f4e9';
+    if(wide)g.fillText(label(e.id),e.x+7,e.y);
+    if(e.shut)g.fillRect(e.x-2,e.y-5,4,10);
+    else{g.beginPath();g.arc(e.x,e.y,3,0,T);g.fill()}
+   }
+  }
+  g.fillStyle='#ffba8b';g.beginPath();g.arc(root.x,root.y,5,0,T);g.fill();
+  return;
+ }
+ if(airPipe.side){
+  const [back,bell]=airPipe.root.children;
+  const p=airPipe.radii.map((_,i)=>{
+   const j=airPipe.side,e=i<j?back:bell,t=i<j?1-i/j:(i-j)/(n-j);
+   return pressure[e.start+Math.round(t*e.squares.length)];
+  });
+  pressure.splice(0,pressure.length,...p);
+ }
+ const path=()=>{
+  g.beginPath();
+  for(let i=0;i<=n;i++)g.lineTo(x(i),cy-y(i));
+  for(let i=n;i>=0;i--)g.lineTo(x(i),cy+y(i));
+  g.closePath();
+ };
+ g.save();path();g.clip();
+ for(let i=0;i<n;i++){
+  g.fillStyle=pressure[i]>0?'#c5f78b':'#82c8ff';
+  g.globalAlpha=.07+.46*abs(pressure[i]);
+  g.fillRect(Math.round(x(i)),0,Math.round(x(i+1))-Math.round(x(i)),h);
+ }
+ g.restore();
+ g.strokeStyle='#e7c599';g.lineWidth=1.6;
+ for(const side of [-1,1]){
+  g.beginPath();for(let i=0;i<=n;i++)g.lineTo(x(i),cy+side*y(i));g.stroke();
+ }
+ g.setLineDash([3,5]);g.strokeStyle='#b1c6be88';g.lineWidth=1;g.beginPath();g.moveTo(x(0),cy);g.lineTo(x(n),cy);g.stroke();g.setLineDash([]);
+ g.beginPath();for(let i=0;i<=n;i++)g.lineTo(x(i),cy-pressure[i]*h*.38);
+ g.strokeStyle='#d5f79a';g.lineWidth=2;g.stroke();
+ const mouth=airPipe.side||0;
+ g.beginPath();g.arc(x(mouth),cy-pressure[mouth]*h*.38,4,0,T);g.fillStyle='#ffba8b';g.fill();
+}
+function routeControls(){
+ const a=s.audio,branching=!!airProfile.edges;
+ const choices=branching?[...airProfile.ports,{id:'longest',name:'Longest path only'}]:[];
+ const key=JSON.stringify(choices);
+ if(key!==inlet.dataset.list){
+  inlet.dataset.list=key;
+  inlet.replaceChildren(...choices.map(p=>new Option(p.name,p.id)));
+ }
+ inlet.closest('label').hidden=!branching;
+ inlet.value=choices.some(p=>p.id===a.inlet)?a.inlet:'@';
+ const network=branching&&a.inlet!=='longest';
+ $('.outlets').hidden=!network;
+ $('.sideport').hidden=branching;
+ site.value=a.position;site.nextElementSibling.textContent=a.position?a.position+'%':'Tip';
+ hoseControl.value=a.hose;
+ hoseControl.nextElementSibling.textContent=a.hose?a.hose+' cm':'Off';
+ hoseControl.setAttribute('aria-valuetext',a.hose?a.hose+' centimetres':'Off');
+ const outlets=network?airProfile.ports.filter(p=>p.id!==inlet.value):[];
+ const list=JSON.stringify(outlets);
+ if(ports.dataset.list!==list){
+  ports.dataset.list=list;
+  ports.replaceChildren(...outlets.map(p=>{
+   const el=document.createElement('button');el.type='button';
+   const number=s.style==='shadhavar'&&p.name.match(/Opening (\d+)$/);
+   el.textContent=number?number[1]:p.id==='@'?'Root':p.id||'Tip';el.setAttribute('aria-label',p.name+' outlet');
+   el.onclick=()=>{
+    const closed=s.audio.closed;
+    if(closed.includes(p.id))closed.splice(closed.indexOf(p.id),1);else closed.push(p.id);
+    updateSound();request(false);save();
+   };
+   return el;
+  }));
+ }
+ let count=0;
+ outlets.forEach((p,i)=>{
+  const open=!a.closed.includes(p.id);if(open)count++;
+  pressed(ports.children[i],open);
+ });
+ $('.openCount').textContent=count?count+' of '+outlets.length:outlets.length?'All closed':'';
+ $('.boretype').textContent=network?(s.style==='shadhavar'?'Crown · connected bores':'One antler · connected bores'):a.position&&!branching?'Side inlet · sealed tip':airProfile.type;
+ $('.pathlength').textContent=airPipe?(network||airPipe.hose&&!airPipe.line?'Max ':'')+((airPipe.full||airPipe.length)*100).toFixed(1)+' cm':outlets.length&&!count?'Sealed':'Too short';
+ $('.throat').textContent=airPipe?(airPipe.side?'Local bore Ø ':'Inlet Ø ')+(airPipe.radii[airPipe.side||0]*2000).toFixed(1)+' mm':'';
+ const graph=network||airPipe?.hose&&!airPipe.line;
+ $('.bell').textContent=!airPipe?'':graph?airPipe.opens+' open':'Bell Ø '+(airPipe.radii.at(-1)*2000).toFixed(1)+' mm';
+ $('.legend').textContent=(a.hose?'Teal · 12 mm hose / ':'')+(graph?'Orange inlet · White outlets · Red caps · Slow pressure wave':'Orange inlet · Gold bore · Green pressure (slowed)');
+ boreCanvas.setAttribute('aria-label',(a.hose?a.hose+' cm hose. ':'')+(network?'Pressure across the connected branches, supplied from '+inlet.selectedOptions[0].textContent:'Pressure along the bore, inlet at '+(branching?0:a.position)+' percent'));
+}
+function updateSound(){
+ clearTimeout(airTimer);
+ if(!mesh)return;
+ lastCalc=performance.now();
+ if(sourceMesh!==mesh){sourceMesh=mesh;airProfile=acoustics.profile(mesh)}
+ airPipe=acoustics.instrument(airProfile,sound,s.audio);peaks=acoustics.modes(airPipe);
+ clearSearch();
+ routeControls();
+ jetControls();
+ if(!activeWind()){
+  drawSpectrum(null);
+  $('.jetState').textContent=airProfile.edges&&s.audio.inlet!=='longest'?'Wind across branches':'Wind relative to bell';
+  $('.measured').textContent=airPipe?'Ready':$('.openCount').textContent==='All closed'?'Sealed':'Too short';
+ }
+ updatePitches();
+}
+function updatePitches(){
+ const maxH=peaks.length?min(48,floor(9200/peaks[0].f)):1;
+ if(peaks.length&&s.audio.partial>maxH)s.audio.partial=0;
+ const last=max(maxH,s.audio.partial);
+ while(listen.options.length>last+1)listen.remove(listen.options.length-1);
+ while(listen.options.length<=last){
+  const i=listen.options.length;listen.add(new Option('Harmonic '+i+' · solo',String(i)));
+ }
+ listen.value=s.audio.partial;
+ const bank=peaks.filter(p=>p.f*(s.audio.partial||1)<=9200);
+ const shifts=bank.slice(1).map(p=>'+'+(12*Math.log2(p.f/bank[0].f)).toFixed(2));
+ $('.intervals').textContent=shifts.length?'Semitones from first · '+shifts.join('  /  '):'';
+ padList.forEach((pad,i)=>{
+  if(i===chord){
+   pad.disabled=bank.length<2;pad.firstChild.textContent='Chord';pad.lastChild.textContent=bank.length+' notes';
+   pad.setAttribute('aria-label','Play all '+bank.length+' available resonances together');return;
+  }
+  const p=bank[i],f=p?.f*(s.audio.partial||1),hz=p?Math.round(f)+' Hz':'',note=p?pitchName(f).note:'–';
+  pad.disabled=!p;pad.firstChild.textContent=note;pad.lastChild.textContent=hz;
+  pad.setAttribute('aria-label','Mode '+(i+1)+(p?', '+note+', '+hz:', out of range'));
+ });
+ if(shown>=bank.length)shown=0;
+ if(voice){
+  if(!canPlay(active))hush();
+  else voice.tune();
+ }
+ showNote();
+}
+inlet.onchange=()=>{s.audio.inlet=inlet.value;updateSound();request(false);save()};
+site.oninput=()=>{s.audio.position=site.valueAsNumber;updateSound()};
+site.onchange=save;
+hoseControl.oninput=()=>{
+ s.audio.hose=hoseControl.valueAsNumber;
+ updateSound();
+ if(head==='hose')request(false);
+};
+hoseControl.onchange=save;
+listen.onchange=()=>{s.audio.partial=Number(listen.value);updatePitches();save()};
+function soundControls(){
+ for(const [k,suffix] of Object.entries({cm:' cm/u',drill:' mm',wall:' mm',breath:'%'})){
+  const el=$('.'+k);
+  if(el.valueAsNumber!==sound[k])el.value=sound[k];
+  el.nextElementSibling.textContent=sound[k]+suffix;
+ }
+}
+for(const name of Object.keys(sound)){
+ const el=$('.'+name);
+ el.oninput=()=>{
+  sound[name]=el.valueAsNumber;soundControls();
+  if(name==='breath')voice?.adjust(sound.breath);else updateSound();
+ };
+ el.onchange=save;
+}
+function hush(short=true){
+ const wind=activeWind();
+ clearTimeout(deadline);
+ voice?.release(short);voice=null;active=-1;keyPointer=null;keyboardNote='';
+ showNote();
+ if(wind)request(false);
+}
+function unavailable(){
+ hush();$('.voice').textContent='Audio unavailable in this browser';
+}
+function startNote(i,sliding=false){
+ if(search)clearSearch();
+ if(sourceMesh!==mesh)updateSound();
+ if(!canPlay(i))return;
+ if(active===i){
+  if(!sliding&&sustain.checked)hush();
+  return;
+ }
+ try{
+  if(!ctx||ctx.state==='closed')ctx=new (window.AudioContext||window.webkitAudioContext)();
+  if(ctx.state!=='running')ctx.resume().catch(unavailable);
+  voice?.release(true);
+  const wind=activeWind()||i===windNote;
+  active=i;shown=i>=chord?0:i;voice=activeWind()?playWind():playBank();showNote();
+  if(wind)request(false);
+  clearTimeout(deadline);deadline=setTimeout(hush,30000);
+ }catch(err){unavailable()}
+}
+gust.onclick=()=>{if(activeWind())hush(false);else startNote(windNote)};
+bearing.oninput=()=>{
+ s.audio.wind=bearing.valueAsNumber;clearSearch();
+ if(activeWind()){voice.tune();request(false)}
+ showNote();
+};
+bearing.onchange=save;
+function endNote(){if(!sustain.checked&&!activeWind())hush(false)}
+pads.onpointerdown=e=>{
+ const i=padList.indexOf(e.target.closest('button'));
+ if(i<0||e.button!==0||keyPointer!==null||!tones(i).length)return;
+ e.preventDefault();pads.setPointerCapture(e.pointerId);keyPointer=e.pointerId;
+ startNote(i);
+};
+pads.onpointermove=e=>{
+ if(e.pointerId!==keyPointer)return;
+ const box=pads.getBoundingClientRect();
+ const i=clamp(floor(padList.length*(e.clientX-box.left)/box.width),0,chord);
+ if(i!==active)startNote(i,true);
+};
+pads.onpointerup=pads.onlostpointercapture=pads.onpointercancel=e=>{
+ if(e.pointerId!==keyPointer)return;
+ keyPointer=null;
+ if(e.type==='pointercancel')hush();else endNote();
+};
+pads.oncontextmenu=e=>e.preventDefault();
+root.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){hush();return}
+ if(e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='SELECT')return;
+ const i=/^[1-5]$/.test(e.key)?Number(e.key)-1:[' ','Enter'].includes(e.key)?padList.indexOf(e.target):-1;
+ if(i<0)return;
+ e.preventDefault();
+ if(e.repeat)return;
+ keyboardNote=e.key;startNote(i);
+});
+window.addEventListener('keyup',e=>{if(e.key===keyboardNote){keyboardNote='';endNote()}});
+sustain.onchange=()=>{if(!sustain.checked)hush();else showNote()};
+window.addEventListener('blur',()=>hush());
+window.addEventListener('pagehide',()=>hush());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
+function request(rebuild=true){geometry=geometry||rebuild;if(!frame)frame=requestAnimationFrame(render)}
+function stop(){playing=false;$('.grow').textContent='Grow'}
+function start(){if(s.age>=(s.style?1:1.6))s.age=0;playing=true;stamp=performance.now();$('.grow').textContent='Pause';request()}
+$('.grow').onclick=()=>{if(playing){stop();save()}else start()};
+$('.replay').onclick=()=>{s.age=0;start()};
+time.oninput=()=>{stop();s.age=time.valueAsNumber/100;request()};
+time.onchange=save;
+function render(now){
+ frame=0;
+ if(playing){
+  const limit=s.style?1:1.6;
+  s.age=min(limit,s.age+clamp((now-stamp)/(s.style?11500:8400),0,s.guard?.012:.035));stamp=now;geometry=true;
+  if(s.age>=limit){stop();save()}
+ }
+ if(geometry){
+  if(s.style){mesh=recursive.evaluate();syncBranches()}
+  else{mesh=makeMesh();mesh.hit=collision(mesh)}
+  geometry=false;
+  const count=s.style?mesh.state.points*(s.pair?2:1):loops(mesh);
+  const tip=s.style==='shadhavar'?'outlet':'point';
+  const label=s.style?(mesh.state.live?mesh.state.live*(s.pair?2:1)+' growing':count+' '+tip+(count===1?'':'s')):count+(count===1?' rim':' rims');
+  $('.rims').textContent=$('.peak').textContent=label;
+  $('.length').textContent=mesh.length.toFixed(2);$('.area').textContent=mesh.area.toFixed(2);
+  if(mesh.hit&&s.guard&&playing){stop();save()}
+  const state=mesh.hit?(s.guard?'Crossing · paused':'Crossing'):'No crossing';
+  const node=$('.status');if(node.textContent!==state)node.textContent=state;
+  node.dataset.hit=String(!!mesh.hit);
+  $('.grow').disabled=!!mesh.hit&&s.guard;
+  time.value=Math.round(s.age*100);$('.transport output').textContent=time.value+'%';time.setAttribute('aria-valuetext',time.value+' percent');
+  view.setAttribute('aria-label',study.selectedOptions[0].textContent+(head?' on '+$('.head').selectedOptions[0].textContent+' model':'')+'. '+label+'. '+state+'. Drag or use arrow keys to rotate. Pinch or use plus and minus to zoom. Two fingers or shift-drag to pan.');
+ }
+ $('.magnification').textContent=Math.round(zoom*100)+'%';
+ $('.out').disabled=zoom<=.4;$('.in').disabled=zoom>=6;
+ soundControls();
+ if(sourceMesh!==mesh){
+  if(!playing||performance.now()-lastCalc>75)updateSound();
+  else{clearTimeout(airTimer);airTimer=setTimeout(updateSound,80)}
+ }else drawBore();
+ drawModel(mesh);drawMap();drawWheel();drawCoat();
+ if(playing)request();
+}
+if(!restore(window.openai?.widgetState?.privateContent))reset('shadhavar');
+window.addEventListener('openai:set_globals',e=>{const v=e.detail?.globals?.widgetState?.privateContent;if(!playing&&v)restore(v)});
+new ResizeObserver(()=>request(false)).observe(root);
+})();
+</script>
+</div>

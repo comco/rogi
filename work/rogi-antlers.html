@@ -1,0 +1,337 @@
+<div id="rogi-antlers">
+<style>
+#rogi-antlers{--fg:#f0f3e9;--soft:#b1c7c1;--lime:#d4f698;--apricot:#ffb684;--line:#344945;background:#101b1c;color:var(--fg);font:14px/1.36 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-radius:20px;container-type:inline-size;overflow:hidden;color-scheme:dark;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none}
+#rogi-antlers *{box-sizing:border-box}
+#rogi-antlers .ra-head,#rogi-antlers .ra-line{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#rogi-antlers .ra-head{padding:14px 17px 9px}
+#rogi-antlers .ra-head i{font:italic 28px Georgia,serif;letter-spacing:-1px}
+#rogi-antlers .ra-head small{color:var(--soft);font-size:13px;margin-left:10px}
+#rogi-antlers .ra-state{color:var(--lime);font-size:13px}
+#rogi-antlers .ra-grid{display:grid;grid-template-columns:1.03fr 1fr}
+#rogi-antlers .ra-view{position:relative;min-width:0;background:radial-gradient(ellipse,#314843,transparent 71%)}
+#rogi-antlers .ra-view:before{content:'';position:absolute;inset:0;background:radial-gradient(circle,#d2ecdc26 .85px,transparent 1px) center / 19px 19px;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);pointer-events:none}
+#rogi-antlers canvas{display:block;width:100%;position:relative}
+#rogi-antlers .ra-model{height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}
+#rogi-antlers .ra-model:active{cursor:grabbing}
+#rogi-antlers .ra-turn{position:absolute;bottom:7px;left:14px;font-size:12px;color:var(--soft);pointer-events:none}
+#rogi-antlers .ra-field{margin:4px 14px 10px 0;padding:12px 14px;background:#172728;border-radius:14px;min-width:0}
+#rogi-antlers .ra-line{font-size:12px;color:var(--soft)}
+#rogi-antlers .ra-line b{color:var(--fg);font-size:13px;font-weight:500}
+#rogi-antlers .ra-line .ra-mid{color:var(--lime)}
+#rogi-antlers .ra-line .ra-cut{color:var(--apricot)}
+#rogi-antlers .ra-section{height:clamp(124px,22cqw,180px)}
+#rogi-antlers .ra-plot{height:103px}
+#rogi-antlers .ra-controls{padding:8px 16px 13px;border-top:1px solid var(--line)}
+#rogi-antlers .ra-buttons{display:flex;gap:5px;margin:2px 0 11px}
+#rogi-antlers button{border:1px solid transparent;background:#223435;border-radius:12px;color:var(--fg);font:inherit;font-size:13px;padding:0 6px;min-height:44px;flex:1;touch-action:manipulation;cursor:pointer}
+#rogi-antlers button[aria-pressed=true]{border-color:var(--lime);background:#304432;color:var(--lime)}
+#rogi-antlers .ra-play{background:var(--lime);color:#18261c;font-weight:600;flex:.84}
+#rogi-antlers .ra-play:before{content:'';display:inline-block;margin-right:6px;border:5px solid transparent;border-left:8px solid currentColor;border-right:0}
+#rogi-antlers .ra-play.running:before{height:10px;width:3px;border:solid currentColor;border-width:0 3px}
+#rogi-antlers .ra-cut:before{content:'';display:inline-block;width:17px;border-top:2px dashed currentColor;vertical-align:middle;margin-right:5px}
+#rogi-antlers .ra-adjust{display:grid;grid-template-columns:1.2fr 1fr;gap:26px}
+#rogi-antlers input{width:100%;height:44px;margin:0;accent-color:var(--lime);touch-action:none;cursor:pointer;display:block}
+#rogi-antlers .ra-level{accent-color:var(--apricot)}
+#rogi-antlers output{font-size:14px;color:var(--lime)}
+#rogi-antlers .ra-level-value{color:var(--apricot)}
+#rogi-antlers .ra-threshold{color:var(--soft);font-size:12px;text-align:center;padding:1px 0 3px}
+#rogi-antlers :focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+@container(max-width:540px){
+ #rogi-antlers .ra-grid{grid-template-columns:100%}
+ #rogi-antlers .ra-view{height:clamp(212px,62cqw,265px)}
+ #rogi-antlers .ra-field{margin:6px 10px;padding:9px 12px}
+ #rogi-antlers .ra-section{height:clamp(88px,26cqw,128px)}
+ #rogi-antlers .ra-plot{height:76px}
+ #rogi-antlers .ra-controls{padding:7px 10px 10px}
+ #rogi-antlers .ra-adjust{gap:14px;grid-template-columns:1.08fr 1fr}
+ #rogi-antlers button{font-size:12px;padding:0 3px}
+ #rogi-antlers .ra-head{padding:10px 12px 3px}
+ #rogi-antlers .ra-head small{font-size:12px;margin-left:6px}
+}
+@container(max-width:355px){
+ #rogi-antlers .ra-head small{display:none}
+ #rogi-antlers .ra-buttons{gap:3px}
+ #rogi-antlers .ra-adjust{gap:9px}
+ #rogi-antlers .ra-line b,#rogi-antlers .ra-line output{font-size:12px}
+}
+</style>
+<div class="ra-head"><div><i>Rogi</i><small>Antler fork</small></div><div class="ra-state" role="status"></div></div>
+<div class="ra-grid">
+ <div class="ra-view">
+  <canvas class="ra-model" tabindex="0" role="img" aria-label="Antler fork. Drag or use arrow keys to rotate."></canvas>
+  <div class="ra-turn">Drag to turn</div>
+ </div>
+ <div class="ra-field">
+  <div class="ra-line"><b>Tip from above</b><span>● Activity peaks</span></div>
+  <canvas class="ra-section" role="img" aria-label="Growth field across the tip"></canvas>
+  <div class="ra-line"><b>Activity across the tip</b><span class="ra-mid"></span></div>
+  <canvas class="ra-plot" role="img" aria-label="Activity through the middle of the tip and cutoff"></canvas>
+  <div class="ra-line"><span>Left</span><span class="ra-cut">Growth cutoff</span><span>Right</span></div>
+ </div>
+</div>
+<div class="ra-controls">
+ <div class="ra-buttons">
+  <button type="button" class="ra-play">Grow</button>
+  <button type="button" data-step="0">One peak</button>
+  <button type="button" data-step="1">Two peaks</button>
+  <button type="button" data-step="2">Fork</button>
+ </div>
+ <div class="ra-adjust">
+  <label><span class="ra-line"><b>Spacing</b><output class="ra-space-value"></output></span>
+   <input type="range" min="0" max="650" step="1" value="560" class="ra-space" aria-label="Spacing in standard deviations"></label>
+  <label><span class="ra-line"><b>Cutoff</b><output class="ra-level-value"></output></span>
+   <input type="range" min="30" max="95" step="1" value="70" class="ra-level" aria-label="Growth cutoff relative to one source"></label>
+ </div>
+ <div class="ra-threshold"></div>
+</div>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('rogi-antlers'),$=q=>root.querySelector(q);
+const model=$('.ra-model'),section=$('.ra-section'),plot=$('.ra-plot'),space=$('.ra-space'),level=$('.ra-level'),play=$('.ra-play');
+const stages=[...root.querySelectorAll('[data-step]')];
+const {sin,cos,exp,sqrt,log,abs,min,max,PI,hypot}=Math,clamp=(n,a,b)=>min(b,max(a,n));
+let d=5.6,c=.70,yaw=.20,pitch=.42,playing=false,stamp=0,frame=0;
+const activity=(x,s)=>exp(-.5*(x-s/2)**2)+exp(-.5*(x+s/2)**2);
+const split=()=>sqrt(8*log(2/c));
+function peak(s){
+ if(s<=2)return 0;
+ let lo=0,hi=s/2;
+ for(let k=0;k<36;k++){
+  const m=(lo+hi)/2;
+  if(s/2*Math.tanh(m*s/2)>m)lo=m;else hi=m;
+ }
+ return (lo+hi)/2;
+}
+// The cross section is exactly the superlevel set of the sum of two
+// unit Gaussians. Solve its inner and outer intercepts by bisection.
+function bounds(s){
+ const p=peak(s);
+ let a=p,b=s/2+3;
+ for(let k=0;k<22;k++){const m=(a+b)/2;if(activity(m,s)>c)a=m;else b=m}
+ const outer=(a+b)/2;
+ if(s<=split())return [0,outer];
+ a=0;b=p;
+ for(let k=0;k<22;k++){const m=(a+b)/2;if(activity(m,s)<c)a=m;else b=m}
+ return [(a+b)/2,outer];
+}
+function size(canvas){
+ const w=canvas.clientWidth,h=canvas.clientHeight,r=min(2,window.devicePixelRatio||1);
+ const W=Math.round(w*r),H=Math.round(h*r);
+ if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+ const g=canvas.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+ return {w,h,W,H,g,r};
+}
+function dot(g,x,y,rad){
+ g.beginPath();g.arc(x,y,rad,0,2*PI);g.fillStyle='#fffbec';g.fill();g.strokeStyle='#182a27';g.lineWidth=1.5;g.stroke();
+}
+function drawField(){
+ const {w,h,W,H,g,r}=size(section);if(!W||!H)return;
+ const image=g.createImageData(W,H),v=image.data;
+ const scale=min((w-8)/10.25,(h-7)/4.3),sx=x=>w/2+x*scale;
+ const p=peak(d),peaks=p?[-p,p]:[0];
+ for(let i=0;i<W;i++){
+  const x=(i/r-w/2)/scale,a=activity(x,d);
+  for(let j=0;j<H;j++){
+   const y=(j/r-h/2)/scale,f=a*exp(-.5*y*y),q=(j*W+i)*4;
+   const light=min(1,f/1.65),inside=f>=c;
+   v[q]=20+40*light+(inside?95*light:0);
+   v[q+1]=65+137*light+(inside?24:0);
+   v[q+2]=72+75*light;
+   v[q+3]=255*min(1,1.3*f);
+  }
+ }
+ g.putImageData(image,0,0);
+ const [lo,hi]=bounds(d);
+ g.strokeStyle='#d4f698';g.lineWidth=1.8;
+ const halves=lo>0?[[lo,hi],[-hi,-lo]]:[[-hi,hi]];
+ for(const [a,b] of halves){
+  g.beginPath();
+  for(let k=0;k<=200;k++){
+   const theta=k*PI/100,x=(b+a)/2+(b-a)*cos(theta)/2;
+   const y=Math.sign(sin(theta))*sqrt(max(0,2*log(activity(x,d)/c)));
+   g.lineTo(sx(x),h/2-y*scale);
+  }
+  g.closePath();g.stroke();
+ }
+ g.strokeStyle='#ffffff77';g.lineWidth=1;g.setLineDash([3,5]);
+ g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();g.setLineDash([]);
+ for(const x of peaks)dot(g,sx(x),h/2,4.2);
+ const chart=size(plot),ctx=chart.g,bottom=chart.h-4,Y=a=>bottom-(chart.h-10)*a/2;
+ ctx.strokeStyle='#456360';ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(0,bottom);ctx.lineTo(w,bottom);ctx.moveTo(w/2,3);ctx.lineTo(w/2,bottom);ctx.stroke();
+ const line=new Path2D();
+ for(let i=0;i<=w;i++)line.lineTo(i,Y(activity((i-w/2)/scale,d)));
+ ctx.lineWidth=2;ctx.strokeStyle='#d4f698';ctx.stroke(line);
+ line.lineTo(w,bottom);line.lineTo(0,bottom);line.closePath();
+ ctx.fillStyle='#89cc8c24';ctx.fill(line);
+ ctx.strokeStyle='#ffb684';ctx.lineWidth=1.6;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(0,Y(c));ctx.lineTo(w,Y(c));ctx.stroke();ctx.setLineDash([]);
+ for(const x of peaks)dot(ctx,sx(x),Y(activity(x,d)),3.6);
+ const mid=activity(0,d),relative=Math.round(100*mid);
+ $('.ra-mid').textContent='Center '+relative+'%';
+ plot.setAttribute('aria-label','Center activity '+relative+' percent of a single source. Cutoff '+Math.round(c*100)+' percent.');
+ section.setAttribute('aria-label',peaks.length+' activity peaks and '+halves.length+' connected tip regions.');
+}
+// Stack the contours from smallest spacing (base) to current spacing (tip).
+// Both sides share a center seam until the middle falls below the cutoff.
+function drawModel(){
+ const {g,W,H,r}=size(model);if(!W||!H)return;
+ const img=g.createImageData(W,H),pixels=img.data,zbuf=new Float32Array(W*H).fill(-Infinity);
+ const cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch);
+ const steps=96,rows=118,heights=[];
+ const Ht=1.45+1.57*d;
+ const neck=split();
+ for(let j=0;j<=rows;j++)heights.push(j*Ht/rows);
+ if(d>neck)heights.push(neck*1.57+1.45);
+ heights.sort((a,b)=>a-b);
+ const scale=min(W/(5.2+.95*d),H/(Ht+3.1));
+ const points=[];
+ let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+ function vertex(x,y,z,shade){
+  const u=x*cy-y*sy,v=x*sy+y*cy;
+  const X=u*scale,Y=(v*sp-z*cp)*scale,Z=v*cp+z*sp;
+  left=min(left,X);right=max(right,X);top=min(top,Y);bottom=max(bottom,Y);
+  return [X,Y,Z,shade];
+ }
+ for(const z of heights){
+  const s=max(0,(z-1.45)/1.57),[a,b]=bounds(s),pair=[];
+  const bend=.072*s*s-.15*s,foot=1+.09*exp(-((z-.24)**2)/.025),shrink=foot/(1+.049*z);
+  for(const sign of [-1,1]){
+   const ring=[];
+   // Each half has a front and a back boundary. Keep both seam points
+   // when x=0 spans a nonzero interval. Never draw a wall between them.
+   for(let i=0;i<=steps+1;i++){
+    const theta=(i<=steps/2?i:i-1)*2*PI/steps;
+    const x=sign*((a+b)/2+(b-a)*cos(theta)/2);
+    const end=i===0||i===steps+1||(a>0&&(i===steps/2||i===steps/2+1));
+    const y=end?0:(i<=steps/2?1:-1)*sqrt(max(0,2*log(activity(x,s)/c)));
+    const u=x*shrink+bend,v=y*shrink;
+    const phi=Math.atan2(y,x-sign*s/2);
+    const groove=.034*sin(16*phi+.45*z)+.025*cos(23*phi-.3*z)+.026*sin(26*z)*exp(-z*.9);
+    ring.push(vertex(u,v,z,groove));
+   }
+   pair.push(ring);
+  }
+  points.push(pair);
+ }
+ const ox=W*.50-(left+right)*.5,oy=H*.475-(top+bottom)*.5;
+ for(const pair of points)for(const ring of pair)for(const p of ring){p[0]+=ox;p[1]+=oy}
+ function triangle(a,b,c,cap=false){
+  const x=a[0],y=a[1],u=b[0]-x,v=b[1]-y,f=c[0]-x,h=c[1]-y;
+  const det=u*h-v*f;if(abs(det)<1e-7)return;
+  const i0=max(0,Math.ceil(min(x,b[0],c[0]))),i1=min(W-1,Math.floor(max(x,b[0],c[0])));
+  const j0=max(0,Math.ceil(min(y,b[1],c[1]))),j1=min(H-1,Math.floor(max(y,b[1],c[1])));
+  const dz=b[2]-a[2],ez=c[2]-a[2];
+  const nx=(v*ez-dz*h)/scale,ny=(dz*f-u*ez)/scale,nz=det/(scale*scale);
+  const k=Math.sign(nz)/(hypot(nx,ny,nz)||1);
+  const light=max(0,k*(-.68*nx-.5*ny+.54*nz));
+  const spec=max(0,k*(-.32*nx-.24*ny+.916*nz))**16;
+  const rim=(1-abs(nz*k))**3;
+  const lum=.35+.61*light+.11*rim;
+  for(let j=j0;j<=j1;j++){
+   let l=((i0-x)*h-(j-y)*f)/det,m=((j-y)*u-(i0-x)*v)/det;
+   for(let i=i0;i<=i1;i++,l+=h/det,m-=v/det){
+    if(l<-.00001||m<-.00001||l+m>1.00001)continue;
+    const z=a[2]+l*dz+m*ez,t=j*W+i;
+    if(z<zbuf[t])continue;
+    zbuf[t]=z;
+    const q=t*4;
+    if(cap){pixels[q]=179;pixels[q+1]=222;pixels[q+2]=143}
+    else{
+     const shade=lum+a[3]*(1-l-m)+l*b[3]+m*c[3],warm=clamp(1.05-j/H,0,1);
+     const gloss=spec*28+rim*19;
+     pixels[q]=(190+59*warm)*shade+gloss;pixels[q+1]=(135+85*warm)*shade+gloss;pixels[q+2]=(91+83*warm)*shade+gloss;
+    }
+    pixels[q+3]=255;
+   }
+  }
+ }
+ for(let j=1;j<points.length;j++)for(let side=0;side<2;side++){
+  const low=points[j-1][side],up=points[j][side];
+  for(let i=0;i<=steps;i++){
+   if(i===steps/2)continue;
+   triangle(low[i],low[i+1],up[i]);triangle(up[i],low[i+1],up[i+1]);
+  }
+ }
+ const end=points.at(-1);
+ for(const ring of end)for(let i=0;i<steps/2;i++){
+  triangle(ring[i],ring[i+1],ring[steps+1-i],true);triangle(ring[i+1],ring[steps-i],ring[steps+1-i],true);
+ }
+ g.putImageData(img,0,0);
+ g.strokeStyle='#e3ffb7';g.lineWidth=1.5;g.lineJoin='round';
+ for(const ring of end){
+  g.beginPath();
+  for(let i=0;i<=steps+1;i++){
+   if(d<=neck&&i===steps/2+1)g.moveTo(ring[i][0]/r,ring[i][1]/r);
+   else g.lineTo(ring[i][0]/r,ring[i][1]/r);
+  }
+  g.stroke();
+ }
+}
+function refresh(){
+ const stage=d<=2?0:d<=split()?1:2;
+ const message=['One peak · one rim','Two peaks · one rim','Two peaks · two rims'][stage];
+ if($('.ra-state').textContent!==message)$('.ra-state').textContent=message;
+ stages.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===stage)));
+ $('.ra-space-value').textContent=d.toFixed(2)+'σ';
+ $('.ra-level-value').textContent=Math.round(100*c)+'%';
+ $('.ra-threshold').textContent='Two peaks above 2σ  ·  Two rims above '+split().toFixed(2)+'σ';
+ if(space.valueAsNumber!==Math.round(100*d))space.value=Math.round(100*d);
+ if(level.valueAsNumber!==Math.round(100*c))level.value=Math.round(100*c);
+ space.setAttribute('aria-valuetext',d.toFixed(2)+' standard deviations');
+ level.setAttribute('aria-valuetext',Math.round(100*c)+' percent of one source');
+ drawField();drawModel();
+}
+function save(){
+ window.openai?.setWidgetState?.({modelContent:{spacing:d,cutoff:c,tip:$('.ra-state').textContent},privateContent:{d,c,yaw,pitch}})?.catch(()=>{});
+}
+function pause(){
+ playing=false;play.textContent='Grow';play.classList.remove('running');
+}
+function tick(time){
+ frame=0;
+ if(playing){
+  const rate=d>1.85&&d<split()+.4?.00035:.00082;
+  d=min(6.5,d+min(80,time-stamp)*rate);stamp=time;
+  if(d>=6.5){pause();save()}else schedule();
+ }
+ refresh();
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(tick)}
+play.onclick=()=>{
+ if(playing){pause();save();return}
+ if(d>=split())d=0;
+ playing=true;play.textContent='Pause';play.classList.add('running');stamp=performance.now();schedule();
+};
+stages.forEach((button,i)=>button.onclick=()=>{
+ pause();d=[1.20,Math.round((2+split())*50)/100,5.6][i];refresh();save();
+});
+for(const input of [space,level]){
+ input.oninput=()=>{pause();d=space.valueAsNumber/100;c=level.valueAsNumber/100;schedule()};
+ input.onchange=()=>{refresh();save()};
+}
+let drag=null;
+model.onpointerdown=e=>{
+ if(drag||e.button!==0)return;
+ drag=[e.pointerId,e.clientX,e.clientY,yaw,pitch];model.setPointerCapture(e.pointerId);
+};
+model.onpointermove=e=>{
+ if(!drag||drag[0]!==e.pointerId)return;
+ yaw=drag[3]+(e.clientX-drag[1])*.016;pitch=clamp(drag[4]+(e.clientY-drag[2])*.009,.06,1.48);schedule();
+};
+model.onlostpointercapture=()=>{drag=null;save()};
+model.onkeydown=e=>{
+ if(!e.key.startsWith('Arrow'))return;e.preventDefault();
+ yaw+=.15*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));
+ pitch=clamp(pitch+.12*((e.key==='ArrowDown')-(e.key==='ArrowUp')),.06,1.48);schedule();save();
+};
+function restore(state){
+ if(!state||![state.d,state.c,state.yaw,state.pitch].every(Number.isFinite))return;
+ pause();d=clamp(state.d,0,6.5);c=clamp(state.c,.3,.95);yaw=state.yaw;pitch=clamp(state.pitch,.06,1.48);schedule();
+}
+restore(window.openai?.widgetState?.privateContent);
+window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState?.privateContent));
+new ResizeObserver(schedule).observe(root);schedule();
+})();
+</script>
+</div>

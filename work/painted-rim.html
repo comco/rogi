@@ -1,0 +1,105 @@
+<div id="rogi-rim">
+  <h3>One circle, four paint patterns</h3>
+  <div class="viz-row" style="margin-top:12px" role="group" aria-label="Rim paint">
+    <button class="btn" type="button" aria-pressed="false">Red</button>
+    <button class="btn" type="button" aria-pressed="false">Green</button>
+    <button class="btn" type="button" aria-pressed="false">Blue</button>
+    <button class="btn" type="button" aria-pressed="true">Gradient</button>
+  </div>
+  <canvas role="img" aria-label="Painted rim and resulting growth" style="display:block;width:100%;height:clamp(210px,42vw,295px)"></canvas>
+  <div class="viz-row" style="justify-content:space-between"><span class="text-small">Starting rim</span><strong aria-live="polite" id="rg-result"></strong></div>
+  <hr>
+  <label class="form-check"><input class="form-check-input" type="checkbox" checked><span class="form-check-label">Let opposite colors bend the rim</span></label>
+  <label class="form-label" style="display:block;margin-top:12px">Growth · <span class="tabular-nums" id="rg-progress">84%</span>
+    <input class="form-range" type="range" min="0" max="100" value="84" aria-label="Growth percentage">
+  </label>
+</div>
+<script>
+(()=>{
+const host=document.getElementById('rogi-rim'), el=s=>host.querySelector(s);
+const cv=el('canvas'), ctx=cv.getContext('2d'), buttons=[...host.querySelectorAll('button')], bend=el('[type=checkbox]'), slide=el('[type=range]');
+let mode=3;
+const {sin,cos,PI}=Math, tau=2*PI;
+function paint(){
+ const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);
+ if(!W||!H)return;
+ cv.width=W*d;cv.height=H*d;ctx.scale(d,d);
+ const pct=+slide.value,p=pct/100,turn=mode===3&&bend.checked;
+ const label=mode===3?(turn?(pct===100?'Torus':'Bend · '+Math.round(360*p)+'°'):'Uneven flare'):['Taper','Cylinder','Flare'][mode];
+ el('#rg-result').textContent=pct===0?'Seed circle':label;
+ el('#rg-progress').textContent=pct+'%';
+ cv.setAttribute('aria-label',buttons[mode].textContent+' rim, '+label+', '+pct+'% grown');
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+ function rgb(varname){
+   cv.style.color='var(--'+varname+')';
+   ctx.fillStyle=getComputedStyle(cv).color;
+   ctx.fillRect(0,0,1,1);return Array.from(ctx.getImageData(0,0,1,1).data.slice(0,3));
+ }
+ const red=rgb('red'),green=rgb('green'),blue=rgb('blue'),bg=rgb('background'),fg=rgb('foreground');
+ ctx.clearRect(0,0,W,H);
+ const mix=(a,b,t)=>a.map((v,k)=>v*(1-t)+b[k]*t), ink=a=>'rgb('+a.map(Math.round).join(',')+')';
+ function color(a){return mode===3?mix(green,cos(a)>0?blue:red,Math.abs(cos(a))):[red,green,blue][mode]}
+ const rad=Math.min(W*.105,H*.29),cx=.145*W,cy=H*.49;
+ for(let i=0;i<180;i++){
+  const a=i*tau/180;
+  ctx.beginPath();ctx.arc(cx,cy,rad,a,a+.041);ctx.lineWidth=rad*.23;ctx.strokeStyle=ink(color(a));ctx.stroke();
+ }
+ ctx.strokeStyle=ink(mix(fg,bg,.55));ctx.lineWidth=1.5;
+ const x=W*.32,y=cy;ctx.beginPath();ctx.moveTo(x-9,y);ctx.lineTo(x+7,y);ctx.moveTo(x+2,y-5);ctx.lineTo(x+7,y);ctx.lineTo(x+2,y+5);ctx.stroke();
+ const scale=turn?Math.min(W*.59/8,H*.9/6.4):Math.min(W*.58/4.5,H*.88/4.9);
+ function vertex(u,a){
+  let x,y,z;
+  if(turn){
+   const b=u*tau+.36;
+   x=(3+cos(a))*cos(b); y=(3+cos(a))*sin(b); z=sin(a);
+   return [W*.675+scale*x,H*.5-scale*(y*.69+z*.724),-y*.724+z*.69];
+  }
+  const r=1+u*(mode===3?.85*cos(a):mode-1);
+  x=r*cos(a);y=r*sin(a);z=3.35*(u-.5);
+  return [W*.675+scale*x,H*.54-scale*(.94*z+.342*y),.342*z-.94*y];
+ }
+ const faces=[],N=72,steps=turn?144:60;
+ let last;
+ for(let j=0;j<=Math.ceil(steps*p);j++){
+   const u=Math.min(p,j/steps), row=Array.from({length:N+1},(_,i)=>vertex(u,i*tau/N));
+   for(let i=0;i<N;i++){
+    const a=(i+.5)*tau/N,A=row[i],B=row[i+1];
+    if(last){
+     const C=last[i+1],D=last[i],dx=B[0]-A[0],dy=B[1]-A[1],dz=B[2]-A[2],ex=D[0]-A[0],ey=D[1]-A[1],ez=D[2]-A[2];
+     const nx=dy*ez-dz*ey,ny=dz*ex-dx*ez,nz=dx*ey-dy*ex;
+     const l=(nx*-.37+ny*-.69+nz*.62)*Math.sign(nz)/(Math.hypot(nx,ny,nz)||1);
+     let c=mix(color(a),bg,.1+.42*Math.max(0,l));
+     if(l<0)c=mix(c,fg,-l*.47);
+     faces.push({pts:[A,B,C,D],z:(A[2]+B[2]+C[2]+D[2])/4,c:ink(c),band:j%6===0});
+    }
+    if(!j||u===p)faces.push({pts:[A,B],z:(A[2]+B[2])/2+1.6,c:ink(mix(color(a),fg,.27))});
+   }
+   last=row;
+ }
+ faces.sort((a,b)=>a.z-b.z);
+ ctx.lineJoin='round';
+ for(const f of faces){
+  const [a,b]=f.pts;
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);for(const v of f.pts.slice(1))ctx.lineTo(v[0],v[1]);
+  ctx.strokeStyle=f.c;
+  if(f.pts.length===2){ctx.lineWidth=2.2;ctx.stroke();continue}
+  ctx.closePath();ctx.fillStyle=f.c;ctx.fill();ctx.lineWidth=.85;ctx.stroke();
+  if(f.band){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=ink(fg);ctx.globalAlpha=.22;ctx.stroke();ctx.globalAlpha=1}
+ }
+}
+function save(){window.openai?.setWidgetState?.({modelContent:{paint:buttons[mode].textContent,bend:bend.checked,growth:+slide.value},privateContent:null})?.catch(()=>{});}
+function restore(state){
+ const s=state?.modelContent;
+ if(s){const k=buttons.findIndex(b=>b.textContent===s.paint);if(k>=0)mode=k;
+ if(typeof s.bend==='boolean')bend.checked=s.bend;
+ if(Number.isFinite(s.growth))slide.value=s.growth;}
+ paint();
+}
+buttons.forEach((b,i)=>b.onclick=()=>{mode=i;paint();save()});
+bend.onchange=()=>{paint();save()};slide.oninput=paint;slide.onchange=save;
+restore(window.openai?.widgetState);
+window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+new ResizeObserver(paint).observe(cv);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
+})();
+</script>
